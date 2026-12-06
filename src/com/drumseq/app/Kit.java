@@ -1,0 +1,115 @@
+package com.drumseq.app;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/**
+ * Affectation des instruments : nom affiché + note MIDI, canal, vélocités.
+ * Un "kit" peut être enregistré / rappelé pour changer de boîte à rythme.
+ */
+public class Kit {
+    public static final int SIZE = 18;
+
+    public String name = "Roland TR-626";
+    /** Canal MIDI 1..16 (les boîtes à rythme sont en général sur le canal 10). */
+    public int channel = 10;
+    public int velocity = 100;
+    public int accentVelocity = 127;
+    public String[] names = {"Kick", "Snare", "HH Open", "HH Closed", "Clap", "Crash",
+            "Low Tom", "Mid Tom", "High Tom", "Hi Timbale", "Lo Timbale", "Ride",
+            "Rim Shot", "Cowbell", "Tambourine", "Shaker", "Claves", "Conga"};
+    /** Notes MIDI (-1 = pas de note). Préréglages par machine : voir DrumMaps. */
+    public int[] notes = {36, 38, 46, 42, 39, 49,
+            45, 47, 50, 65, 66, 51,
+            37, 56, 54, 69, 75, 63};
+    /** Sample de l'utilisateur (nom dans « Sons »), null = boîte à rythme / son interne. */
+    public String[] samples = new String[SIZE];
+    /** Instrument samplé : true = joué par la boîte à rythme (MIDI) si une sortie MIDI est branchée. */
+    public boolean[] sampleMidi = new boolean[SIZE];
+
+    public boolean hasSample(int i) { return samples[i] != null && !samples[i].isEmpty(); }
+
+    public static Kit defaults() {
+        return new Kit();
+    }
+
+    public Kit copy() {
+        Kit k = new Kit();
+        k.name = name;
+        k.channel = channel;
+        k.velocity = velocity;
+        k.accentVelocity = accentVelocity;
+        k.names = names.clone();
+        k.notes = notes.clone();
+        k.samples = samples.clone();
+        k.sampleMidi = sampleMidi.clone();
+        return k;
+    }
+
+    public JSONObject toJson() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("name", name);
+        o.put("channel", channel);
+        o.put("velocity", velocity);
+        o.put("accentVelocity", accentVelocity);
+        JSONArray arr = new JSONArray();
+        for (int i = 0; i < SIZE; i++) {
+            JSONObject ins = new JSONObject();
+            ins.put("name", names[i]);
+            ins.put("note", notes[i]);
+            if (hasSample(i)) {
+                ins.put("sample", samples[i]);
+                ins.put("sampleMidi", sampleMidi[i]);
+            }
+            arr.put(ins);
+        }
+        o.put("instruments", arr);
+        return o;
+    }
+
+    public static Kit fromJson(JSONObject o) {
+        Kit k = new Kit();
+        k.name = o.optString("name", k.name);
+        k.channel = clamp(o.optInt("channel", k.channel), 1, 16);
+        k.velocity = clamp(o.optInt("velocity", k.velocity), 1, 127);
+        k.accentVelocity = clamp(o.optInt("accentVelocity", k.accentVelocity), 1, 127);
+        JSONArray arr = o.optJSONArray("instruments");
+        if (arr != null) {
+            for (int i = 0; i < SIZE && i < arr.length(); i++) {
+                JSONObject ins = arr.optJSONObject(i);
+                if (ins == null) continue;
+                k.names[i] = ins.optString("name", k.names[i]);
+                k.notes[i] = clamp(ins.optInt("note", k.notes[i]), -1, 127);
+                String smp = ins.optString("sample", "");
+                k.samples[i] = smp.isEmpty() ? null : smp;
+                k.sampleMidi[i] = ins.optBoolean("sampleMidi", false);
+            }
+            if (arr.length() < SIZE) {
+                // kit d'une version à 12 instruments : les suivants viennent du préréglage de la machine
+                Kit m = DrumMaps.machine(k.name).toKit();
+                for (int i = arr.length(); i < SIZE; i++) {
+                    k.names[i] = m.names[i];
+                    k.notes[i] = m.notes[i];
+                }
+            }
+        }
+        return k;
+    }
+
+    static int clamp(int v, int lo, int hi) {
+        return v < lo ? lo : (v > hi ? hi : v);
+    }
+
+    private static final String[] NOTE_NAMES =
+            {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
+
+    /** Convention des noms de note : false = Roland (60 = C4), true = Ableton (60 = C3, 36 = C1). */
+    public static volatile boolean abletonNames;
+
+    /** Nom de note selon la convention choisie dans Config. */
+    public static String noteName(int n) {
+        if (n < 0 || n > 127) return "—";
+        return NOTE_NAMES[n % 12] + (n / 12 - (abletonNames ? 2 : 1));
+    }
+}

@@ -1,0 +1,979 @@
+# JossLink — en (généré par tools/i18n_build.py)
+
+ce n'est pas un projet Ableton (.als)
+this is not an Ableton project (.als)
+
+Support MIDI : 
+MIDI support: 
+
+Support USB hôte (OTG) : 
+USB host support (OTG): 
+
+== Périphériques MIDI (MidiManager) ==\n
+== MIDI devices (MidiManager) ==\n
+
+MidiManager indisponible\n
+MidiManager unavailable\n
+
+(aucun)\n
+(none)\n
+
+   sorties utilisables (in ports) : 
+   usable outputs (in ports): 
+
+  · entrées (out ports) : 
+  · inputs (out ports): 
+
+\n== Périphériques USB branchés ==\n
+\n== Connected USB devices ==\n
+
+UsbManager indisponible\n
+UsbManager unavailable\n
+
+(aucun) → le téléphone ne voit RIEN sur l'USB :\n
+(none) → the phone sees NOTHING on USB:\n
+
+   - OTG désactivé ? (Paramètres > Connexions)\n
+   - OTG disabled? (Settings > Connections)\n
+
+   - hub qui ne passe pas en mode hôte / pas alimenté ?\n
+   - hub not switching to host mode / not powered?\n
+
+   - essaie l'interface MIDI branchée directement\n
+   - try the MIDI interface plugged in directly\n
+
+     (adaptateur USB-C → USB-A simple)\n
+     (simple USB-C → USB-A adapter)\n
+
+  (classe 
+  (class 
+
+   interface 
+   interface 
+
+ : classe 
+ : class 
+
+ / sous-classe 
+ / subclass 
+
+ endpoints
+ endpoints
+
+  ← MIDI standard
+  ← standard MIDI
+
+  ← propriétaire
+  ← proprietary
+
+  ← hub
+  ← hub
+
+   ⚠ pas d'interface MIDI standard : Android ne la verra pas comme MIDI\n
+   ⚠ no standard MIDI interface: Android won't see it as MIDI\n
+
+oui
+yes
+
+NON
+NO
+
+virtuel
+virtual
+
+Interne à l'appli (invisible depuis le téléphone)
+Inside the app (not visible from the phone)
+
+Ce téléphone ne prend pas en charge le MIDI.
+This phone does not support MIDI.
+
+◀ Retour\nau Song
+◀ Back\nto Song
+
+Song · séq.
+Song · seq.
+
+MIDI : %s · canal %d
+MIDI: %s · channel %d
+
+MIDI : aucune interface
+MIDI: no interface
+
+MIDI non disponible
+MIDI not available
+
+Sons internes
+Internal sounds
+
+ + sons internes
+ + internal sounds
+
+ + samples
+ + samples
+
+ — appui long ici : diagnostic
+ — long press here: diagnostics
+
+♫ « %s » joue (mode Song) · appui long sur un instrument puis glisse pour régler son niveau
+♫ “%s” is playing (Song mode) · long press an instrument then swipe to set its level
+
+Nombre de pas de « %s » (1–64)
+Number of steps of “%s” (1–64)
+
+Annuler
+Cancel
+
+Le morceau est vide : touche une ligne pour ajouter des blocs
+The song is empty: tap a row to add blocks
+
+Aucune sortie MIDI connectée
+No MIDI output connected
+
+Grille %s
+Grid %s
+
+Effacer
+Clear
+
+Copier
+Copy
+
+Coller
+Paste
+
+Attention
+Warning
+
+Effacer la grille %s ?
+Clear grid %s?
+
+Grille %s copiée
+Grid %s copied
+
+Collé dans %s
+Pasted into %s
+
+Éditer la grille
+Edit the grid
+
+Renommer / nombre de pas
+Rename / number of steps
+
+Dupliquer la séquence
+Duplicate the sequence
+
+Supprimer la séquence
+Delete the sequence
+
+dupliquer la séquence
+duplicate the sequence
+
+ bis
+ bis
+
+Supprimer la séquence « %s » et tous ses blocs dans le morceau ?
+Delete the sequence “%s” and all its blocks in the song?
+
+Supprimer
+Delete
+
+supprimer la séquence
+delete the sequence
+
+Nom (le numéro %d. est ajouté automatiquement)
+Name (number %d. is added automatically)
+
+Intro, Couplet, Refrain, Pont…
+Intro, Verse, Chorus, Bridge…
+
+Nombre de pas (1 à 64)
+Number of steps (1 to 64)
+
+Contenu de départ
+Starting content
+
+Grille vide
+Empty grid
+
+Importer un fichier MIDI (export Ableton…)
+Import a MIDI file (Ableton export…)
+
+Copie du pattern en cours (« %s »)
+Copy of the current pattern (“%s”)
+
+Pattern « %s »
+Pattern “%s”
+
+Nouvelle séquence %d
+New sequence %d
+
+Séquence %d
+Sequence %d
+
+nouvelle séquence
+new sequence
+
+modifier la séquence
+edit the sequence
+
+Erreur de chargement : 
+Loading error: 
+
+ajouter un bloc
+add a block
+
+remplacer un bloc
+replace a block
+
+Double-tap : supprimer le bloc · appui long : le déplacer (ou menu)
+Double-tap: delete the block · long press: move it (or menu)
+
+supprimer un bloc
+delete a block
+
+Bloc supprimé · ↶ pour annuler
+Block deleted · ↶ to undo
+
+déplacer un bloc
+move a block
+
+déplacer la séquence
+move the sequence
+
+%s déplacée
+%s moved
+
+Dupliquer (insérer une copie après)
+Duplicate (insert a copy after)
+
+Déplacer vers la gauche
+Move left
+
+Déplacer vers la droite
+Move right
+
+Supprimer ce bloc
+Delete this block
+
+Bloc %d : %s
+Block %d: %s
+
+Rien à annuler
+Nothing to undo
+
+Annulé : %s
+Undone: %s
+
+Dossier : 
+Folder: 
+
+(racine)
+(root)
+
++ Nouveau dossier…
++ New folder…
+
+Enregistrer
+Save
+
+Nom vide
+Empty name
+
+« %s » existe déjà. Remplacer ?
+“%s” already exists. Replace?
+
+Remplacer
+Replace
+
+Ex. Concert Pogo, Répètes…
+E.g. Pogo gig, Rehearsals…
+
+Nouveau dossier
+New folder
+
+Erreur : 
+Error: 
+
+Le pattern « %s »
+The pattern “%s”
+
+Le morceau « %s »
+The song “%s”
+
+Ajouter « %s » à une setlist…
+Add “%s” to a setlist…
+
+Nouveau morceau (vide)
+New song (empty)
+
+Nouveau pattern (vide)
+New pattern (empty)
+
+Nouveau
+New
+
+Enregistrer le pattern
+Save the pattern
+
+Pattern enregistré
+Pattern saved
+
+Erreur d'enregistrement : 
+Save error: 
+
+Enregistrer le morceau
+Save the song
+
+Morceau enregistré
+Song saved
+
+Un morceau…
+A song…
+
+Un pattern…
+A pattern…
+
+Importer des fichiers MIDI (une séquence par fichier)…
+Import MIDI files (one sequence per file)…
+
+Setlists (live)…
+Setlists (live)…
+
+Importer un projet Ableton (.als)…
+Import an Ableton project (.als)…
+
+Importer un fichier MIDI dans le pattern…
+Import a MIDI file into the pattern…
+
+Charger
+Load
+
+Le morceau a déjà %d séquences
+The song already has %d sequences
+
+Charger un morceau
+Load a song
+
+Charger un pattern
+Load a pattern
+
+Nouveau morceau
+New song
+
+Nouveau (vide)
+New (empty)
+
+Aucun morceau enregistré pour l'instant.
+No saved song yet.
+
+Aucun pattern enregistré pour l'instant.
+No saved pattern yet.
+
+Supprimer « %s » ?
+Delete “%s”?
+
+Le dossier n'est pas vide.
+The folder is not empty.
+
+« %s » chargé
+“%s” loaded
+
+Le morceau en cours n'est pas enregistré. Continuer ?
+The current song is not saved. Continue?
+
+Le pattern en cours n'est pas enregistré. Continuer ?
+The current pattern is not saved. Continue?
+
+Continuer
+Continue
+
+Copie des fichiers…
+Copying files…
+
+Dossier d'enregistrement : %s (%d fichiers copiés)
+Save folder: %s (%d files copied)
+
+Setlist %d/%d
+Setlist %d/%d
+
+  ▸ fin
+  ▸ end
+
+« %s » introuvable
+“%s” not found
+
+Setlist « %s »
+Setlist “%s”
+
+Ensuite : %s
+Next: %s
+
+Fermer
+Close
+
+Gérer…
+Manage…
+
+Quitter la setlist
+Leave setlist
+
+Tap = morceau suivant · appui long = lancer maintenant
+Tap = next song · long press = start now
+
+Tap = charger · appui long = lancer
+Tap = load · long press = start
+
+Enregistre d'abord le morceau, puis ajoute-le à une setlist.
+Save the song first, then add it to a setlist.
+
++ Nouvelle setlist
++ New setlist
+
+Ajouter « %s » à…
+Add “%s” to…
+
+« %s » ajouté à « %s » (%d morceaux)
+“%s” added to “%s” (%d songs)
+
+Setlists
+Setlists
+
+Nouvelle setlist
+New setlist
+
+Aucune setlist pour l'instant. Une setlist enchaîne tes morceaux pour le live : touche « Nouvelle setlist », ou enregistre un morceau puis Save → « Ajouter à une setlist… ».
+No setlist yet. A setlist chains your songs for live shows: tap “New setlist”, or save a song then Save → “Add to a setlist…”.
+
+Nom de la setlist
+Setlist name
+
+Enchaîner les morceaux sans arrêt (sinon : arrêt à la fin, le suivant est prêt)
+Chain songs without stopping (otherwise: stop at the end, the next one is ready)
+
+Aucun morceau : touche « + Ajouter des morceaux… ».
+No songs: tap “+ Add songs…”.
+
++ Ajouter des morceaux…
++ Add songs…
+
+Ajouter des morceaux
+Add songs
+
+Ajouter
+Add
+
+Setlist
+Setlist
+
+▶ Jouer cette setlist
+▶ Play this setlist
+
+La setlist est vide.
+The setlist is empty.
+
+Setlist enregistrée
+Setlist saved
+
+Pas de sélecteur de fichiers sur ce téléphone
+No file picker on this phone
+
+Ma table perso (mon Drum Rack)
+My custom table (my Drum Rack)
+
+Notes du kit actuel (réglées dans Config)
+Current kit notes (set in Config)
+
+Le fichier vient de…
+The file comes from…
+
+Importer
+Import
+
+Modifier ma table…
+Edit my table…
+
+Pour chaque instrument, la note de ton fichier MIDI (« — » = aucune). Ex. Drum Rack Ableton : Kick C1 = 36, Snare C#1 = 37…
+For each instrument, the note in your MIDI file (“—” = none). E.g. Ableton Drum Rack: Kick C1 = 36, Snare C#1 = 37…
+
+Ma table perso
+My custom table
+
+Table perso enregistrée
+Custom table saved
+
+Importer un fichier audio (WAV, MP3…)…
+Import an audio file (WAV, MP3…)…
+
+Copie de « %s »…
+Copying “%s”…
+
+lecture impossible
+cannot read
+
+Appui long sur « Audio » puis glisse à gauche / à droite pour régler le niveau de la piste · touche la piste pour ajouter un son
+Long press “Audio” then swipe left / right to set the track level · tap the track to add a sound
+
+Ajouter un son à %s
+Add a sound at %s
+
+ajouter un son
+add a sound
+
+« %s » est déjà dans la piste à cet endroit : les deux copies joueraient en même temps (son doublé, décalé). L'ajouter quand même ?
+“%s” is already in the track at this point: both copies would play at once (doubled, offset sound). Add it anyway?
+
+Double-tap : supprimer le son · appui long : le déplacer (ou menu)
+Double-tap: delete the sound · long press: move it (or menu)
+
+supprimer un son
+delete a sound
+
+Son supprimé · ↶ pour annuler
+Sound deleted · ↶ to undo
+
+déplacer un son
+move a sound
+
+Niveau…
+Level…
+
+Caler au début du morceau
+Snap to the start of the song
+
+Remplacer le son…
+Replace the sound…
+
+Supprimer ce son
+Delete this sound
+
+Son illisible : %s
+Unreadable sound: %s
+
+Niveau du son
+Sound level
+
+niveau d'un son
+sound level
+
+Remplacer le son
+Replace the sound
+
+remplacer un son
+replace a sound
+
+Lecture de « %s »…
+Reading “%s”…
+
+Import Ableton
+Ableton import
+
+Aucune piste MIDI avec des clips dans ce projet.
+No MIDI track with clips in this project.
+
+Drum Rack
+Drum Rack
+
+%d clips
+%d clips
+
+Quelle piste contient la batterie ?
+Which track holds the drums?
+
+Les clips de cette piste ne contiennent aucune note.
+This track's clips contain no notes.
+
+Pour chaque note jouée dans le projet, choisis l'instrument JossLink (« — » = ignorer). Entre guillemets : le nom du pad dans le Drum Rack d'Ableton.
+For each note played in the project, pick the JossLink instrument (“—” = ignore). In quotes: the pad name in Ableton's Drum Rack.
+
+— (ignorer)
+— (ignore)
+
+note %d · %d coups
+note %d · %d hits
+
+Affectation des instruments · %s
+Instrument assignment · %s
+
+Valider
+OK
+
+Séquences existantes : un clip = une séquence (%d clips)
+Existing sequences: one clip = one sequence (%d clips)
+
+Morceau complet : l'arrangement découpé en parties, enchaînées comme dans Ableton
+Whole song: the arrangement split into parts, chained as in Ableton
+
+Morceau complet, optimisé : le moins de séquences possible, sans changer une note
+Whole song, optimized: as few sequences as possible, without changing a single note
+
+Morceau complet, simplifié : idem, et les variantes à 1 ou 2 coups près sont fusionnées
+Whole song, simplified: same, and variants differing by 1 or 2 hits are merged
+
+Que faut-il importer ?
+What should be imported?
+
+Recherche du découpage optimal…
+Looking for the best split…
+
+Rien à importer.
+Nothing to import.
+
+%d séquences, %d blocs dans le morceau.
+%d sequences, %d blocks in the song.
+
+Tempo du fichier : %d bpm.
+File tempo: %d bpm.
+
+Limite de %d séquences atteinte : %d parties différentes n'ont pas été importées.
+Limit of %d sequences reached: %d different parts were not imported.
+
+Tout ce qui dépasse 64 pas a été coupé.
+Everything beyond 64 steps was cut.
+
+Simplification : %d coups modifiés pour fusionner des variantes.
+Simplification: %d hits changed to merge variants.
+
+La note %s (%d) n'a pas été attribuée (%d fois).
+Note %s (%d) was not assigned (%d times).
+
+Le morceau n'est pas encore enregistré : Save pour le garder.
+The song is not saved yet: Save to keep it.
+
+importer un fichier MIDI
+import a MIDI file
+
+Limite de %d séquences atteinte : fichiers suivants ignorés.
+%d-sequence limit reached: remaining files ignored.
+
+fichier MIDI illisible
+unreadable MIDI file
+
+Pattern importé.
+Pattern imported.
+
+%d séquences importées.
+%d sequences imported.
+
+1 séquence importée.
+1 sequence imported.
+
+Essaie une autre table, ou règle ces notes dans Config puis choisis « Notes du kit actuel ».
+Try another table, or set these notes in Config and choose “Current kit notes”.
+
+La note %s (%d) n'a pas d'instrument dédié : jouée sur « %s » (%d fois).
+Note %s (%d) has no dedicated instrument: played on “%s” (%d times).
+
+Si ce n'est pas le bon son, choisis « Ma table perso » et attribue cette note à un instrument.
+If that's not the right sound, choose “My custom table” and assign this note to an instrument.
+
+Import MIDI
+MIDI import
+
+Dernier message reçu : 
+Last message received: 
+
+Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (ou le pattern s'il n'y a pas d'arrangement) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
+Tap “Learn”, then press the switch. Start plays the song (or the pattern if there is no arrangement); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
+
+Entrées MIDI écoutées : 
+MIDI inputs listened to: 
+
+aucune (branche le footswitch / l'interface)
+none (plug in the footswitch / interface)
+
+Dernier message reçu : —
+Last message received: —
+
+Changement de séquence : 
+Sequence change: 
+
+Fin de mesure (synchro)
+End of bar (sync)
+
+Fin de séquence
+End of sequence
+
+Legato (garde la position)
+Legato (keeps position)
+
+Lancer %s
+Launch %s
+
+Crée des séquences dans le mode Song pour pouvoir les lancer au footswitch.
+Create sequences in Song mode to be able to launch them with the footswitch.
+
+Footswitch
+Footswitch
+
+Appuie sur le switch…
+Press the switch…
+
+Apprendre
+Learn
+
+— (aucune)
+— (none)
+
+Automatique (langue du téléphone)
+Automatic (phone language)
+
+Dossier d'enregistrement
+Save folder
+
+Choisir un dossier sur le téléphone…
+Choose a folder on the phone…
+
+Aucun sélecteur de fichiers sur ce téléphone
+No file picker on this phone
+
+Revenir au stockage interne
+Back to internal storage
+
+Revenir au stockage interne ? Les fichiers du dossier y seront copiés (rien n'est effacé).
+Go back to internal storage? The folder's files will be copied there (nothing is deleted).
+
+Conseil : crée un dossier « JossLink » dans Documents. Morceaux, patterns, kits et setlists y sont rangés (avec tes dossiers de set) et restent visibles et copiables depuis un ordinateur.
+Tip: create a “JossLink” folder in Documents. Songs, patterns, kits and setlists are stored there (with your set folders) and stay visible and copyable from a computer.
+
+Sortie MIDI
+MIDI output
+
+(aucune)
+(none)
+
+Canal MIDI
+MIDI channel
+
+Sortie son
+Sound output
+
+Calage de la barre de lecture
+Playhead calibration
+
+   + si la barre est en retard sur le son, − si elle est en avance
+   + if the playhead lags behind the sound, − if it runs ahead
+
+Boîte à rythme
+Drum machine
+
+Choisir une machine (préréglage des notes)…
+Choose a machine (note preset)…
+
+Préréglage machine
+Machine preset
+
+ — valide avec OK
+ — confirm with OK
+
+Règle les notes et le canal pour ta machine. « — » = son absent sur la machine (note -1 : rien n'est envoyé en MIDI). Tu peux ensuite tout modifier à la main.
+Sets the notes and channel for your machine. “—” = sound not available on the machine (note -1: nothing is sent over MIDI). You can then edit everything by hand.
+
+Instruments  (nom · note MIDI · test · ♪ sample)
+Instruments  (name · MIDI note · test · ♪ sample)
+
+Chargement de « %s »…
+Loading “%s”…
+
+boîte à rythme MIDI si branchée, sinon téléphone
+MIDI drum machine if connected, otherwise phone
+
+joué par le téléphone
+played by the phone
+
+Noms des notes : 
+Note names: 
+
+Roland (36 = C2, 60 = C4)
+Roland (36 = C2, 60 = C4)
+
+Ableton (36 = C1, 60 = C3)
+Ableton (36 = C1, 60 = C3)
+
+Vélocités
+Velocities
+
+Normale
+Normal
+
+     Accent (appui long)
+     Accent (long press)
+
+Footswitch MIDI (réglages enregistrés dans le morceau)
+MIDI footswitch (settings saved in the song)
+
+Régler le footswitch…
+Set up the footswitch…
+
+Kits d'affectation (changer de boîte à rythme)
+Assignment kits (switch drum machine)
+
+Nom du kit
+Kit name
+
+Enregistrer ce kit
+Save this kit
+
+Kit « %s » enregistré
+Kit “%s” saved
+
+Charger un kit…
+Load a kit…
+
+Aucun kit enregistré
+No saved kit
+
+Charger un kit
+Load a kit
+
+Kit chargé — valide avec OK
+Kit loaded — confirm with OK
+
+Supprimer le kit « %s » ?
+Delete the kit “%s”?
+
+Récupérer les samples d'un kit…
+Get the samples from a kit…
+
+1 sample
+1 sample
+
+%d samples
+%d samples
+
+Aucun kit enregistré avec des samples
+No saved kit with samples
+
+Récupérer les samples de…
+Get the samples from…
+
+%d samples récupérés (les autres instruments ne changent pas) — valide avec OK
+%d samples copied (the other instruments don't change) — confirm with OK
+
+Astuce : sur la grille, touche le nom d'un instrument pour l'écouter. Si un son ne joue pas, vérifie les numéros de note réglés dans ta boîte à rythme (menu MIDI) et règle-les ici s'ils diffèrent.
+Tip: on the grid, tap an instrument name to hear it. If a sound doesn't play, check the note numbers set in your drum machine (MIDI menu) and set them here if they differ.
+
+Configuration
+Configuration
+
+Diagnostic MIDI / USB
+MIDI / USB diagnostics
+
+Actualiser
+Refresh
+
+Reconnecter
+Reconnect
+
+Changer de sample…
+Change sample…
+
+Toujours joué par le téléphone (sample)
+Always played by the phone (sample)
+
+Boîte à rythme MIDI si une sortie MIDI est branchée, sinon le sample
+MIDI drum machine if a MIDI output is connected, otherwise the sample
+
+Retirer le sample (retour à la boîte à rythme / son interne)
+Remove the sample (back to the drum machine / internal sound)
+
+Choisir un sample…
+Choose a sample…
+
+Sample de « %s »
+Sample for “%s”
+
+Son « %s » illisible : %s
+Sound “%s” unreadable: %s
+
+Auto (MIDI si branché, sinon sons internes)
+Auto (MIDI if plugged in, otherwise internal sounds)
+
+MIDI uniquement
+MIDI only
+
+Sons internes uniquement
+Internal sounds only
+
+MIDI + sons internes
+MIDI + internal sounds
+
+fichier trop gros
+file too big
+
+ce n'est pas un fichier MIDI
+this is not a MIDI file
+
+format temporel SMPTE non pris en charge
+SMPTE time format not supported
+
+piste MIDI illisible
+unreadable MIDI track
+
+fichier MIDI tronqué
+truncated MIDI file
+
+Périphérique MIDI
+MIDI device
+
+Périphérique MIDI 
+MIDI device 
+
+Sans titre
+Untitled
+
+impossible de créer le dossier 
+cannot create folder 
+
+impossible de créer 
+cannot create 
+
+écriture impossible
+cannot write
+
+Téléphone
+Phone
+
++ Nouvelle séquence
++ New sequence
+
+♪ Audio
+♪ Audio
+
+Touche ici pour ajouter un fichier audio (WAV, MP3…) à cet endroit
+Tap here to add an audio file (WAV, MP3…) at this point
+
+▶ en boucle
+▶ looping
+
+en attente
+waiting
+
+%d pas
+%d steps
+
+Durée 
+Duration 
+
+pas de piste audio dans ce fichier
+no audio track in this file
+
+format audio non pris en charge
+unsupported audio format
+
+fichier trop long pour la mémoire du téléphone
+file too long for the phone's memory
+
+▼ Instr. 7–12
+▼ Instr. 7–12
+
+▼ Instr. 13–18
+▼ Instr. 13–18
+
+▲ Instr. 1–6
+▲ Instr. 1–6
+
+ · canal %d
+ · channel %d
+
+ vél. %d
+ vel. %d

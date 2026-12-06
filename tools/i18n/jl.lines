@@ -1,0 +1,326 @@
+no es un projekto Ableton-desu (.als), nyet!
+MIDI-supporto-desu: 
+USB hosto (OTG) da?: 
+== MIDI-mono (MidiManager-san) ==\n
+MidiManager nyet disponible\n
+(nada-nichts)\n
+   salidas utiliz-ok (in ports): 
+  · eingangu (out ports): 
+\n== USB-mono plugga ==\n
+UsbManager nyet disponible\n
+(nada) → el telefonski no ve NICHTS en USB, aïe:\n
+   - OTG kaputt? (Paramètros > Konektion)\n
+   - hubbo no pasa en mode hosto / sin jus?\n
+   - proba la interfaz MIDI direkto\n
+     (adaptador simplu USB-C → USB-A)\n
+  (klasse 
+   interfazu 
+ : klasse 
+ / sub-klasse 
+ endpointu
+  ← MIDI standardo
+  ← propietario-chan
+  ← hubbo
+   ⚠ nyet interfaz MIDI standardo: Android no la ve como MIDI, gomen\n
+da-oui-hai
+NYET-NEIN
+virtualski
+Interno-chan del app (invisible-nyet desde el telefonski)
+Este telefonski no parla MIDI. Gomen-nasai.
+◀ Nazad-modoru\nal Songu
+Songu · sek.
+MIDI: %s · kanalo %d
+MIDI: nada interfaz
+MIDI nyet disponible
+Sonidos interno-chan
+ + sonidos interno-chan
+ + samplu
+ — lang-pressu aquí: diagnostika
+♫ «%s» playu (modo Song) · presso longu su instrumento, puis schlepp pour nivel, sugoi
+Steps de « %s » (1–64) kombien-desu?
+Annulu-nein
+El songu es vacío-kara: tappa una linea por añadir blokku
+Nada salida MIDI konektada
+Gridski %s
+Effaçu
+Kopiera
+Pastu
+Achtung-abunai!
+Effaçu el gridski %s, da?
+Gridski %s kopiado-shita
+Pastu-shita en %s
+Edita el gridski
+Renomma / steps
+Duplika la sekuencia
+Kaputt la sekuencia
+duplikatu la sekuensu-desu
+ bis-bis
+Kaputt la sekuencia « %s » y todos sus blokku en el songu? Sicher-desu ka?
+Kaputt-machen
+kaputto la sekuensu
+Nomo (el número %d. se añade auto-matiko)
+Intro, Kupleto, Refrän, Ponte-bashi…
+Steps (1 a 64)
+Kontenido de départ
+Gridski vacío
+Importa un MIDI-fail (export Ableton-san…)
+Kopia del patterno aktual (« %s »)
+Patterno « %s »
+Nueva sekuencia %d
+Sekuencia %d
+nuevo sekuensu-chan
+modifikatu la sekuensu
+Error de cargamento-shita: 
+plus un bloku-desu
+kambiatu un bloku
+Doublu-tapu: kaputto bloku · lang-pressu: moovu (o menu), sugoi
+kaputto un bloku
+Bloku kaputto · ↶ por annulu-nein
+moovu un bloku
+moovu la sekuensu
+%s bougé-ya
+Duplika (kopia después, mahou)
+Bouge links
+Bouge rechts
+Kaputt este blokku
+Blokku %d: %s
+Nada por annulu, nyet
+Annulu-desu: %s
+Dossieru: 
+(radix-root)
++ Nuevo dossieru…
+Salva-hozon
+Nomo vacío-nada
+« %s » existe ya-mou. Remplaza-ka?
+Remplaza-ya
+Ejemplu: Konzerto Pogo, Repetu…
+Nuevo dossieru
+Error-kaputt: 
+El patterno « %s »
+El songu « %s »
+Añade « %s » a una setlistu…
+Nuevo songu (vacío-kara)
+Nuevo patterno (vacío-kara)
+Nuevo-shin
+Salva el patterno
+Patterno salvado-shita
+Error de salvamento: 
+Salva el songu
+Songu salvado-shita
+Un songu…
+Un patterno…
+Importa MIDI-fails (una sekuencia por fail)…
+Setlistu (live-desu)…
+Importa un projekto Ableton (.als)…
+Importa un MIDI-fail en el patterno…
+Cargo-load
+El songu tiene ya %d sekuencias, basta!
+Cargo un songu
+Cargo un patterno
+Nuevo songu
+Nuevo (vacío-kara)
+Nada songu salvado, nichts, rien.
+Nada patterno salvado, nichts, rien.
+Kaputt « %s »?
+El dossieru no es vacío-kara.
+« %s » cargado-shita
+El songu aktual no es salvado. Kontinua-ka?
+El patterno aktual no es salvado. Kontinua-ka?
+Kontinua-yalla
+Kopiando los fails… matte!
+Dossieru de salvamento: %s (%d fails kopiados-shita)
+Setlistu %d/%d
+  ▸ owari-fin
+« %s » nyet trovado
+Setlistu « %s »
+Después-ato: %s
+Fertig-owari
+Gestiona…
+Sortir de la setlistu
+Tappa = songu siguiente · lang-pressu = lanza ima!
+Tappa = cargo · lang-pressu = lanza
+Salva primero el songu, después añádelo a una setlistu, wakatta?
++ Nueva setlistu
+Añade « %s » a… doko?
+« %s » añadido a « %s » (%d songus) sugoi!
+Setlistu
+Nueva setlistu
+Nada setlistu, nichts. Una setlistu enchaîna tus songus por el live: tappa « Nueva setlistu », o salva un songu y Save → « Añade a una setlistu… ».
+Nomo de la setlistu
+Enchaîna los songus sin stoppu (sino: stoppu al final, el siguiente es pronto-ready)
+Nada songu: tappa « + Añade songus… ».
++ Añade songus…
+Añade songus
+Añade-ya
+Setlistu
+▶ Joua esta setlistu
+La setlistu es vacía-kara.
+Setlistu salvada-shita!
+Nada selector de fails en este telefonski
+Mi tabla-perso-desu (mi Drum Rack-chan)
+Notas del kitto aktual (réglé en Config)
+El fail viene de… doko?
+Importa-ya
+Modifika mi tabla…
+Por cada instrumento, la nota de tu MIDI-fail (« — » = nada). Ejemplu Ableton-san: Kick C1 = 36, Snare C#1 = 37, wakatta?
+Mi tabla-perso
+Tabla-perso salvada-shita!
+Importu un audio-chan (WAV, MP3…)…
+Kopiatu « %s »-desu…
+lektura impossible-nyet
+Presso longu su «Audio», puis schlepp gauche / droite pour nivel · tappu la pisto pour añadiru un son
+Plus un sono a %s
+plus un sono
+«%s» deja in la pisto aquí: dos copias = son doblu, sugoi confusio. Añadiru anyway?
+Doublu-tapu: kaputto sono · lang-pressu: moovu (o menu)
+kaputto un sono
+Sono kaputto · ↶ por annulu
+moovu un sono
+Volumu…
+Al komienzo del songu
+Kambiatu el sono…
+Kaputto este sono
+Sono illisiblu: %s
+Volumu del sono
+volumu de un sono
+Kambiatu el sono
+kambiatu un sono
+Lekture de « %s »… matte!
+Importu Ableton
+Nada pista MIDI con clipus, nichts, rien.
+Drum Racku
+%d clipus
+Qué pista tiene la batteria-desu?
+Los clipus de esta pista no tienen notas, nada, nichts.
+Por cada nota del projekto, elige el instrumento JossLink (« — » = ignora-shite). Entre comillas: el nomo del pad en el Drum Racku de Ableton.
+— (ignora-shite)
+nota %d · %d bumm-bumm
+Affektación de los instrumentos · %s
+Valida-yalla
+Sekuencias existentas: un clipu = una sekuencia (%d clipus)
+Songu kompleto: el arrangemento kortado en partes, enchaînadas como en Ableton, sugoi!
+Songu kompleto, optimizado-desu: minimum de sekuencias, ni una nota kaputt, sugoi
+Songu kompleto, simplifikado: idem, y las variantas casi-pareil fusionnu-desu
+Qué importamos-ka?
+Searchu el kutting optimal-desu…
+Nada a importar, nichts.
+%d sekuencias, %d blokus en el songu.
+Tempo del fail: %d bpm, wunderbaru.
+Limite de %d sekuencias, basta! %d partes diferentas no importadas.
+Todo más allá de 64 steps: kaputt-coupé.
+Simplifikasion: %d bumm-bumm modifikado por fusionnu, ichi-ni.
+La nota %s (%d) no fue attribuée-shita, gomen (%d veces-kai).
+El songu no es salvado: Save por guardarlo, wakatta?
+importu un MIDI-chan
+Limit %d sekuencias atteint: los otros fails ignorados-shita.
+MIDI-fail illisible-kaputt
+Patterno importado-shita!
+%d sekuencias importadas-shita!
+1 sekuencia importada-shita!
+Proba otra tabla, o règle estas notas en Config y chusa « Notas del kitto aktual ».
+La nota %s (%d) no tiene instrumento propio-desu: jouée sur « %s » (%d veces-kai).
+Si no es el bueno sono, chusa « Mi tabla-perso » y attribue esta nota a un instrumento, wakatta?
+MIDI-importa
+Último messagio recibido: 
+Tappa « Lernu » y stampa el switch con el pie-ashi. Start lanza el songu (o el patterno si nada arrangemento); Stop stoppu todo (songu, sekuencia o patterno) y retour al komienzo. Un switch de sekuencia la joua en loopu; si algo joua ya, ella prend el relevo al final de la mesura (synchro), al final de la sekuencia en kurso, o sofort en legato (misma posición, modulo su longitudo), según el réglage abajo-shita.
+Entradas MIDI escuchadas-desu: 
+nada (plugga el piedoswitch / la interfaz)
+Último messagio recibido: —
+Cambio de sekuencia: 
+Fin de mesura (synchro-perfekto)
+Fin de sekuencia
+Legato (garda la posición, kawaii)
+Lanza %s
+Krea sekuencias en Songu Modo por lanzarlas al piedoswitch.
+Piedoswitch
+Stampa el switch… ima!
+Lernu
+— (nada-nichts)
+Auto-matiko (lengua del telefonski)
+Dossieru de salvamento
+Chusa un dossieru en el telefonski…
+Nada selector de fails en este telefonski
+Retour al stockage interno-chan
+Retour al stockage interno? Los fails del dossieru serán kopiados (nada kaputt).
+Tippu: krea un dossieru « JossLink » en Documentos. Songus, patternos, kittos y setlistu son ahí (con tus dossierus de set), visibles y kopiables desde un komputer-san.
+Salida MIDI
+(nada)
+Kanalo MIDI
+Salida sono
+Kalage de la barra
+   + si la barra es en retardo sur el sono, − si es en avance, piano-piano
+Boom-kasten
+Chusa una maschinka (preset de notas)…
+Preset maschinka
+ — valida con OK-desu
+Règle las notas y el kanalo por tu maschinka. « — » = sono inexistente (nota -1: nada envoyé, nichts, nani mo). Después tu puedes todo cambiar a mano-te.
+Instrumentos  (nomo · nota MIDI · testu · ♪ samplu)
+Chargu « %s »-desu…
+boxu MIDI si branchu, sino telefono
+tokado por el telefono
+Nomo de las notas-desu: 
+Roland-san (36 = C2, 60 = C4)
+Ableton-san (36 = C1, 60 = C3)
+Velocitas
+Normalski
+     Akzento!! (lang-pressu)
+Piedoswitch MIDI (réglagos salvados en el songu)
+Règle el piedoswitch…
+Kitto de affectation (cambiar de boom-kasten)
+Nomo del kitto
+Salva este kitto
+Kitto « %s » salvado-shita
+Cargo un kitto…
+Nada kitto salvado
+Cargo un kitto
+Kitto cargado — valida con OK-desu
+Kaputt el kitto « %s »?
+Pikku los samplus d'un kitto…
+1 samplu
+%d samplus
+Nada kitto con samplus, gomen
+Pikku los samplus de…
+%d samplus pikkados (otros instrumentos tranquilo) — OK pour validaru
+Tippu: en el gridski, tappa el nomo de un instrumento por ecouter. Si un sono no joua, verifika los números de nota en tu boom-kasten (menu MIDI) y règle-los aquí si diferentes-chigau.
+Konfig-sama
+Diagnostika MIDI / USB
+Refresh-koshin
+Rekonekta-ya
+Kambiatu samplu…
+Siempre telefono (samplu), sugoi
+Boxu MIDI si MIDI branchu, sino el samplu
+Kaputto el samplu (boxu / sono interno)
+Choisu un samplu…
+Samplu de « %s »
+Sono « %s » illisiblu: %s
+Auto (MIDI si plugga, sino sonidos interno-chan)
+Solo MIDI
+Solo sonidos interno-chan
+MIDI + sonidos interno-chan
+fail trop gross-ookii
+esto no es un MIDI-fail, nyet
+format temporal SMPTE nyet suportado
+pista MIDI illisible-kaputt
+MIDI-fail kupé-tronqué
+Maschinka MIDI
+Maschinka MIDI 
+Sin titulo-nashi
+impossible krear el dossieru 
+impossible krear 
+eskritura nyet
+Telefonski
++ Nueva sekuencia
+♪ Audio-chan
+Tappa aquí por un audio-chan (WAV, MP3…), sugoi
+▶ loopu-loopu
+attendre-matte
+%d steps
+Durata-jikan 
+nada de audio aquí, nyet
+formato audio nyet
+trop largo por el telefono-chan
+▼ Instr. 7–12
+▼ Instr. 13–18
+▲ Instr. 1–6
+ · kanalo %d
+ velo. %d

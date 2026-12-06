@@ -1,0 +1,326 @@
+non è un progetto Ableton (.als)
+Supporto MIDI: 
+Supporto USB host (OTG): 
+== Dispositivi MIDI (MidiManager) ==\n
+MidiManager non disponibile\n
+(nessuno)\n
+   uscite utilizzabili (in ports): 
+  · ingressi (out ports): 
+\n== Dispositivi USB collegati ==\n
+UsbManager non disponibile\n
+(nessuno) → il telefono NON vede niente sull'USB:\n
+   - OTG disattivato? (Impostazioni > Connessioni)\n
+   - l'hub non passa in modalità host / non alimentato?\n
+   - prova l'interfaccia MIDI collegata direttamente\n
+     (semplice adattatore USB-C → USB-A)\n
+  (classe 
+   interfaccia 
+ : classe 
+ / sottoclasse 
+ endpoint
+  ← MIDI standard
+  ← proprietaria
+  ← hub
+   ⚠ nessuna interfaccia MIDI standard: Android non la vedrà come MIDI\n
+sì
+NO
+virtuale
+Interno all'app (invisibile dal telefono)
+Questo telefono non supporta il MIDI.
+◀ Torna\nal Song
+Song · seq.
+MIDI: %s · canale %d
+MIDI: nessuna interfaccia
+MIDI non disponibile
+Suoni interni
+ + suoni interni
+ + campioni
+ — pressione lunga qui: diagnostica
+♫ «%s» è in riproduzione (modo Song) · pressione lunga su uno strumento poi scorri per regolarne il livello
+Numero di passi di «%s» (1–64)
+Annulla
+La canzone è vuota: tocca una riga per aggiungere blocchi
+Nessuna uscita MIDI collegata
+Griglia %s
+Cancella
+Copia
+Incolla
+Attenzione
+Cancellare la griglia %s?
+Griglia %s copiata
+Incollato in %s
+Modifica la griglia
+Rinomina / numero di passi
+Duplica la sequenza
+Elimina la sequenza
+duplicare la sequenza
+ bis
+Eliminare la sequenza «%s» e tutti i suoi blocchi nella canzone?
+Elimina
+eliminare la sequenza
+Nome (il numero %d. viene aggiunto automaticamente)
+Intro, Strofa, Ritornello, Ponte…
+Numero di passi (da 1 a 64)
+Contenuto iniziale
+Griglia vuota
+Importa un file MIDI (export Ableton…)
+Copia del pattern attuale («%s»)
+Pattern «%s»
+Nuova sequenza %d
+Sequenza %d
+nuova sequenza
+modificare la sequenza
+Errore di caricamento: 
+aggiungere un blocco
+sostituire un blocco
+Doppio tocco: elimina il blocco · pressione lunga: spostalo (o menu)
+eliminare un blocco
+Blocco eliminato · ↶ per annullare
+spostare un blocco
+spostare la sequenza
+%s spostata
+Duplica (inserisci una copia dopo)
+Sposta a sinistra
+Sposta a destra
+Elimina questo blocco
+Blocco %d: %s
+Niente da annullare
+Annullato: %s
+Cartella: 
+(radice)
++ Nuova cartella…
+Salva
+Nome vuoto
+«%s» esiste già. Sostituire?
+Sostituisci
+Es. Concerto Pogo, Prove…
+Nuova cartella
+Errore: 
+Il pattern «%s»
+La canzone «%s»
+Aggiungi «%s» a una setlist…
+Nuovo brano (vuoto)
+Nuovo pattern (vuoto)
+Nuovo
+Salva il pattern
+Pattern salvato
+Errore di salvataggio: 
+Salva la canzone
+Canzone salvata
+Una canzone…
+Un pattern…
+Importa file MIDI (una sequenza per file)…
+Setlist (live)…
+Importa un progetto Ableton (.als)…
+Importa un file MIDI nel pattern…
+Carica
+La canzone ha già %d sequenze
+Carica una canzone
+Carica un pattern
+Nuova canzone
+Nuovo (vuoto)
+Nessuna canzone salvata per ora.
+Nessun pattern salvato per ora.
+Eliminare «%s»?
+La cartella non è vuota.
+«%s» caricato
+La canzone attuale non è salvata. Continuare?
+Il pattern attuale non è salvato. Continuare?
+Continua
+Copia dei file…
+Cartella di salvataggio: %s (%d file copiati)
+Setlist %d/%d
+  ▸ fine
+«%s» non trovato
+Setlist «%s»
+Poi: %s
+Chiudi
+Gestisci…
+Esci dalla setlist
+Tocco = brano successivo · pressione lunga = avvia subito
+Tocco = carica · pressione lunga = avvia
+Salva prima il brano, poi aggiungilo a una setlist.
++ Nuova setlist
+Aggiungi «%s» a…
+«%s» aggiunto a «%s» (%d brani)
+Setlist
+Nuova setlist
+Ancora nessuna setlist. Una setlist concatena i tuoi brani per il live: tocca «Nuova setlist», oppure salva un brano e poi Save → «Aggiungi a una setlist…».
+Nome della setlist
+Concatena i brani senza fermarti (altrimenti: stop alla fine, il successivo è pronto)
+Nessun brano: tocca «+ Aggiungi brani…».
++ Aggiungi brani…
+Aggiungi brani
+Aggiungi
+Setlist
+▶ Suona questa setlist
+La setlist è vuota.
+Setlist salvata
+Nessun selettore di file su questo telefono
+La mia tabella (il mio Drum Rack)
+Note del kit attuale (impostate in Config)
+Il file viene da…
+Importa
+Modifica la mia tabella…
+Per ogni strumento, la nota del tuo file MIDI («—» = nessuna). Es. Drum Rack di Ableton: Kick C1 = 36, Snare C#1 = 37…
+La mia tabella
+Tabella salvata
+Importa un file audio (WAV, MP3…)…
+Copia di «%s»…
+lettura impossibile
+Pressione lunga su «Audio» poi scorri a sinistra / destra per regolare il livello della traccia · tocca la traccia per aggiungere un suono
+Aggiungi un suono a %s
+aggiungere un suono
+«%s» è già nella traccia in questo punto: le due copie suonerebbero insieme (suono doppio, sfasato). Aggiungerlo comunque?
+Doppio tocco: elimina il suono · pressione lunga: spostalo (o menu)
+eliminare un suono
+Suono eliminato · ↶ per annullare
+spostare un suono
+Livello…
+Allinea all'inizio del brano
+Sostituisci il suono…
+Elimina questo suono
+Suono illeggibile: %s
+Livello del suono
+livello di un suono
+Sostituisci il suono
+sostituire un suono
+Lettura di «%s»…
+Import Ableton
+Nessuna traccia MIDI con clip in questo progetto.
+Drum Rack
+%d clip
+Quale traccia contiene la batteria?
+Le clip di questa traccia non contengono note.
+Per ogni nota suonata nel progetto, scegli lo strumento JossLink («—» = ignora). Tra virgolette: il nome del pad nel Drum Rack di Ableton.
+— (ignora)
+nota %d · %d colpi
+Assegnazione strumenti · %s
+Conferma
+Sequenze esistenti: una clip = una sequenza (%d clip)
+Brano completo: l'arrangiamento diviso in parti, concatenate come in Ableton
+Brano completo, ottimizzato: il minor numero di sequenze possibile, senza cambiare una nota
+Brano completo, semplificato: idem, e le varianti che differiscono di 1 o 2 colpi vengono unite
+Cosa vuoi importare?
+Ricerca della suddivisione migliore…
+Niente da importare.
+%d sequenze, %d blocchi nel brano.
+Tempo del file: %d bpm.
+Limite di %d sequenze raggiunto: %d parti diverse non sono state importate.
+Tutto ciò che supera 64 passi è stato tagliato.
+Semplificazione: %d colpi modificati per unire le varianti.
+La nota %s (%d) non è stata assegnata (%d volte).
+Il brano non è ancora salvato: Save per tenerlo.
+importare un file MIDI
+Limite di %d sequenze raggiunto: file successivi ignorati.
+file MIDI illeggibile
+Pattern importato.
+%d sequenze importate.
+1 sequenza importata.
+Prova un'altra tabella, oppure imposta queste note in Config e scegli «Note del kit attuale».
+La nota %s (%d) non ha uno strumento dedicato: suonata su «%s» (%d volte).
+Se non è il suono giusto, scegli «La mia tabella» e assegna questa nota a uno strumento.
+Import MIDI
+Ultimo messaggio ricevuto: 
+Tocca «Impara» poi premi il pedale. Start avvia la canzone (o il pattern se non c'è arrangiamento); Stop ferma tutto (canzone, sequenza o pattern) e torna all'inizio. Un pedale di sequenza la suona in loop; se sta già suonando qualcosa, subentra a fine battuta (sincro), alla fine della sequenza in corso, o subito in legato (riprende dalla stessa posizione, modulo la sua lunghezza), secondo l'impostazione qui sotto.
+Ingressi MIDI ascoltati: 
+nessuno (collega la pedaliera / l'interfaccia)
+Ultimo messaggio ricevuto: —
+Cambio di sequenza: 
+Fine battuta (sincro)
+Fine sequenza
+Legato (mantiene la posizione)
+Avvia %s
+Crea delle sequenze nel modo Song per poterle avviare con la pedaliera.
+Pedaliera
+Premi il pedale…
+Impara
+— (nessuna)
+Automatica (lingua del telefono)
+Cartella di salvataggio
+Scegli una cartella sul telefono…
+Nessun selettore di file su questo telefono
+Torna alla memoria interna
+Tornare alla memoria interna? I file della cartella verranno copiati lì (non si cancella nulla).
+Consiglio: crea una cartella «JossLink» in Documenti. Brani, pattern, kit e setlist sono salvati lì (con le tue cartelle di set) e restano visibili e copiabili da un computer.
+Uscita MIDI
+(nessuna)
+Canale MIDI
+Uscita audio
+Allineamento della barra di riproduzione
+   + se la barra è in ritardo sul suono, − se è in anticipo
+Drum machine
+Scegli una macchina (preset delle note)…
+Preset macchina
+ — conferma con OK
+Imposta note e canale per la tua macchina. «—» = suono assente sulla macchina (nota -1: non viene inviato nulla via MIDI). Poi puoi modificare tutto a mano.
+Strumenti  (nome · nota MIDI · prova · ♪ campione)
+Caricamento di «%s»…
+drum machine MIDI se collegata, altrimenti telefono
+suonato dal telefono
+Nomi delle note: 
+Roland (36 = C2, 60 = C4)
+Ableton (36 = C1, 60 = C3)
+Velocity
+Normale
+     Accento (pressione lunga)
+Pedaliera MIDI (impostazioni salvate nella canzone)
+Imposta la pedaliera…
+Kit di assegnazione (cambiare drum machine)
+Nome del kit
+Salva questo kit
+Kit «%s» salvato
+Carica un kit…
+Nessun kit salvato
+Carica un kit
+Kit caricato — conferma con OK
+Eliminare il kit «%s»?
+Recupera i sample da un kit…
+1 sample
+%d sample
+Nessun kit salvato con sample
+Recupera i sample da…
+%d sample recuperati (gli altri strumenti non cambiano) — conferma con OK
+Suggerimento: sulla griglia, tocca il nome di uno strumento per ascoltarlo. Se un suono non suona, controlla i numeri di nota impostati nella drum machine (menu MIDI) e impostali qui se sono diversi.
+Configurazione
+Diagnostica MIDI / USB
+Aggiorna
+Riconnetti
+Cambia campione…
+Sempre suonato dal telefono (campione)
+Drum machine MIDI se c'è un'uscita MIDI collegata, altrimenti il campione
+Rimuovi il campione (torna alla drum machine / suono interno)
+Scegli un campione…
+Campione di «%s»
+Suono «%s» illeggibile: %s
+Auto (MIDI se collegato, altrimenti suoni interni)
+Solo MIDI
+Solo suoni interni
+MIDI + suoni interni
+file troppo grande
+non è un file MIDI
+formato temporale SMPTE non supportato
+traccia MIDI illeggibile
+file MIDI troncato
+Dispositivo MIDI
+Dispositivo MIDI 
+Senza titolo
+impossibile creare la cartella 
+impossibile creare 
+scrittura impossibile
+Telefono
++ Nuova sequenza
+♪ Audio
+Tocca qui per aggiungere un file audio (WAV, MP3…) in questo punto
+▶ in loop
+in attesa
+%d passi
+Durata 
+nessuna traccia audio in questo file
+formato audio non supportato
+file troppo lungo per la memoria del telefono
+▼ Instr. 7–12
+▼ Instr. 13–18
+▲ Instr. 1–6
+ · canale %d
+ vel. %d

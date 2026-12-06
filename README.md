@@ -1,0 +1,64 @@
+<p align="center"><img src="logo_512.png" width="160" alt="JossLink"></p>
+
+# JossLink
+
+**Séquenceur de boîte à rythme MIDI pour Android.** Programme tes rythmes sur le téléphone ou la tablette et pilote une vraie boîte à rythme (Roland TR-626, TR-8S, 909, Behringer RD-8, Korg Volca Beats…) par une interface USB-MIDI. Sans boîte à rythme branchée, l'appli joue elle-même les sons.
+
+*English below.*
+
+## Fonctions
+
+- **Grille de 18 instruments** sur 3 pages, jusqu'à 64 pas, accents (appui long), niveau par instrument.
+- **Mode Song** : des séquences (intro, couplet, refrain…) enchaînées en blocs sur une ligne de temps, zoom à deux doigts, annulation.
+- **Piste audio** : place des fichiers WAV / MP3 en parallèle des séquences (playback, intro…).
+- **Samples par instrument** : remplace un son par un fichier à toi, joué par le téléphone, ou par la boîte à rythme si elle est branchée.
+- **Préréglages de machines** (notes MIDI de nombreuses boîtes à rythme) et kits enregistrables.
+- **Import** de fichiers MIDI et de projets **Ableton Live (.als)**, avec optimisation du nombre de séquences.
+- **Setlists** pour le live, enchaînement des morceaux sans blanc.
+- **Footswitch MIDI** (MIDI learn) pour lancer / arrêter / changer de séquence.
+- Interface en français, anglais, espagnol, allemand, italien, portugais (et « Josslinkais »), aide intégrée.
+
+## Installer
+
+Télécharge `JossLink.apk` dans les [Releases](../../releases) et ouvre-le sur ton appareil Android (6.0 ou plus récent). Il faut autoriser l'installation d'applications de sources inconnues.
+
+Matériel pour piloter une boîte à rythme : une interface USB-MIDI (ou une boîte à rythme avec MIDI par USB) et, si besoin, un adaptateur USB-C OTG.
+
+## Compiler
+
+Aucune dépendance, pas de Gradle : seulement le SDK Android (build-tools, plateforme `android-34`) et un JDK.
+
+```bash
+./build.sh
+```
+
+Le script compile les ressources (aapt2), le Java (javac), le DEX (d8), puis signe l'APK (apksigner). Au premier lancement, il crée une clé de signature dans `keystore/` avec un mot de passe aléatoire dans `keystore/password`. Ce dossier n'est jamais publié : garde-le précieusement, il faut la même clé pour mettre à jour l'appli sans la désinstaller.
+
+Variables utiles : `ANDROID_HOME` (SDK, par défaut `~/Library/Android/sdk`), `JAVA_HOME` (par défaut le JDK d'Android Studio), `JOSSLINK_KS_PASS` (mot de passe de la clé, à la place du fichier).
+
+## Organisation du code
+
+| Dossier | Contenu |
+|---|---|
+| `src/com/drumseq/app/` | Code Java de l'appli (interface, séquenceur, moteur audio, MIDI, imports) |
+| `assets/help/` | Pages d'aide, une par langue |
+| `assets/i18n/` | Traductions générées (ne pas modifier à la main) |
+| `assets/samples/` | Sons intégrés |
+| `tools/` | Outils de traduction : `i18n_keys.py` extrait les textes, `tools/i18n/<langue>.lines` contient les traductions, `i18n_build.py` génère `assets/i18n/` |
+| `res/` | Icônes et nom de l'appli |
+
+Les textes de l'interface sont écrits en français dans le code (`L.t("…")`) et servent de clé de traduction.
+
+## Licence
+
+[MIT](LICENSE)
+
+---
+
+## English
+
+**MIDI drum machine sequencer for Android.** Program beats on your phone or tablet and drive a real drum machine over a USB-MIDI interface. With no drum machine connected, the app plays the sounds itself.
+
+Features: 18-instrument step grid, song mode with arrangement timeline, audio track (WAV/MP3), per-instrument samples, drum machine presets, MIDI and Ableton Live (.als) import, live setlists, MIDI footswitch, 7 languages.
+
+Install the APK from the [Releases](../../releases) page, or build it with `./build.sh` (Android SDK + JDK only, no Gradle, no dependencies). Licensed under [MIT](LICENSE).

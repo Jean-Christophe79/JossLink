@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="x-jl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="help.css"></head><body>
+<!--LANG--><div class="lang"><a href="fr.html">Français</a><a href="en.html">English</a><a href="es.html">Español</a><a href="de.html">Deutsch</a><a href="it.html">Italiano</a><a href="pt.html">Português</a><a href="jl.html" class="on">Josslinkais 🤪</a></div><!--/LANG-->
+
+<h1><img src="logo.png" alt="" style="width:56px;height:56px;vertical-align:middle;margin-right:12px">JossLink — Hilfu-desu!</h1>
+<p class="note">Salam-bonjour, tovarich-amigo! Dis ist ein sekuencator-kun por pilotar tu boom-kasten via MIDI (o tocar los sonidos interno-chan). Hakuna problema, todo es tradukado-shita.</p>
+<nav><a href="#start">Startu-ya</a><a href="#grid">Gridski</a><a href="#bar">Barra-oben</a><a href="#song">Songu Modo</a><a href="#foot">Piedoswitch</a><a href="#import">MIDI-importa</a><a href="#als">Ableton-importa</a><a href="#config">Konfig-sama</a><a href="#files">Save / Load</a><a href="#setlist">Setlistu</a></nav>
+
+<h2 id="start">Startu-ya</h2>
+<ul>
+<li>Plugga la interfaz USB-MIDI dans le telefonski (adaptador USB-C / hubbo), su <b>MIDI OUT</b> nach <b>MIDI IN</b> de la boom-kasten. Yalla!</li>
+<li>Öffnu <span class="k">Config</span> → <b>Chusa una maschinka (preset de notas)…</b>: las notas y el kanalo sont auto-réglé-shita por tu maschinka. Wunderbaru.</li>
+<li>La linea unter el nomo dice el estado: MIDI konektado, sonidos interno-chan, o los dos-ni. Tappa ella por la <b>diagnostika MIDI / USB</b>, da?</li>
+</ul>
+
+<h2 id="grid">Gridski (patterno / sekuencia)</h2>
+<ul>
+<li><b>Tappu</b> una kaseta: nota on / off, voilà-nee.</li>
+<li><b>Lang-pressu</b>: <b>AKZENTO!!</b> (velocity 127 por défauto; normalski: 100).</li>
+<li><b>Schlepp</b> el dedo sur una linea o kolumna: pinta-pinta (o efface-efface) multi-kaseta en un coup.</li>
+<li><b>Swipe rapido-schnell</b> links / rechts: pagina antes / después (step 1–16, 17–32…).</li>
+<li>Pagina-tabbu en bas: tappa por montrar. <b>Lang-pressu</b>: efface / kopiera / paste la pagina. Inshallah.</li>
+<li><b>Instr. 7–12 / 13–18</b> (knöpfu bas-gauche): banka siguiente — 1–6, 7–12 (tom-tom, timbaleski), 13–18 (rimu, cowbellu, tamburino, shakeru, claves, conga), y retorno. Punto verde = notas en otra banka, hai!</li>
+<li><b>Nomo de instrumento</b>: tappu = ecouta; <b>presso longu (brrr) puis schlepp gauche / droite</b> = nivel −20 dB a +6 dB (envoyé como MIDI velocity, sugoi).</li>
+</ul>
+
+<h2 id="bar">Barra-oben</h2>
+<ul>
+<li><span class="k">▶</span> jouer-ya, <span class="k">■</span> stoppu (retour al komienzo, nazad).</li>
+<li><span class="k">−</span> / <span class="k">+</span> tempo-ski (lang-pressu: ±10). Tappa el número por escribir (30–300 bpm, ne plus, nyet).</li>
+<li><b>Longitudo</b>: patterno 16 → 32 → 64 step; sekuencia 1 a 64 como tu quieres-desu.</li>
+<li><span class="k">Pattern / Song</span> (knöpfu dos linea): el modo aktivo es blanco-shiro, el otro gris-grau. Tappa por cambiar. Easy-peasy-lemon-squeezy.</li>
+<li><span class="k">?</span>: esta hilfu. Tu es aquí, bravo-sensei.</li>
+</ul>
+
+<h2 id="song">Songu Modo</h2>
+<p>Un songu kontiene hasta 16 <b>sekuencias</b> (Intro, Kupleto, Refrän-ya…) y un <b>arrangemento</b>: la lista de blokku a jouer, ichi-ni-san-shi. Más de 6? Swipu arriba / abajo, sugoi. <b>Pinchu con dos dedos</b>: horizontal = el tiempo (todo el songu, sugoi), vertikal = las linias (todas las sekuencias, ichi-ni-san).</p>
+<ul>
+<li><b>+ Nueva sekuencia</b>: nomo, steps, kontenido de départ (grid vacío, <b>MIDI-fail</b>, kopia del patterno, patterno salvado).</li>
+<li><b>Tappu el nomo</b>: edita gridski, renomma / steps, duplika, kaputt-machen (supprimer).</li>
+<li><b>Lang-pressu el nomo y schlepp</b> arriba o abajo: reordena las sekuencias (numeros y arrangemento siguen, comme par magie-mahou).</li>
+<li><b>Tappa en la linea</b>: añade un blokku al final; tappa en la kolumna de otro blokku: lo remplaza. Logik-logique.</li>
+<li><b>Tappa un blokku</b>: selekto-desu (nada kambia); <b>doublu-tappa</b>: kaputt.</li>
+<li><b>Lang-pressu un blokku</b> y swipu links / rechts: moovu; sin moovu: menu (duplika, bouge, kaputt).</li>
+<li><b>↶</b> (arriba, Songu Modo): annulu-nein la última bêtise, mehrmals si nécessaire, sugoi.</li>
+<li><b>Pista ♪ Audio-chan</b> (abajo): un WAV / MP3 kon las sekuencias, sugoi. Tappa un vacío: el sono komienza aquí. Doublu-tappa = kaputt, lang-pressu y swipu = moovu. Toka hasta el final, ■ Stop = nyet. Siempre por el telefono. Swipu sobre « ♪ Audio » por el volumu de toda la pista, sugoi. Stereo = un solo sono; mono = las dos orejas.</li>
+<li><span class="k">▶</span> joua todo el songu y stoppu al final; <span class="k">■</span> retour al komienzo. Fertig!</li>
+<li>Editando una sekuencia, el knöpfu <span class="k">◀ Nazad-modoru al Songu</span> (o la tecla retour del telefonski) te ramène a la lista de sekuencias. Easy-desu.</li>
+<li><b>Nivelos = mixu-tablo</b>: glissa links/rechts sobre el nomo de un instrumento en el gridski. Un solo réglage por todo — patternos, songus, setlistu — cambiable en live, sugoi. No salvado en los songus.</li>
+</ul>
+
+<h2 id="foot">Piedoswitch MIDI</h2>
+<p><span class="k">Config</span> → <b>Règle el piedoswitch…</b>. Los réglagos sont salvados <b>dans el songu</b>, toujours-itsumo.</p>
+<ul>
+<li>Todas las entradas MIDI sont escuchadas (pedalboard USB, interfaz MIDI…). El último messagio recibido se montra, por verifikar, da da.</li>
+<li><b>Lernu</b>: tappa <b>Lernu</b> al lado de una funktion, después stampa el switch con el pie-ashi. Reconocido: Note On, Control Change (≥ 64), Program Change, Start / Stop MIDI. <b>✕</b> efface.</li>
+<li><b>Start</b>: lanza el songu (o el patterno). <b>Stop</b>: stoppu y retour.</li>
+<li><b>Sekuencia n</b>: joua esta sekuencia en loopu. Si algo joua ya, ella prend el relevo según el modo (kadro orange = attendre-matte, verde = loopu-loopu).</li>
+</ul>
+<h3>Modos de enchaînamento</h3>
+<ul>
+<li><b>Fin de mesura (synchro-perfekto)</b>: la nueva sekuencia start desde el komienzo a la próxima mesura (16 step). Synchro-perfekto.</li>
+<li><b>Fin de sekuencia</b>: al final de la sekuencia (o del blokku) en kurso.</li>
+<li><b>Legato</b>: sofort-tout-de-suite, gardando la posición en la mesura (modulo la longitudo de la nueva). Matematika-kawaii.</li>
+</ul>
+
+<h2 id="import">MIDI-importa (Ableton-san…)</h2>
+<ul>
+<li>En Ableton: klik-droit sur un klippu de batería → <b>Export MIDI Clip…</b> (.mid). Kopia el fail al telefonski (kabel, kumo-cloud…).</li>
+<li><b>Patterno</b>: <span class="k">Load</span> → <b>Importa un MIDI-fail en el patterno…</b>.</li>
+<li><b>Sekuencia</b>: en Songu Modo, <b>+ Nueva sekuencia</b> → <b>Importa un MIDI-fail (export Ableton-san…)</b>.</li>
+<li><b>Songu komplett</b>: en Songu Modo, <span class="k">Load</span> → <b>Importa MIDI-fails (una sekuencia por fail)…</b>: chusa multi-fail, cada uno devient una sekuencia en el arrangemento (16 max, nicht mehr, basta).</li>
+<li>Después chusa <b>de dónde viene el fail</b>: la tabla de konversion traduce las notas a los 18 instrumentos. Por Ableton (Drum Rack): <b>Ableton Drum Rack</b>. Memorisado, arigato.</li>
+<li>Las notas sont kalé a la double-kroche; velocity ≥ 115 → <b>AKZENTO</b>. Longitudo = la del klippu (64 step max). Tempo del fail = tempo, logisch-desu.</li>
+<li>Notas sin instrumento = lista al final: proba otra tabla, o règle tus notas en Config y chusa <b>Notas del kitto aktual (réglé en Config)</b>.</li>
+<li><b>Mi tabla-perso</b>: si tu Drum Rack es un poco loco-chan (hi-hats invertidos, oops), tappa <b>Modifika mi tabla…</b> y escribe por cada instrumento la nota de tu fail. Salvada-shita y premier en la lista. Banzai!</li>
+</ul>
+<p class="note">Ableton dice nota 36 = "C1", Roland dice "C2": misma nota, solo el nomo de la oktava cambia. Drama-nashi. JossLink parla Roland (60 = C4) por défauto; Config → <b>Nomo de las notas</b> por parlar Ableton-san.</p>
+
+<h2 id="als">Importa un projekto Ableton (.als), sugoi!</h2>
+<ul>
+<li>Kopia el fail <b>.als</b> sur el telefono-denwa, después <span class="k">Load</span> → <b>Importa un projekto Ableton (.als)…</b>. El fail es solo lekturado, jamás tokado, promis.</li>
+<li>Si hay multi-pista MIDI, chusa la pista de la batteria (las pistas con Drum Racku son en primero).</li>
+<li><b>Affektación</b>: cada nota del projekto es listada con, entre comillas, el nomo de su pad en el Drum Racku (« Kick », « Hihat Closed 707 »…) y el número de bumm-bumm. Chusa el instrumento JossLink, o « — » por ignora-shite. JossLink propone una affektación por los nomos; multi-notas pueden ir al mismo instrumento. Cada projekto tiene su Drum Racku, entonces la pregunta es a cada importu, wakatta?</li>
+<li><b>Sekuencias existentas</b>: cada clipu (arrangemento, después session) devient una sekuencia, reducida a su loopu más kurto si se repite. Los clipus idénticos: una sola vez, basta.</li>
+<li><b>Songu kompleto — por partus</b>: el arrangemento es kortado a los débuts / fines de clipus; cada parte es reducida a su loopu (16, 32, 48 o 64 pasos) y el songu enchaîna todo como en Ableton, silencio-shizuka incluido. Las partes llevan el nomo de los clipus.</li>
+<li><b>Songu kompleto, optimizado</b> (por defekto): JossLink searchu el kutting con el minimum de sekuencias, ni una nota kaputt. Blokku más largos, sugoi.</li>
+<li><b>Songu kompleto, simplifikado</b>: idem, y las variantas casi-pareil (1 o 2 bumm) fusionnu-desu. El raporto dice kuántos.</li>
+<li>Tempo del projekto repriso, velocity ≥ 115 → akzento-ya. 16 sekuencias max, nicht mehr. El songu importado no es salvado: <span class="k">Save</span> por guardarlo!</li>
+</ul>
+
+<h2 id="config">Konfig-sama</h2>
+<ul>
+<li><b>Salida MIDI</b>: el porto de la interfaz. Kanalo MIDI: 10 por la majorité de boom-kasten.</li>
+<li><b>Salida sono</b>: Auto (MIDI si interfaz, sino sonidos interno-chan), solo MIDI, solo interno, o los dos-ni.</li>
+<li><b>Kalage de la barra</b>: + si la barra es en retardo sur el sono, − si es en avance (5 ms por paso, piano-piano).</li>
+<li><b>Boom-kasten</b>: preset de notas por cada maschinka. "—" / nota −1 = sono inexistente: nada envoyé, nichts, rien, nada, nani mo.</li>
+<li><b>Instrumentos</b>: nomo de cada uno y su nota MIDI chusada en un menu-chan (G#-1 a G3 + notas konocidas de la maschinka), con el nomo del sono del fabrikanto entre parentesis, sugoi. ▶ por testar. Sin boom-kasten (sonidos interno-chan), cada instrumento joua el sono de su nota: chusa « Cowbell » o « Hi Agogo » y voilà, eso escuchas-desu. Todos los sonos de la TR-626 imitados (synthesu, mahou).</li>
+<li><b>♪ Samplu</b>: tu propio sono por instrumento, tokado por el telefono-chan (siempre), o por la boxu MIDI si branchu. ▶ = escuchu. Guardado kon el kit, sugoi.</li>
+<li><b>Velocitas</b>: normalski y akzento.</li>
+<li><b>Kitto</b>: salva / recarga tus affectationes (lang-pressu un kitto por kaputt).</li>
+<li><b>Nomo de las notas</b>: Roland-san (36 = C2) o Ableton-san (36 = C1). Solo el display cambia, los números restan los mismos. Peace & arigato.</li>
+</ul>
+<h3>Maschinkas preréglados</h3>
+<table>
+<tr><th>Machine</th><th>Kick</th><th>Snare</th><th>OH</th><th>CH</th><th>Clap</th><th>Crash</th></tr>
+<tr><td>General MIDI</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Ableton Drum Rack</td><td>36</td><td>37 / 38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-626 / 707 / 727</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-505</td><td>35</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-909 / TR-8 / TR-8S</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-6S / TR-06</td><td>36</td><td>38</td><td>46</td><td>42</td><td>—</td><td>— / 49</td></tr>
+<tr><td>Behringer RD-6 / RD-8</td><td>36</td><td>40</td><td>46</td><td>42</td><td>39</td><td>51</td></tr>
+<tr><td>Behringer RD-9</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Behringer RD-78</td><td>36</td><td>40</td><td>80</td><td>46</td><td>39</td><td>49</td></tr>
+<tr><td>Korg Volca Beats</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+</table>
+<p class="note">Siempre verifika el menu MIDI de tu maschinka: muchas permiten cambiar las notas. Prost & kampai!</p>
+
+<h2 id="files">New / Save / Load</h2>
+<ul>
+<li><span class="k">New</span>: komienzo de zero-zero — nuevo songu o patterno vacío (pregunta si el trabajo no es salvado, abunai).</li>
+<li><span class="k">Save</span>: salva el patterno o el songu con un nomo, en el <b>dossieru</b> (set) que tu chusas — « + Nuevo dossieru… » por krear uno. El punto ● = no salvado, abunai.</li>
+<li><span class="k">Load</span>: naviga en tus dossierus (📁, « ◀ .. » por subir-nobori) y abre un patterno o songu, importa un MIDI-fail, o gestiona tus setlistu. Lang-pressu por kaputt (un dossieru solo si vacío-kara).</li>
+<li><b>Doko son los fails?</b> Config → <b>Dossieru de salvamento</b> → « Chusa un dossieru en el telefonski… » (krea <i>Documentos/JossLink</i>). Todo es en Morceaux/, Patterns/, Kits/ y Setlists/, visible desde un komputer-san. Tus fails existentes son kopiados. Sino, quedan en la memoria interna-chan (invisible, kaputt si desinstalas).</li>
+<li>El trabajo en kurso se salva auto-matiko (retorna al próximo lanzamento).</li>
+</ul>
+<h2 id="setlist">Setlistu (live-desu)</h2>
+<ul>
+<li>Una setlistu = lista ordenada de songus por un konzerto. <span class="k">Load</span> → <b>Setlistu (live-desu)…</b> → « Nueva setlistu »: un nomo, añade songus (de cualquier dossieru), ordena con ▲ ▼, ✕ por kaputt.</li>
+<li><b>Enchaîna sin stoppu</b> (kochado): al final de un songu, el siguiente parte sofort, a su tempo, sin hueco. No kochado: stoppu, y el siguiente es cargado, pronto con ▶.</li>
+<li>« ▶ Joua esta setlistu » carga el 1er songu. Abajo: « Setlistu 2/8 ▸ songu siguiente ».</li>
+<li>En live, tappa el <b>campo del medio</b> (nomo del songu, a la izquierda de Pattern/Song): la setlistu aparece (▶ en kurso, ⏭ siguiente).<br>
+— durante la lectura, un <b>tap</b> chusa el songu que viene <b>después-ato</b>;<br>
+— un <b>lang-pressu</b> lo lanza <b>ima, sofort</b>;<br>
+— en stoppu, un tap lo carga.</li>
+<li>« Sortir de la setlistu » = normal. Lang-pressu en el campo del medio = diagnostika MIDI.</li>
+<li>Shortcuttu: tappa el <b>campo del medio</b> (sin setlistu activa, abre la lista), o <span class="k">Save</span> → « Añade « songu » a una setlistu… » por krear una setlistu o añadir el songu.</li>
+</ul>
+</body></html>

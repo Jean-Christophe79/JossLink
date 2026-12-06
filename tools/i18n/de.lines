@@ -1,0 +1,326 @@
+keine Ableton-Projektdatei (.als)
+MIDI-Unterstützung: 
+USB-Host-Unterstützung (OTG): 
+== MIDI-Geräte (MidiManager) ==\n
+MidiManager nicht verfügbar\n
+(keine)\n
+   nutzbare Ausgänge (in ports): 
+  · Eingänge (out ports): 
+\n== Angeschlossene USB-Geräte ==\n
+UsbManager nicht verfügbar\n
+(keine) → das Telefon sieht NICHTS am USB:\n
+   - OTG deaktiviert? (Einstellungen > Verbindungen)\n
+   - Hub schaltet nicht in den Host-Modus / keine Stromversorgung?\n
+   - MIDI-Interface direkt anschließen\n
+     (einfacher USB-C → USB-A-Adapter)\n
+  (Klasse 
+   Interface 
+ : Klasse 
+ / Unterklasse 
+ Endpoints
+  ← Standard-MIDI
+  ← proprietär
+  ← Hub
+   ⚠ kein Standard-MIDI-Interface: Android erkennt es nicht als MIDI\n
+ja
+NEIN
+virtuell
+In der App (vom Telefon aus unsichtbar)
+Dieses Telefon unterstützt kein MIDI.
+◀ Zurück\nzum Song
+Song · Seq.
+MIDI: %s · Kanal %d
+MIDI: kein Interface
+MIDI nicht verfügbar
+Interne Sounds
+ + interne Sounds
+ + Samples
+ — hier lange drücken: Diagnose
+♫ „%s“ läuft (Song-Modus) · Instrument lange drücken und wischen, um den Pegel einzustellen
+Anzahl Steps von „%s“ (1–64)
+Abbrechen
+Der Song ist leer: tippe auf eine Zeile, um Blöcke hinzuzufügen
+Kein MIDI-Ausgang verbunden
+Raster %s
+Löschen
+Kopieren
+Einfügen
+Achtung
+Raster %s löschen?
+Raster %s kopiert
+Eingefügt in %s
+Raster bearbeiten
+Umbenennen / Anzahl Steps
+Sequenz duplizieren
+Sequenz löschen
+Sequenz duplizieren
+ bis
+Sequenz „%s“ und alle ihre Blöcke im Song löschen?
+Löschen
+Sequenz löschen
+Name (die Nummer %d. wird automatisch ergänzt)
+Intro, Strophe, Refrain, Bridge…
+Anzahl Steps (1 bis 64)
+Startinhalt
+Leeres Raster
+MIDI-Datei importieren (Ableton-Export…)
+Kopie des aktuellen Patterns („%s“)
+Pattern „%s“
+Neue Sequenz %d
+Sequenz %d
+neue Sequenz
+Sequenz ändern
+Ladefehler: 
+Block hinzufügen
+Block ersetzen
+Doppeltippen: Block löschen · lange drücken: verschieben (oder Menü)
+Block löschen
+Block gelöscht · ↶ zum Rückgängigmachen
+Block verschieben
+Sequenz verschieben
+%s verschoben
+Duplizieren (Kopie dahinter einfügen)
+Nach links verschieben
+Nach rechts verschieben
+Diesen Block löschen
+Block %d: %s
+Nichts rückgängig zu machen
+Rückgängig: %s
+Ordner: 
+(Hauptordner)
++ Neuer Ordner…
+Speichern
+Leerer Name
+„%s“ existiert bereits. Ersetzen?
+Ersetzen
+Z. B. Konzert Pogo, Proben…
+Neuer Ordner
+Fehler: 
+Das Pattern „%s“
+Den Song „%s“
+„%s“ zu einer Setlist hinzufügen…
+Neuer Song (leer)
+Neues Pattern (leer)
+Neu
+Pattern speichern
+Pattern gespeichert
+Fehler beim Speichern: 
+Song speichern
+Song gespeichert
+Einen Song…
+Ein Pattern…
+MIDI-Dateien importieren (eine Sequenz pro Datei)…
+Setlists (live)…
+Ableton-Projekt importieren (.als)…
+MIDI-Datei ins Pattern importieren…
+Laden
+Der Song hat bereits %d Sequenzen
+Song laden
+Pattern laden
+Neuer Song
+Neu (leer)
+Noch kein Song gespeichert.
+Noch kein Pattern gespeichert.
+„%s“ löschen?
+Der Ordner ist nicht leer.
+„%s“ geladen
+Der aktuelle Song ist nicht gespeichert. Fortfahren?
+Das aktuelle Pattern ist nicht gespeichert. Fortfahren?
+Fortfahren
+Dateien werden kopiert…
+Speicherordner: %s (%d Dateien kopiert)
+Setlist %d/%d
+  ▸ Ende
+„%s“ nicht gefunden
+Setlist „%s“
+Danach: %s
+Schließen
+Verwalten…
+Setlist verlassen
+Tippen = nächster Song · lange drücken = sofort starten
+Tippen = laden · lange drücken = starten
+Speichere zuerst den Song und füge ihn dann einer Setlist hinzu.
++ Neue Setlist
+„%s“ hinzufügen zu…
+„%s“ zu „%s“ hinzugefügt (%d Songs)
+Setlists
+Neue Setlist
+Noch keine Setlist. Eine Setlist spielt deine Songs live nacheinander: tippe auf „Neue Setlist“ oder speichere einen Song und dann Save → „Zu einer Setlist hinzufügen…“.
+Name der Setlist
+Songs ohne Pause aneinanderreihen (sonst: Stopp am Ende, der nächste ist bereit)
+Keine Songs: tippe auf „+ Songs hinzufügen…“.
++ Songs hinzufügen…
+Songs hinzufügen
+Hinzufügen
+Setlist
+▶ Diese Setlist spielen
+Die Setlist ist leer.
+Setlist gespeichert
+Keine Dateiauswahl auf diesem Telefon
+Meine eigene Tabelle (mein Drum Rack)
+Noten des aktuellen Kits (in Config eingestellt)
+Die Datei stammt von…
+Importieren
+Meine Tabelle bearbeiten…
+Für jedes Instrument die Note in deiner MIDI-Datei („—“ = keine). Z. B. Ableton Drum Rack: Kick C1 = 36, Snare C#1 = 37…
+Meine eigene Tabelle
+Eigene Tabelle gespeichert
+Audiodatei importieren (WAV, MP3…)…
+Kopiere „%s“…
+nicht lesbar
+„Audio“ lange drücken, dann nach links / rechts wischen, um den Spurpegel einzustellen · Spur antippen, um einen Sound hinzuzufügen
+Sound bei %s hinzufügen
+Sound hinzufügen
+„%s“ ist an dieser Stelle schon in der Spur: beide Kopien würden gleichzeitig spielen (doppelter, versetzter Sound). Trotzdem hinzufügen?
+Doppeltippen: Sound löschen · lange drücken: verschieben (oder Menü)
+Sound löschen
+Sound gelöscht · ↶ zum Rückgängigmachen
+Sound verschieben
+Pegel…
+An den Songanfang setzen
+Sound ersetzen…
+Diesen Sound löschen
+Sound nicht lesbar: %s
+Pegel des Sounds
+Pegel eines Sounds
+Sound ersetzen
+Sound ersetzen
+„%s“ wird gelesen…
+Ableton-Import
+Keine MIDI-Spur mit Clips in diesem Projekt.
+Drum Rack
+%d Clips
+Welche Spur enthält das Schlagzeug?
+Die Clips dieser Spur enthalten keine Noten.
+Wähle für jede im Projekt gespielte Note das JossLink-Instrument („—“ = ignorieren). In Anführungszeichen: der Pad-Name im Drum Rack von Ableton.
+— (ignorieren)
+Note %d · %d Schläge
+Instrumentzuordnung · %s
+OK
+Vorhandene Sequenzen: ein Clip = eine Sequenz (%d Clips)
+Ganzer Song: das Arrangement in Teile zerlegt, aneinandergereiht wie in Ableton
+Ganzer Song, optimiert: so wenige Sequenzen wie möglich, ohne eine einzige Note zu ändern
+Ganzer Song, vereinfacht: ebenso, und Varianten mit 1 oder 2 Schlägen Unterschied werden zusammengelegt
+Was soll importiert werden?
+Suche die beste Aufteilung…
+Nichts zu importieren.
+%d Sequenzen, %d Blöcke im Song.
+Tempo der Datei: %d bpm.
+Limit von %d Sequenzen erreicht: %d verschiedene Teile wurden nicht importiert.
+Alles über 64 Steps wurde abgeschnitten.
+Vereinfachung: %d Schläge geändert, um Varianten zusammenzulegen.
+Die Note %s (%d) wurde nicht zugeordnet (%d-mal).
+Der Song ist noch nicht gespeichert: Save, um ihn zu behalten.
+MIDI-Datei importieren
+Limit von %d Sequenzen erreicht: weitere Dateien ignoriert.
+MIDI-Datei unlesbar
+Pattern importiert.
+%d Sequenzen importiert.
+1 Sequenz importiert.
+Probiere eine andere Tabelle oder stelle diese Noten in Config ein und wähle „Noten des aktuellen Kits“.
+Die Note %s (%d) hat kein eigenes Instrument: gespielt auf „%s“ (%d-mal).
+Falls das nicht der richtige Sound ist, wähle „Meine eigene Tabelle“ und ordne diese Note einem Instrument zu.
+MIDI-Import
+Zuletzt empfangen: 
+Tippe auf „Lernen“ und tritt dann den Schalter. Start startet den Song (oder das Pattern, wenn es kein Arrangement gibt); Stop stoppt alles (Song, Sequenz oder Pattern) und geht zum Anfang. Ein Sequenz-Schalter spielt sie in Schleife; läuft schon etwas, übernimmt sie am Taktende (Sync), am Ende der laufenden Sequenz oder sofort im Legato (an derselben Position, modulo ihrer Länge), je nach Einstellung unten.
+Abgehörte MIDI-Eingänge: 
+keine (Fußschalter / Interface anschließen)
+Zuletzt empfangen: —
+Sequenzwechsel: 
+Taktende (Sync)
+Sequenzende
+Legato (behält die Position)
+%s starten
+Erstelle Sequenzen im Song-Modus, um sie per Fußschalter zu starten.
+Fußschalter
+Schalter treten…
+Lernen
+— (keine)
+Automatisch (Sprache des Telefons)
+Speicherordner
+Ordner auf dem Telefon wählen…
+Keine Dateiauswahl auf diesem Telefon
+Zurück zum internen Speicher
+Zurück zum internen Speicher? Die Dateien des Ordners werden dorthin kopiert (nichts wird gelöscht).
+Tipp: Lege in Dokumente einen Ordner „JossLink“ an. Songs, Patterns, Kits und Setlists liegen dort (mit deinen Set-Ordnern) und sind am Computer sichtbar und kopierbar.
+MIDI-Ausgang
+(keiner)
+MIDI-Kanal
+Tonausgabe
+Abgleich der Wiedergabeleiste
+   + wenn die Leiste dem Ton hinterherläuft, − wenn sie vorauseilt
+Drumcomputer
+Gerät wählen (Noten-Preset)…
+Geräte-Preset
+ — mit OK bestätigen
+Stellt Noten und Kanal für dein Gerät ein. „—“ = Sound auf dem Gerät nicht vorhanden (Note -1: es wird nichts per MIDI gesendet). Danach kannst du alles von Hand ändern.
+Instrumente  (Name · MIDI-Note · Test · ♪ Sample)
+Lade „%s“…
+MIDI-Drumcomputer wenn angeschlossen, sonst Telefon
+vom Telefon gespielt
+Notennamen: 
+Roland (36 = C2, 60 = C4)
+Ableton (36 = C1, 60 = C3)
+Velocities
+Normal
+     Akzent (lange drücken)
+MIDI-Fußschalter (Einstellungen im Song gespeichert)
+Fußschalter einstellen…
+Zuordnungs-Kits (Drumcomputer wechseln)
+Kit-Name
+Dieses Kit speichern
+Kit „%s“ gespeichert
+Kit laden…
+Kein Kit gespeichert
+Kit laden
+Kit geladen — mit OK bestätigen
+Kit „%s“ löschen?
+Samples aus einem Kit übernehmen…
+1 Sample
+%d Samples
+Kein gespeichertes Kit mit Samples
+Samples übernehmen aus…
+%d Samples übernommen (die anderen Instrumente bleiben gleich) — mit OK bestätigen
+Tipp: Tippe im Raster auf einen Instrumentnamen, um ihn anzuhören. Spielt ein Sound nicht, prüfe die im Drumcomputer eingestellten Notennummern (MIDI-Menü) und passe sie hier an, falls sie abweichen.
+Konfiguration
+MIDI-/USB-Diagnose
+Aktualisieren
+Neu verbinden
+Sample wechseln…
+Immer vom Telefon gespielt (Sample)
+MIDI-Drumcomputer, wenn ein MIDI-Ausgang angeschlossen ist, sonst das Sample
+Sample entfernen (zurück zum Drumcomputer / internen Sound)
+Sample wählen…
+Sample für „%s“
+Sound „%s“ nicht lesbar: %s
+Auto (MIDI wenn angeschlossen, sonst interne Sounds)
+Nur MIDI
+Nur interne Sounds
+MIDI + interne Sounds
+Datei zu groß
+keine MIDI-Datei
+SMPTE-Zeitformat nicht unterstützt
+MIDI-Spur unlesbar
+MIDI-Datei abgeschnitten
+MIDI-Gerät
+MIDI-Gerät 
+Ohne Titel
+Ordner kann nicht erstellt werden: 
+kann nicht erstellt werden: 
+Schreiben unmöglich
+Telefon
++ Neue Sequenz
+♪ Audio
+Hier tippen, um an dieser Stelle eine Audiodatei (WAV, MP3…) einzufügen
+▶ in Schleife
+wartet
+%d Steps
+Dauer 
+keine Audiospur in dieser Datei
+Audioformat nicht unterstützt
+Datei zu lang für den Telefonspeicher
+▼ Instr. 7–12
+▼ Instr. 13–18
+▲ Instr. 1–6
+ · Kanal %d
+ Vel. %d

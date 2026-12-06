@@ -1,0 +1,326 @@
+this is not an Ableton project (.als)
+MIDI support: 
+USB host support (OTG): 
+== MIDI devices (MidiManager) ==\n
+MidiManager unavailable\n
+(none)\n
+   usable outputs (in ports): 
+  · inputs (out ports): 
+\n== Connected USB devices ==\n
+UsbManager unavailable\n
+(none) → the phone sees NOTHING on USB:\n
+   - OTG disabled? (Settings > Connections)\n
+   - hub not switching to host mode / not powered?\n
+   - try the MIDI interface plugged in directly\n
+     (simple USB-C → USB-A adapter)\n
+  (class 
+   interface 
+ : class 
+ / subclass 
+ endpoints
+  ← standard MIDI
+  ← proprietary
+  ← hub
+   ⚠ no standard MIDI interface: Android won't see it as MIDI\n
+yes
+NO
+virtual
+Inside the app (not visible from the phone)
+This phone does not support MIDI.
+◀ Back\nto Song
+Song · seq.
+MIDI: %s · channel %d
+MIDI: no interface
+MIDI not available
+Internal sounds
+ + internal sounds
+ + samples
+ — long press here: diagnostics
+♫ “%s” is playing (Song mode) · long press an instrument then swipe to set its level
+Number of steps of “%s” (1–64)
+Cancel
+The song is empty: tap a row to add blocks
+No MIDI output connected
+Grid %s
+Clear
+Copy
+Paste
+Warning
+Clear grid %s?
+Grid %s copied
+Pasted into %s
+Edit the grid
+Rename / number of steps
+Duplicate the sequence
+Delete the sequence
+duplicate the sequence
+ bis
+Delete the sequence “%s” and all its blocks in the song?
+Delete
+delete the sequence
+Name (number %d. is added automatically)
+Intro, Verse, Chorus, Bridge…
+Number of steps (1 to 64)
+Starting content
+Empty grid
+Import a MIDI file (Ableton export…)
+Copy of the current pattern (“%s”)
+Pattern “%s”
+New sequence %d
+Sequence %d
+new sequence
+edit the sequence
+Loading error: 
+add a block
+replace a block
+Double-tap: delete the block · long press: move it (or menu)
+delete a block
+Block deleted · ↶ to undo
+move a block
+move the sequence
+%s moved
+Duplicate (insert a copy after)
+Move left
+Move right
+Delete this block
+Block %d: %s
+Nothing to undo
+Undone: %s
+Folder: 
+(root)
++ New folder…
+Save
+Empty name
+“%s” already exists. Replace?
+Replace
+E.g. Pogo gig, Rehearsals…
+New folder
+Error: 
+The pattern “%s”
+The song “%s”
+Add “%s” to a setlist…
+New song (empty)
+New pattern (empty)
+New
+Save the pattern
+Pattern saved
+Save error: 
+Save the song
+Song saved
+A song…
+A pattern…
+Import MIDI files (one sequence per file)…
+Setlists (live)…
+Import an Ableton project (.als)…
+Import a MIDI file into the pattern…
+Load
+The song already has %d sequences
+Load a song
+Load a pattern
+New song
+New (empty)
+No saved song yet.
+No saved pattern yet.
+Delete “%s”?
+The folder is not empty.
+“%s” loaded
+The current song is not saved. Continue?
+The current pattern is not saved. Continue?
+Continue
+Copying files…
+Save folder: %s (%d files copied)
+Setlist %d/%d
+  ▸ end
+“%s” not found
+Setlist “%s”
+Next: %s
+Close
+Manage…
+Leave setlist
+Tap = next song · long press = start now
+Tap = load · long press = start
+Save the song first, then add it to a setlist.
++ New setlist
+Add “%s” to…
+“%s” added to “%s” (%d songs)
+Setlists
+New setlist
+No setlist yet. A setlist chains your songs for live shows: tap “New setlist”, or save a song then Save → “Add to a setlist…”.
+Setlist name
+Chain songs without stopping (otherwise: stop at the end, the next one is ready)
+No songs: tap “+ Add songs…”.
++ Add songs…
+Add songs
+Add
+Setlist
+▶ Play this setlist
+The setlist is empty.
+Setlist saved
+No file picker on this phone
+My custom table (my Drum Rack)
+Current kit notes (set in Config)
+The file comes from…
+Import
+Edit my table…
+For each instrument, the note in your MIDI file (“—” = none). E.g. Ableton Drum Rack: Kick C1 = 36, Snare C#1 = 37…
+My custom table
+Custom table saved
+Import an audio file (WAV, MP3…)…
+Copying “%s”…
+cannot read
+Long press “Audio” then swipe left / right to set the track level · tap the track to add a sound
+Add a sound at %s
+add a sound
+“%s” is already in the track at this point: both copies would play at once (doubled, offset sound). Add it anyway?
+Double-tap: delete the sound · long press: move it (or menu)
+delete a sound
+Sound deleted · ↶ to undo
+move a sound
+Level…
+Snap to the start of the song
+Replace the sound…
+Delete this sound
+Unreadable sound: %s
+Sound level
+sound level
+Replace the sound
+replace a sound
+Reading “%s”…
+Ableton import
+No MIDI track with clips in this project.
+Drum Rack
+%d clips
+Which track holds the drums?
+This track's clips contain no notes.
+For each note played in the project, pick the JossLink instrument (“—” = ignore). In quotes: the pad name in Ableton's Drum Rack.
+— (ignore)
+note %d · %d hits
+Instrument assignment · %s
+OK
+Existing sequences: one clip = one sequence (%d clips)
+Whole song: the arrangement split into parts, chained as in Ableton
+Whole song, optimized: as few sequences as possible, without changing a single note
+Whole song, simplified: same, and variants differing by 1 or 2 hits are merged
+What should be imported?
+Looking for the best split…
+Nothing to import.
+%d sequences, %d blocks in the song.
+File tempo: %d bpm.
+Limit of %d sequences reached: %d different parts were not imported.
+Everything beyond 64 steps was cut.
+Simplification: %d hits changed to merge variants.
+Note %s (%d) was not assigned (%d times).
+The song is not saved yet: Save to keep it.
+import a MIDI file
+%d-sequence limit reached: remaining files ignored.
+unreadable MIDI file
+Pattern imported.
+%d sequences imported.
+1 sequence imported.
+Try another table, or set these notes in Config and choose “Current kit notes”.
+Note %s (%d) has no dedicated instrument: played on “%s” (%d times).
+If that's not the right sound, choose “My custom table” and assign this note to an instrument.
+MIDI import
+Last message received: 
+Tap “Learn”, then press the switch. Start plays the song (or the pattern if there is no arrangement); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
+MIDI inputs listened to: 
+none (plug in the footswitch / interface)
+Last message received: —
+Sequence change: 
+End of bar (sync)
+End of sequence
+Legato (keeps position)
+Launch %s
+Create sequences in Song mode to be able to launch them with the footswitch.
+Footswitch
+Press the switch…
+Learn
+— (none)
+Automatic (phone language)
+Save folder
+Choose a folder on the phone…
+No file picker on this phone
+Back to internal storage
+Go back to internal storage? The folder's files will be copied there (nothing is deleted).
+Tip: create a “JossLink” folder in Documents. Songs, patterns, kits and setlists are stored there (with your set folders) and stay visible and copyable from a computer.
+MIDI output
+(none)
+MIDI channel
+Sound output
+Playhead calibration
+   + if the playhead lags behind the sound, − if it runs ahead
+Drum machine
+Choose a machine (note preset)…
+Machine preset
+ — confirm with OK
+Sets the notes and channel for your machine. “—” = sound not available on the machine (note -1: nothing is sent over MIDI). You can then edit everything by hand.
+Instruments  (name · MIDI note · test · ♪ sample)
+Loading “%s”…
+MIDI drum machine if connected, otherwise phone
+played by the phone
+Note names: 
+Roland (36 = C2, 60 = C4)
+Ableton (36 = C1, 60 = C3)
+Velocities
+Normal
+     Accent (long press)
+MIDI footswitch (settings saved in the song)
+Set up the footswitch…
+Assignment kits (switch drum machine)
+Kit name
+Save this kit
+Kit “%s” saved
+Load a kit…
+No saved kit
+Load a kit
+Kit loaded — confirm with OK
+Delete the kit “%s”?
+Get the samples from a kit…
+1 sample
+%d samples
+No saved kit with samples
+Get the samples from…
+%d samples copied (the other instruments don't change) — confirm with OK
+Tip: on the grid, tap an instrument name to hear it. If a sound doesn't play, check the note numbers set in your drum machine (MIDI menu) and set them here if they differ.
+Configuration
+MIDI / USB diagnostics
+Refresh
+Reconnect
+Change sample…
+Always played by the phone (sample)
+MIDI drum machine if a MIDI output is connected, otherwise the sample
+Remove the sample (back to the drum machine / internal sound)
+Choose a sample…
+Sample for “%s”
+Sound “%s” unreadable: %s
+Auto (MIDI if plugged in, otherwise internal sounds)
+MIDI only
+Internal sounds only
+MIDI + internal sounds
+file too big
+this is not a MIDI file
+SMPTE time format not supported
+unreadable MIDI track
+truncated MIDI file
+MIDI device
+MIDI device 
+Untitled
+cannot create folder 
+cannot create 
+cannot write
+Phone
++ New sequence
+♪ Audio
+Tap here to add an audio file (WAV, MP3…) at this point
+▶ looping
+waiting
+%d steps
+Duration 
+no audio track in this file
+unsupported audio format
+file too long for the phone's memory
+▼ Instr. 7–12
+▼ Instr. 13–18
+▲ Instr. 1–6
+ · channel %d
+ vel. %d

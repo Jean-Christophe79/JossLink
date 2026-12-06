@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="help.css"></head><body>
+<!--LANG--><div class="lang"><a href="fr.html">Français</a><a href="en.html">English</a><a href="es.html">Español</a><a href="de.html" class="on">Deutsch</a><a href="it.html">Italiano</a><a href="pt.html">Português</a><a href="jl.html">Josslinkais 🤪</a></div><!--/LANG-->
+
+<h1><img src="logo.png" alt="" style="width:56px;height:56px;vertical-align:middle;margin-right:12px">JossLink — Hilfe</h1>
+<p class="note">Step-Sequencer zum Ansteuern eines Drumcomputers per MIDI (oder zum Spielen der eingebauten Sounds).</p>
+<nav><a href="#start">Erste Schritte</a><a href="#grid">Raster</a><a href="#bar">Obere Leiste</a><a href="#song">Song-Modus</a><a href="#foot">Fußschalter</a><a href="#import">MIDI-Import</a><a href="#als">Ableton-Import</a><a href="#config">Config</a><a href="#files">Save / Load</a><a href="#setlist">Setlists</a></nav>
+
+<h2 id="start">Erste Schritte</h2>
+<ul>
+<li>Das USB-MIDI-Interface am Telefon anschließen (USB-C-Adapter / Hub), seinen <b>MIDI OUT</b> mit dem <b>MIDI IN</b> des Drumcomputers verbinden.</li>
+<li><span class="k">Config</span> → <b>Gerät wählen (Noten-Preset)…</b>: Noten und Kanal werden für deinen Drumcomputer eingestellt.</li>
+<li>Die Zeile unter dem Namen zeigt den Status: MIDI-Ausgang verbunden, interne Sounds oder beides. Antippen für die <b>MIDI-/USB-Diagnose</b>.</li>
+</ul>
+
+<h2 id="grid">Raster (Pattern / Sequenz)</h2>
+<ul>
+<li><b>Tippen</b> auf ein Feld: Note an / aus.</li>
+<li><b>Lange drücken</b>: <b>Akzent</b> (Akzent-Velocity, standardmäßig 127; normal: 100).</li>
+<li>Mit dem Finger über eine Zeile oder Spalte <b>ziehen</b>: setzt (oder löscht) mehrere Felder auf einmal.</li>
+<li><b>Schnell wischen</b> nach links / rechts: vorherige / nächste Seite (Steps 1–16, 17–32…).</li>
+<li>Seiten-Reiter unten: antippen zeigt die Seite. <b>Lange drücken</b>: Seite löschen / kopieren / einfügen.</li>
+<li><b>Instr. 7–12 / 13–18</b> (Taste unten links): zeigt die nächste Instrumentenseite — 1–6, dann 7–12 (Toms, Timbales, Ride), dann 13–18 (Rim Shot, Cowbell, Tambourin, Shaker, Claves, Conga), dann zurück. Ein grüner Punkt bedeutet Noten auf einer anderen Seite.</li>
+<li><b>Instrumentname</b>: tippen = anhören; <b>lange drücken (Vibration), dann nach links / rechts ziehen</b> = Pegel von −20 dB bis +6 dB (als MIDI-Velocity gesendet).</li>
+</ul>
+
+<h2 id="bar">Obere Leiste</h2>
+<ul>
+<li><span class="k">▶</span> Wiedergabe, <span class="k">■</span> Stopp (zurück zum Anfang).</li>
+<li><span class="k">−</span> / <span class="k">+</span> Tempo (lange drücken: ±10). Wert antippen, um ihn einzugeben (30–300 bpm).</li>
+<li><b>Länge</b>: Pattern 16 → 32 → 64 Steps; Sequenz frei von 1 bis 64 Steps.</li>
+<li><span class="k">Pattern / Song</span> (zweizeilige Taste): der aktive Modus ist weiß, der andere grau. Antippen wechselt zwischen Pattern und Song.</li>
+<li><span class="k">?</span>: diese Hilfe.</li>
+</ul>
+
+<h2 id="song">Song-Modus</h2>
+<p>Ein Song enthält bis zu 16 <b>Sequenzen</b> (Intro, Strophe, Refrain…) und ein <b>Arrangement</b>: die Abfolge der Blöcke. Ab 6 Sequenzen nach oben / unten wischen, um die anderen zu sehen. <b>Mit zwei Fingern zoomen</b>: Finger nebeneinander für die Zeit (herauszoomen = ganzer Song), übereinander für die Zeilen (herauszoomen = alle Sequenzen).</p>
+<ul>
+<li><b>+ Neue Sequenz</b>: Name, Anzahl Steps, Startinhalt (leeres Raster, <b>MIDI-Datei</b>, Kopie des Patterns, gespeichertes Pattern).</li>
+<li><b>Namen einer Sequenz antippen</b>: Raster bearbeiten, umbenennen / Steps ändern, duplizieren, löschen.</li>
+<li><b>Namen lange drücken und ziehen</b> nach oben oder unten: Sequenzen umsortieren (Nummern und Arrangement passen sich an).</li>
+<li><b>In die Zeile einer Sequenz tippen</b>: Block am Songende anfügen; in die Spalte eines Blocks einer anderen Sequenz tippen: ersetzt ihn.</li>
+<li><b>Block antippen</b>: wählt ihn aus (nichts ändert sich); <b>Doppeltippen</b>: löscht ihn.</li>
+<li><b>Block lange drücken</b> und nach links / rechts ziehen: verschieben; ohne Bewegung loslassen: Menü (duplizieren, verschieben, löschen).</li>
+<li><b>↶</b> (oben, Song-Modus): macht die letzte Änderung am Song rückgängig (Blöcke, Sequenzen hinzugefügt, gelöscht, umbenannt, verschoben), bei Bedarf mehrmals hintereinander.</li>
+<li><b>♪ Audio-Spur</b> (unten, über dem Lineal): spielt eine Audiodatei (WAV, MP3, AAC, FLAC, OGG…) parallel zu den Sequenzen, z. B. ein Playback oder ein Intro. Tippe auf eine freie Stelle der Spur: der Sound startet dort (auf den Schlag). Die Datei wird in den Ordner „Sons“ des Speicherordners kopiert. Tippen = auswählen, Doppeltippen = löschen, lange drücken und ziehen = verschieben (auf den Step), lange drücken ohne Bewegung = Pegel, an den Anfang, ersetzen, löschen. Der Sound spielt bis zu seinem Ende, auch nach dem letzten Block; ■ Stop schneidet ihn ab. Er kommt immer aus dem Telefon. Überlappende Sounds werden gestapelt (höchstens 8 gleichzeitig). Auf dem Feld „♪ Audio“ lange drücken und dann nach links / rechts wischen stellt den Pegel der ganzen Spur ein (−40 bis +6 dB, live beim Abspielen, mit dem Song gespeichert). Eine Stereodatei bleibt ein Sound in Stereo; eine Monodatei kommt auf beiden Kanälen.</li>
+<li><span class="k">▶</span> spielt den ganzen Song und stoppt am Ende; <span class="k">■</span> geht zum Anfang zurück.</li>
+<li>Beim Bearbeiten einer Sequenz führt die Taste <span class="k">◀ Zurück zum Song</span> (oder die Zurück-Taste des Telefons) zur Liste der Sequenzen zurück.</li>
+<li><b>Pegel = Mischpult</b>: im Raster auf einem Instrumentnamen nach links/rechts wischen. Eine Einstellung für alles — Patterns, Songs, Setlist — während der Wiedergabe änderbar. Sie wird nicht in den Songs gespeichert.</li>
+</ul>
+
+<h2 id="foot">MIDI-Fußschalter</h2>
+<p><span class="k">Config</span> → <b>Fußschalter einstellen…</b>. Die Einstellungen werden <b>im Song</b> gespeichert.</p>
+<ul>
+<li>Alle angeschlossenen MIDI-Eingänge werden abgehört (USB-Pedalboard, MIDI-Interface…). Die zuletzt empfangene Nachricht wird zur Kontrolle angezeigt.</li>
+<li><b>Lernen</b>: <b>Lernen</b> neben einer Funktion antippen, dann den Schalter treten. Erkannt: Note On, Control Change (gedrückt = Wert ≥ 64), Program Change, MIDI Start / Stop. <b>✕</b> löscht.</li>
+<li><b>Start</b>: startet den Song (oder das Pattern). <b>Stop</b>: stoppt und geht zum Anfang.</li>
+<li><b>Sequenz n</b>: spielt diese Sequenz in Schleife. Läuft schon etwas, übernimmt sie je nach Übergangsmodus (oranger Rahmen = wartet, grün = läuft).</li>
+</ul>
+<h3>Übergangsmodi</h3>
+<ul>
+<li><b>Taktende (Sync)</b>: die neue Sequenz startet am nächsten Takt (16 Steps) von vorn.</li>
+<li><b>Sequenzende</b>: am Ende der laufenden Sequenz (bzw. des Blocks).</li>
+<li><b>Legato</b>: sofort, die Position im Takt bleibt erhalten (modulo der Länge der neuen Sequenz).</li>
+</ul>
+
+<h2 id="import">MIDI-Dateien importieren (Ableton…)</h2>
+<ul>
+<li>In Ableton: Rechtsklick auf einen Drum-Clip → <b>MIDI-Clip exportieren…</b> (.mid). Datei aufs Telefon kopieren (Kabel, Cloud…).</li>
+<li><b>Pattern</b>: <span class="k">Load</span> → <b>MIDI-Datei ins Pattern importieren…</b>.</li>
+<li><b>Sequenz</b>: im Song-Modus <b>+ Neue Sequenz</b> → Startinhalt <b>MIDI-Datei importieren (Ableton-Export…)</b>.</li>
+<li><b>Ganzer Song</b>: im Song-Modus <span class="k">Load</span> → <b>MIDI-Dateien importieren (eine Sequenz pro Datei)…</b>: mehrere Dateien wählen, jede wird eine Sequenz und kommt ins Arrangement (max. 16).</li>
+<li>Dann wählen, <b>woher die Datei stammt</b>: die Umrechnungstabelle ordnet ihre Noten den 12 Instrumenten zu. Für Ableton (Drum Rack) <b>Ableton Drum Rack</b> wählen. Die Wahl wird gemerkt.</li>
+<li>Noten werden auf Sechzehntel quantisiert; Velocity ≥ 115 → <b>Akzent</b>. Länge = Cliplänge (max. 64 Steps). Das Tempo der Datei wird übernommen.</li>
+<li>Noten ohne passendes Instrument werden am Ende aufgelistet: andere Tabelle probieren oder die Noten in Config einstellen und <b>Noten des aktuellen Kits (in Config eingestellt)</b> wählen.</li>
+<li><b>Eigene Tabelle</b>: folgt dein Drum Rack nicht dem Standard (z. B. vertauschte Hi-Hats), tippe in der Tabellenliste auf <b>Meine Tabelle bearbeiten…</b> und gib für jedes Instrument die Note aus deiner Datei an. Sie wird gespeichert und oben in der Liste angeboten.</li>
+</ul>
+<p class="note">Ableton nennt Note 36 „C1“, Roland „C2“: es ist dieselbe Note, nur der Oktavname unterscheidet sich. JossLink verwendet standardmäßig die Roland-Konvention (60 = C4); Config → <b>Notennamen</b> schaltet auf die Ableton-Konvention um.</p>
+
+<h2 id="als">Ableton-Projekt importieren (.als)</h2>
+<ul>
+<li>Kopiere die <b>.als</b>-Datei des Projekts aufs Telefon, dann <span class="k">Load</span> → <b>Ableton-Projekt importieren (.als)…</b>. Die Datei wird nur gelesen, nie verändert.</li>
+<li>Gibt es mehrere MIDI-Spuren, wähle die Schlagzeugspur (Spuren mit Drum Rack stehen oben).</li>
+<li><b>Zuordnung</b>: Jede im Projekt gespielte Note wird mit dem Pad-Namen im Drum Rack in Anführungszeichen („Kick“, „Hihat Closed 707“…) und der Anzahl Schläge aufgelistet. Wähle das JossLink-Instrument, das sie spielt, oder „—“ zum Ignorieren. JossLink schlägt eine Zuordnung anhand der Namen vor; mehrere Noten können auf dasselbe Instrument gehen. Da jedes Projekt ein anderes Drum Rack haben kann, wird bei jedem Import gefragt.</li>
+<li><b>Vorhandene Sequenzen</b>: Jeder Clip (Arrangement, dann Session) wird eine Sequenz, auf seine kürzeste Schleife reduziert, wenn er sich wiederholt. Identische Clips werden nur einmal übernommen.</li>
+<li><b>Ganzer Song — nach Teilen</b>: Das Arrangement wird an Clip-Anfängen / -Enden geschnitten; jeder Teil wird auf seine Schleife (16, 32, 48 oder 64 Steps) reduziert und der Song reiht diese Sequenzen wie in Ableton aneinander, Pausen inklusive. Die Teile tragen die Namen der Clips.</li>
+<li><b>Ganzer Song, optimiert</b> (Standard): JossLink sucht die Aufteilung, die am wenigsten verschiedene Sequenzen braucht, um den Song exakt wiederzugeben (Blöcke bis 64 Steps, auch über zwei Clips hinweg). Weniger Sequenzen, längere Blöcke.</li>
+<li><b>Ganzer Song, vereinfacht</b>: ebenso, aber Passagen von mindestens 2 Takten, die sich nur um ein oder zwei Schläge unterscheiden (Varianten desselben Fills…), werden zu einer Sequenz, der häufigsten. Der Bericht nennt die Zahl der geänderten Schläge.</li>
+<li>Das Projekttempo wird übernommen, Velocity ≥ 115 → Akzent. Höchstens 16 Sequenzen. Der importierte Song ist nicht gespeichert: <span class="k">Save</span>, um ihn zu behalten.</li>
+</ul>
+
+<h2 id="config">Config</h2>
+<ul>
+<li><b>MIDI-Ausgang</b>: der Port des Interfaces. MIDI-Kanal: 10 bei den meisten Drumcomputern.</li>
+<li><b>Tonausgabe</b>: Auto (MIDI wenn Interface angeschlossen, sonst interne Sounds), nur MIDI, nur interne Sounds oder beides.</li>
+<li><b>Abgleich der Wiedergabeleiste</b>: + wenn die Leiste dem Ton hinterherläuft, − wenn sie vorauseilt (in 5-ms-Schritten).</li>
+<li><b>Drumcomputer</b>: Noten-Presets pro Gerät. „—“ / Note −1 = Sound nicht vorhanden: es wird nichts gesendet.</li>
+<li><b>Instrumente</b>: Name jedes Instruments und seine MIDI-Note aus einem Menü (G#-1 bis G3 + bekannte Noten des Geräts), mit dem Soundnamen des Herstellers in Klammern. ▶ zum Testen. Ohne Drumcomputer (interne Sounds) spielt jedes Instrument den Sound seiner Note: wähle z. B. „Cowbell“ oder „Hi Agogo“ und genau das hörst du. Alle Sounds der TR-626 sind nachgebildet (Synthese).</li>
+<li><b>♪ Sample</b> (Taste am Ende jedes Instruments): ersetzt den Klang eines Instruments durch eine eigene Audiodatei (WAV, MP3…), die das Telefon spielt. Wahlweise: <b>immer vom Telefon gespielt</b> (auch wenn der Drumcomputer angeschlossen ist: er spielt die anderen Instrumente, das Telefon die Samples) oder <b>MIDI-Drumcomputer, wenn ein MIDI-Ausgang angeschlossen ist, sonst das Sample</b>. ▶ spielt das Sample. Samples werden mit dem Kit gespeichert; die Dateien landen im Ordner „Sons“. Die Mixer-Pegel gelten auch für Samples.</li>
+<li><b>Samples aus einem Kit übernehmen…</b>: kopiert die Samples eines gespeicherten Kits (und ihre Wahl MIDI / Telefon) ins aktuelle Kit, ohne Namen oder Noten zu ändern. Instrumente ohne Sample in diesem Kit behalten ihres. Praktisch, um ein Sample-Set aus einem anderen Projekt wiederzuverwenden. Tipp: ein gesampeltes Instrument auf „MIDI-Drumcomputer, wenn verbunden“ ohne MIDI-Note („—“) spielt immer sein Sample.</li>
+<li><b>Velocities</b>: normal und Akzent.</li>
+<li><b>Kits</b>: Zuordnungen speichern / laden (Kit lange drücken zum Löschen).</li>
+<li><b>Notennamen</b>: Roland (36 = C2, 60 = C4) oder Ableton (36 = C1, 60 = C3). Ändert nur die Anzeige: die Notennummern bleiben gleich.</li>
+</ul>
+<h3>Geräte-Presets</h3>
+<table>
+<tr><th>Machine</th><th>Kick</th><th>Snare</th><th>OH</th><th>CH</th><th>Clap</th><th>Crash</th></tr>
+<tr><td>General MIDI</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Ableton Drum Rack</td><td>36</td><td>37 / 38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-626 / 707 / 727</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-505</td><td>35</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-909 / TR-8 / TR-8S</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-6S / TR-06</td><td>36</td><td>38</td><td>46</td><td>42</td><td>—</td><td>— / 49</td></tr>
+<tr><td>Behringer RD-6 / RD-8</td><td>36</td><td>40</td><td>46</td><td>42</td><td>39</td><td>51</td></tr>
+<tr><td>Behringer RD-9</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Behringer RD-78</td><td>36</td><td>40</td><td>80</td><td>46</td><td>39</td><td>49</td></tr>
+<tr><td>Korg Volca Beats</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+</table>
+<p class="note">Prüfe immer das MIDI-Menü deines Geräts: bei vielen lassen sich die Noten ändern.</p>
+
+<h2 id="files">New / Save / Load</h2>
+<ul>
+<li><span class="k">New</span>: von vorn beginnen — neuer leerer Song oder neues leeres Pattern (mit Rückfrage, wenn die aktuelle Arbeit nicht gespeichert ist).</li>
+<li><span class="k">Save</span>: speichert das Pattern oder den Song unter einem Namen, im <b>Ordner</b> (Set) deiner Wahl — „+ Neuer Ordner…“ legt einen an. Der Punkt ● vor dem Namen = ungespeicherte Änderungen.</li>
+<li><span class="k">Load</span>: durchsuche deine Ordner (📁, „◀ ..“ eine Ebene höher) und öffne ein Pattern oder einen Song, importiere eine MIDI-Datei oder verwalte deine Setlists. Lange auf einen Namen drücken zum Löschen (einen Ordner nur, wenn er leer ist).</li>
+<li><b>Wo liegen die Dateien?</b> Config → <b>Speicherordner</b> → „Ordner auf dem Telefon wählen…“ (z. B. <i>Dokumente/JossLink</i> anlegen). Alles liegt dort in Morceaux/, Patterns/, Kits/ und Setlists/, am Computer sichtbar und kopierbar. Vorhandene Dateien werden dorthin kopiert. Ohne diese Wahl bleiben sie im internen Speicher der App (unsichtbar, beim Deinstallieren gelöscht).</li>
+<li>Die laufende Arbeit wird automatisch gesichert (beim nächsten Start ist sie wieder da).</li>
+</ul>
+<h2 id="setlist">Setlists (live)</h2>
+<ul>
+<li>Eine Setlist = eine geordnete Liste von Songs für einen Gig. <span class="k">Load</span> → <b>Setlists (live)…</b> → „Neue Setlist“: Namen geben, Songs hinzufügen (aus beliebigen Ordnern), mit ▲ ▼ ordnen, ✕ entfernt.</li>
+<li><b>Ohne Pause aneinanderreihen</b> (angehakt): am Ende eines Songs startet der nächste sofort, in seinem eigenen Tempo, ohne Lücke. Nicht angehakt: die Wiedergabe stoppt und der nächste Song ist geladen, bereit für ▶.</li>
+<li>„▶ Diese Setlist spielen“ lädt den 1. Song. Unter dem Songnamen steht dann „Setlist 2/8 ▸ nächster Song“.</li>
+<li>Live tippst du auf das <b>mittlere Feld</b> (Songname, links von Pattern/Song): die Setlist erscheint (▶ läuft, ⏭ als Nächstes).<br>
+— während der Wiedergabe wählt ein <b>Tippen</b> den Song, der <b>danach</b> kommt (er folgt am Ende des laufenden Songs);<br>
+— <b>lange drücken</b> startet ihn <b>sofort</b>;<br>
+— im Stopp lädt ein Tippen ihn.</li>
+<li>„Setlist verlassen“ kehrt zum normalen Betrieb zurück. Lange auf das mittlere Feld drücken = MIDI-Diagnose.</li>
+<li>Abkürzungen: tippe auf das <b>mittlere Feld</b> (ohne aktive Setlist öffnet es die Setlist-Liste) oder <span class="k">Save</span> → „„Song“ zu einer Setlist hinzufügen…“, um eine Setlist anzulegen oder den aktuellen Song hinzuzufügen.</li>
+</ul>
+</body></html>

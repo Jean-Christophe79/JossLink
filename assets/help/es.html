@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="help.css"></head><body>
+<!--LANG--><div class="lang"><a href="fr.html">Français</a><a href="en.html">English</a><a href="es.html" class="on">Español</a><a href="de.html">Deutsch</a><a href="it.html">Italiano</a><a href="pt.html">Português</a><a href="jl.html">Josslinkais 🤪</a></div><!--/LANG-->
+
+<h1><img src="logo.png" alt="" style="width:56px;height:56px;vertical-align:middle;margin-right:12px">JossLink — Ayuda</h1>
+<p class="note">Secuenciador por pasos para controlar una caja de ritmos por MIDI (o tocar los sonidos internos).</p>
+<nav><a href="#start">Empezar</a><a href="#grid">Cuadrícula</a><a href="#bar">Barra superior</a><a href="#song">Modo Song</a><a href="#foot">Pedalera</a><a href="#import">Importar MIDI</a><a href="#als">Importar Ableton</a><a href="#config">Config</a><a href="#files">Save / Load</a><a href="#setlist">Setlists</a></nav>
+
+<h2 id="start">Empezar</h2>
+<ul>
+<li>Conecta la interfaz USB-MIDI al teléfono (adaptador USB-C / hub) y su <b>MIDI OUT</b> al <b>MIDI IN</b> de la caja de ritmos.</li>
+<li>Abre <span class="k">Config</span> → <b>Elegir una máquina (preajuste de notas)…</b>: las notas y el canal quedan ajustados para tu caja de ritmos.</li>
+<li>La línea bajo el nombre indica el estado: salida MIDI conectada, sonidos internos o ambos. Tócala para ver el <b>diagnóstico MIDI / USB</b>.</li>
+</ul>
+
+<h2 id="grid">Cuadrícula (patrón / secuencia)</h2>
+<ul>
+<li><b>Toque</b> en una casilla: nota sí / no.</li>
+<li><b>Pulsación larga</b> en una casilla: <b>acento</b> (velocidad de acento, 127 por defecto; normal: 100).</li>
+<li><b>Deslizar</b> el dedo por una fila o columna: pinta (o borra) varias casillas a la vez.</li>
+<li><b>Deslizar rápido</b> a izquierda / derecha: página anterior / siguiente (pasos 1–16, 17–32…).</li>
+<li>Pestañas de página abajo: toca una para mostrarla. <b>Pulsación larga</b> en una pestaña: borrar / copiar / pegar la página.</li>
+<li><b>Instr. 7–12 / 13–18</b> (botón abajo a la izquierda): muestra la página siguiente de instrumentos — 1–6, luego 7–12 (toms, timbales, ride), luego 13–18 (rim shot, cencerro, pandereta, shaker, claves, conga), y vuelta. Un punto verde indica notas en otra página.</li>
+<li><b>Nombre de un instrumento</b>: toque = escucharlo; <b>pulsación larga (vibración) y deslizar a izquierda / derecha</b> = nivel del instrumento de −20 dB a +6 dB (enviado como velocidad MIDI).</li>
+</ul>
+
+<h2 id="bar">Barra superior</h2>
+<ul>
+<li><span class="k">▶</span> reproducir, <span class="k">■</span> parar (vuelve al principio).</li>
+<li><span class="k">−</span> / <span class="k">+</span> tempo (pulsación larga: ±10). Toca el valor para escribirlo (30–300 bpm).</li>
+<li><b>Longitud</b>: en patrón 16 → 32 → 64 pasos; en una secuencia, de 1 a 64 pasos a elegir.</li>
+<li><span class="k">Pattern / Song</span> (botón de dos líneas): el modo activo en blanco, el otro en gris. Tócalo para cambiar entre el patrón solo y la canción.</li>
+<li><span class="k">?</span>: esta ayuda.</li>
+</ul>
+
+<h2 id="song">Modo Song (canción)</h2>
+<p>Una canción contiene hasta 16 <b>secuencias</b> (Intro, Estrofa, Estribillo…) y un <b>arreglo</b>: la lista de bloques que se tocan. A partir de 6, desliza arriba / abajo para ver las demás. <b>Pellizca con dos dedos</b> para hacer zoom: dedos lado a lado para el tiempo (aleja para ver toda la canción), uno encima del otro para las filas (aleja para ver todas las secuencias).</p>
+<ul>
+<li><b>+ Nueva secuencia</b>: nombre, número de pasos, contenido inicial (cuadrícula vacía, <b>archivo MIDI</b>, copia del patrón, patrón guardado).</li>
+<li><b>Toque en el nombre</b> de una secuencia: editar la cuadrícula, renombrar / cambiar los pasos, duplicar, borrar.</li>
+<li><b>Pulsación larga en el nombre y deslizar</b> arriba o abajo: reordena las secuencias (los números y el arreglo se actualizan).</li>
+<li><b>Toque en la fila de una secuencia</b>: añade un bloque al final; toque en la columna de un bloque de otra secuencia: lo sustituye.</li>
+<li><b>Toque en un bloque</b>: lo selecciona (no cambia nada); <b>doble toque</b>: lo borra.</li>
+<li><b>Pulsación larga en un bloque</b> y deslizar a izquierda / derecha: moverlo; soltado sin mover: menú (duplicar, mover, borrar).</li>
+<li><b>↶</b> (arriba, modo Song): deshace el último cambio de la canción (bloques, secuencias añadidas, borradas, renombradas, movidas), varias veces seguidas si hace falta.</li>
+<li><b>Pista ♪ Audio</b> (abajo, encima de la regla): reproduce un archivo de audio (WAV, MP3, AAC, FLAC, OGG…) en paralelo con las secuencias, p. ej. una pista de acompañamiento o una intro. Toca un hueco de la pista: el sonido empieza ahí (al tiempo). El archivo se copia en la carpeta «Sons» de la carpeta de guardado. Toque = seleccionar, doble toque = borrar, pulsación larga y deslizar = mover (al paso), pulsación larga sin mover = nivel, al principio, reemplazar, borrar. El sonido suena hasta el final, incluso tras el último bloque; ■ Stop lo corta. Siempre sale por el teléfono. Los sonidos que se solapan se apilan (8 a la vez como máximo). Pulsación larga y desliza a izquierda / derecha sobre la casilla «♪ Audio» para ajustar el nivel de toda la pista (de −40 a +6 dB, en directo, guardado con la canción). Un archivo estéreo es un solo sonido, en estéreo; uno mono sale por las dos vías.</li>
+<li><span class="k">▶</span> toca toda la canción y se para al final; <span class="k">■</span> vuelve al principio.</li>
+<li>Mientras editas una secuencia, el botón <span class="k">◀ Volver al Song</span> (o la tecla atrás del teléfono) vuelve a la lista de secuencias.</li>
+<li><b>Niveles = mesa de mezclas</b>: desliza a izquierda/derecha sobre el nombre de un instrumento en la cuadrícula. Un solo ajuste para todo — patrones, canciones, setlist — modificable durante la reproducción. No se guarda en las canciones.</li>
+</ul>
+
+<h2 id="foot">Pedalera MIDI (footswitch)</h2>
+<p><span class="k">Config</span> → <b>Ajustar la pedalera…</b>. Los ajustes se guardan <b>en la canción</b>.</p>
+<ul>
+<li>Se escuchan todas las entradas MIDI conectadas (pedalera USB, interfaz MIDI…). Se muestra el último mensaje recibido para comprobarlo.</li>
+<li><b>Aprender</b>: toca <b>Aprender</b> junto a una función y pisa el pedal. Se reconoce: Note On, Control Change (pulsado = valor ≥ 64), Program Change, Start / Stop MIDI. <b>✕</b> lo borra.</li>
+<li><b>Start</b>: lanza la canción (o el patrón). <b>Stop</b>: para y vuelve al principio.</li>
+<li><b>Secuencia n</b>: toca esa secuencia en bucle. Si ya suena algo, toma el relevo según el modo de encadenamiento (marco naranja = en espera, verde = en bucle).</li>
+</ul>
+<h3>Modos de encadenamiento</h3>
+<ul>
+<li><b>Fin de compás (sincro)</b>: la nueva secuencia empieza desde el principio en el siguiente compás (16 pasos).</li>
+<li><b>Fin de secuencia</b>: al terminar la secuencia (o el bloque) en curso.</li>
+<li><b>Legato</b>: en el acto, conservando la posición en el compás (módulo la longitud de la nueva secuencia).</li>
+</ul>
+
+<h2 id="import">Importar archivos MIDI (Ableton…)</h2>
+<ul>
+<li>En Ableton: clic derecho en un clip de batería → <b>Exportar clip MIDI…</b> (.mid). Copia el archivo al teléfono (cable, nube…).</li>
+<li><b>Patrón</b>: <span class="k">Load</span> → <b>Importar un archivo MIDI en el patrón…</b>.</li>
+<li><b>Secuencia</b>: en modo Song, <b>+ Nueva secuencia</b> → contenido inicial <b>Importar un archivo MIDI (exportado de Ableton…)</b>.</li>
+<li><b>Canción entera</b>: en modo Song, <span class="k">Load</span> → <b>Importar archivos MIDI (una secuencia por archivo)…</b>: elige varios archivos, cada uno se convierte en una secuencia añadida al arreglo (16 máx.).</li>
+<li>Después elige <b>de dónde viene el archivo</b>: la tabla de conversión traduce sus notas a los 18 instrumentos. Para Ableton (Drum Rack) elige <b>Ableton Drum Rack</b>. La elección se recuerda.</li>
+<li>Las notas se cuantizan a semicorcheas; velocidad ≥ 115 → <b>acento</b>. Longitud = la del clip (64 pasos máx.). Se usa el tempo del archivo.</li>
+<li>Las notas sin instrumento se listan al final: prueba otra tabla, o ajusta tus notas en Config y elige <b>Notas del kit actual (ajustadas en Config)</b>.</li>
+<li><b>Mi tabla personal</b>: si tu Drum Rack no sigue el estándar (p. ej. hi-hats invertidos), toca <b>Editar mi tabla…</b> en la lista de tablas e indica, para cada instrumento, la nota usada en tu archivo. Se guarda y aparece al principio de la lista.</li>
+</ul>
+<p class="note">Ableton llama a la nota 36 «C1» y Roland «C2»: es la misma nota, solo cambia el nombre de la octava. JossLink usa la convención Roland (60 = C4) por defecto; Config → <b>Nombres de las notas</b> para pasar a la convención Ableton.</p>
+
+<h2 id="als">Importar un proyecto de Ableton (.als)</h2>
+<ul>
+<li>Copia el archivo <b>.als</b> del proyecto en el teléfono y luego <span class="k">Load</span> → <b>Importar un proyecto de Ableton (.als)…</b>. El archivo solo se lee, nunca se modifica.</li>
+<li>Si hay varias pistas MIDI, elige la de la batería (las pistas con Drum Rack aparecen primero).</li>
+<li><b>Asignación</b>: cada nota tocada en el proyecto aparece con, entre comillas, el nombre de su pad en el Drum Rack («Kick», «Hihat Closed 707»…) y su número de golpes. Elige el instrumento de JossLink que la toca, o «—» para ignorarla. JossLink propone una asignación según los nombres; varias notas pueden ir al mismo instrumento. Como cada proyecto puede tener otro Drum Rack, se pregunta en cada importación.</li>
+<li><b>Secuencias existentes</b>: cada clip (arreglo y luego sesión) se convierte en una secuencia, reducida a su bucle más corto si se repite. Los clips idénticos se guardan una sola vez.</li>
+<li><b>Canción completa — por partes</b>: el arreglo se corta en los inicios / finales de clips; cada parte se reduce a su bucle (16, 32, 48 o 64 pasos) y la canción encadena esas secuencias como en Ableton, silencios incluidos. Las partes toman el nombre de los clips.</li>
+<li><b>Canción completa, optimizada</b> (por defecto): JossLink busca la división que necesita menos secuencias distintas para reproducir exactamente la canción (bloques de 64 pasos máx., que pueden abarcar dos clips). Menos secuencias, bloques más largos.</li>
+<li><b>Canción completa, simplificada</b>: igual, pero los pasajes de al menos 2 compases que solo difieren en uno o dos golpes (variantes de un mismo break…) se convierten en una sola secuencia, la más frecuente. El informe indica cuántos golpes se cambiaron.</li>
+<li>Se usa el tempo del proyecto, velocidad ≥ 115 → acento. 16 secuencias como máximo. La canción importada no está guardada: <span class="k">Save</span> para conservarla.</li>
+</ul>
+
+<h2 id="config">Config</h2>
+<ul>
+<li><b>Salida MIDI</b>: el puerto de la interfaz. Canal MIDI: 10 para la mayoría de cajas de ritmos.</li>
+<li><b>Salida de sonido</b>: Auto (MIDI si hay interfaz, si no sonidos internos), solo MIDI, solo sonidos internos, o ambos.</li>
+<li><b>Ajuste de la barra de reproducción</b>: + si la barra va retrasada respecto al sonido, − si va adelantada (pasos de 5 ms).</li>
+<li><b>Caja de ritmos</b>: preajustes de notas para cada máquina. «—» / nota −1 = sonido inexistente: no se envía nada.</li>
+<li><b>Instrumentos</b>: nombre de cada uno y su nota MIDI elegida en un menú (G#-1 a G3 + notas conocidas de la máquina), con el nombre del sonido del fabricante entre paréntesis. ▶ para probar. Sin caja de ritmos (sonidos internos), cada instrumento toca el sonido de su nota: elige p. ej. «Cowbell» o «Hi Agogo» y es lo que oyes. Todos los sonidos de la TR-626 están imitados (síntesis).</li>
+<li><b>♪ Sample</b> (botón al final de cada instrumento): sustituye el sonido de un instrumento por un archivo de audio tuyo (WAV, MP3…), tocado por el teléfono. A elegir: <b>siempre tocado por el teléfono</b> (aunque la caja de ritmos esté conectada: ella toca los demás instrumentos y el teléfono los samples), o <b>caja de ritmos MIDI si hay una salida MIDI conectada, si no el sample</b>. ▶ lo hace sonar. Los samples se guardan con el kit; los archivos se copian en la carpeta «Sons». Los niveles del mezclador también se aplican.</li>
+<li><b>Recuperar los samples de un kit…</b>: copia los samples de un kit guardado (y su elección MIDI / teléfono) en el kit actual, sin tocar nombres ni notas. Los instrumentos sin sample en ese kit conservan el suyo. Útil para reutilizar un juego de samples de otro proyecto. Truco: un instrumento con sample en «caja de ritmos MIDI si está conectada» pero sin nota MIDI («—») siempre toca su sample.</li>
+<li><b>Velocidades</b>: normal y acento.</li>
+<li><b>Kits</b>: guarda / recarga tus asignaciones (pulsación larga en un kit para borrarlo).</li>
+<li><b>Nombres de las notas</b>: Roland (36 = C2, 60 = C4) o Ableton (36 = C1, 60 = C3). Solo cambia la visualización: los números de nota no cambian.</li>
+</ul>
+<h3>Máquinas preajustadas</h3>
+<table>
+<tr><th>Machine</th><th>Kick</th><th>Snare</th><th>OH</th><th>CH</th><th>Clap</th><th>Crash</th></tr>
+<tr><td>General MIDI</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Ableton Drum Rack</td><td>36</td><td>37 / 38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-626 / 707 / 727</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-505</td><td>35</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-909 / TR-8 / TR-8S</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-6S / TR-06</td><td>36</td><td>38</td><td>46</td><td>42</td><td>—</td><td>— / 49</td></tr>
+<tr><td>Behringer RD-6 / RD-8</td><td>36</td><td>40</td><td>46</td><td>42</td><td>39</td><td>51</td></tr>
+<tr><td>Behringer RD-9</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Behringer RD-78</td><td>36</td><td>40</td><td>80</td><td>46</td><td>39</td><td>49</td></tr>
+<tr><td>Korg Volca Beats</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+</table>
+<p class="note">Comprueba siempre el menú MIDI de tu máquina: muchas permiten cambiar las notas.</p>
+
+<h2 id="files">New / Save / Load</h2>
+<ul>
+<li><span class="k">New</span>: empezar de cero — nueva canción vacía o nuevo patrón vacío (pide confirmación si el trabajo actual no está guardado).</li>
+<li><span class="k">Save</span>: guarda el patrón o la canción con un nombre, en la <b>carpeta</b> (set) que elijas — «+ Nueva carpeta…» para crear una. El punto ● delante del nombre = cambios sin guardar.</li>
+<li><span class="k">Load</span>: recorre tus carpetas (📁, «◀ ..» para subir) y abre un patrón o una canción, importa un archivo MIDI o gestiona tus setlists. Pulsación larga sobre un nombre para borrarlo (una carpeta solo si está vacía).</li>
+<li><b>¿Dónde están los archivos?</b> Config → <b>Carpeta de guardado</b> → «Elegir una carpeta del teléfono…» (crea p. ej. <i>Documentos/JossLink</i>). Todo se guarda en Morceaux/, Patterns/, Kits/ y Setlists/, visible y copiable desde un ordenador. Tus archivos existentes se copian allí. Si no, se quedan en la memoria interna de la app (invisible, se borra al desinstalar).</li>
+<li>El trabajo en curso se guarda automáticamente (se recupera en el siguiente arranque).</li>
+</ul>
+<h2 id="setlist">Setlists (directo)</h2>
+<ul>
+<li>Una setlist = una lista ordenada de canciones para un concierto. <span class="k">Load</span> → <b>Setlists (directo)…</b> → «Nueva setlist»: ponle nombre, añade tus canciones (de cualquier carpeta), ordénalas con ▲ ▼, ✕ para quitar.</li>
+<li><b>Encadenar sin parar</b> (marcado): al final de una canción, la siguiente arranca enseguida, a su propio tempo, sin hueco. Desmarcado: la reproducción se para y la siguiente canción queda cargada, lista con ▶.</li>
+<li>«▶ Tocar esta setlist» carga la 1.ª canción. Bajo el nombre aparece «Setlist 2/8 ▸ canción siguiente».</li>
+<li>En directo, toca el <b>campo central</b> (nombre de la canción, a la izquierda de Pattern/Song): aparece la setlist (▶ en curso, ⏭ siguiente).<br>
+— durante la reproducción, un <b>toque</b> elige la canción que irá <b>después</b> (encadena al final de la actual);<br>
+— una <b>pulsación larga</b> la lanza <b>ya</b>;<br>
+— parado, un toque la carga.</li>
+<li>«Salir de la setlist» vuelve al funcionamiento normal. Pulsación larga en el campo central = diagnóstico MIDI.</li>
+<li>Atajos: toca el <b>campo central</b> (sin setlist activa abre la lista de setlists), o <span class="k">Save</span> → «Añadir «canción» a una setlist…» para crear una setlist o añadirle la canción actual.</li>
+</ul>
+</body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="help.css"></head><body>
+<!--LANG--><div class="lang"><a href="fr.html">Français</a><a href="en.html" class="on">English</a><a href="es.html">Español</a><a href="de.html">Deutsch</a><a href="it.html">Italiano</a><a href="pt.html">Português</a><a href="jl.html">Josslinkais 🤪</a></div><!--/LANG-->
+
+<h1><img src="logo.png" alt="" style="width:56px;height:56px;vertical-align:middle;margin-right:12px">JossLink — Help</h1>
+<p class="note">Step sequencer to drive a drum machine over MIDI (or play the built-in sounds).</p>
+<nav><a href="#start">Getting started</a><a href="#grid">Grid</a><a href="#bar">Top bar</a><a href="#song">Song mode</a><a href="#foot">Footswitch</a><a href="#import">MIDI import</a><a href="#als">Ableton import</a><a href="#config">Config</a><a href="#files">Save / Load</a><a href="#setlist">Setlists</a></nav>
+
+<h2 id="start">Getting started</h2>
+<ul>
+<li>Plug the USB-MIDI interface into the phone (USB-C adapter / hub) and connect its <b>MIDI OUT</b> to the drum machine's <b>MIDI IN</b>.</li>
+<li>Open <span class="k">Config</span> → <b>Choose a machine (note preset)…</b>: notes and channel are set for your drum machine.</li>
+<li>The line under the name shows the status: MIDI output connected, internal sounds, or both. Tap it for the <b>MIDI / USB diagnostic</b>.</li>
+</ul>
+
+<h2 id="grid">Grid (pattern / sequence)</h2>
+<ul>
+<li><b>Tap</b> a cell: note on / off.</li>
+<li><b>Long press</b> a cell: <b>accent</b> (accent velocity, 127 by default; normal: 100).</li>
+<li><b>Drag</b> along a row or a column: paints (or erases) several cells at once.</li>
+<li><b>Fast swipe</b> left / right: previous / next page (steps 1–16, 17–32…).</li>
+<li>Page tabs at the bottom: tap one to show that page. <b>Long press</b> a tab: clear / copy / paste the page.</li>
+<li><b>Instr. 7–12 / 13–18</b> (bottom-left button): shows the next page of instruments — 1–6, then 7–12 (toms, timbales, ride), then 13–18 (rim shot, cowbell, tambourine, shaker, claves, conga), then back. A green dot means there are notes on another page.</li>
+<li><b>Instrument name</b>: tap = listen; <b>long press (vibration) then drag left / right</b> = instrument level from −20 dB to +6 dB (sent as MIDI velocity).</li>
+</ul>
+
+<h2 id="bar">Top bar</h2>
+<ul>
+<li><span class="k">▶</span> play, <span class="k">■</span> stop (back to the start).</li>
+<li><span class="k">−</span> / <span class="k">+</span> tempo (long press: ±10). Tap the value to type it (30–300 bpm).</li>
+<li><b>Length</b>: for a pattern 16 → 32 → 64 steps; for a sequence, any length from 1 to 64 steps.</li>
+<li><span class="k">Pattern / Song</span> (two-line button): the active mode is white, the other one greyed out. Tap it to switch between the single pattern and the song.</li>
+<li><span class="k">?</span>: this help.</li>
+</ul>
+
+<h2 id="song">Song mode</h2>
+<p>A song holds up to 16 <b>sequences</b> (Intro, Verse, Chorus…) and an <b>arrangement</b>: the list of blocks to play. Beyond 6, swipe up / down to see the others. <b>Pinch with two fingers</b> to zoom: fingers side by side for time (zoom out to see the whole song), one above the other for rows (zoom out to see every sequence).</p>
+<ul>
+<li><b>+ New sequence</b>: name, number of steps, starting content (empty grid, <b>MIDI file</b>, copy of the pattern, saved pattern).</li>
+<li><b>Tap a sequence name</b>: edit the grid, rename / change the number of steps, duplicate, delete.</li>
+<li><b>Long press the name, then drag</b> up or down: reorders the sequences (numbers and arrangement follow).</li>
+<li><b>Tap in a sequence's row</b>: adds a block at the end of the song; tap in the column of a block of another sequence: replaces it.</li>
+<li><b>Tap a block</b>: selects it (nothing changes); <b>double-tap</b>: deletes it.</li>
+<li><b>Long press a block</b> then drag left / right: move it; released without moving: menu (duplicate, move, delete).</li>
+<li><b>↶</b> (top bar, Song mode): undoes the last change to the song (blocks, sequences added, deleted, renamed, moved), several times in a row if needed.</li>
+<li><b>♪ Audio track</b> (bottom, above the ruler): plays an audio file (WAV, MP3, AAC, FLAC, OGG…) alongside the sequences, e.g. a backing track or an intro. Tap an empty spot of the track: the sound starts there (to the beat). The file is copied into the “Sons” folder of the save folder. Tap = select, double-tap = delete, long press then drag = move (to the step), long press without moving = level, snap to start, replace, delete. The sound plays to its end, even after the last block (the song runs until the last sound has started); ■ Stop cuts it. It always comes out of the phone, whatever the output setting. Overlapping sounds stack up in the track (8 at once at most). Long press then swipe left / right on the “♪ Audio” cell to set the level of the whole track (−40 to +6 dB, live while playing, saved with the song). A stereo file stays a single sound, played in stereo; a mono file comes out on both channels.</li>
+<li><span class="k">▶</span> plays the whole song and stops at the end; <span class="k">■</span> goes back to the start.</li>
+<li>While editing a sequence, the <span class="k">◀ Back to Song</span> button (or the phone's back key) returns to the list of sequences.</li>
+<li><b>Levels = mixer</b>: drag left/right on an instrument name in the grid. One setting for everything — patterns, songs, setlist — adjustable while playing. It is not saved in the songs.</li>
+</ul>
+
+<h2 id="foot">MIDI footswitch</h2>
+<p><span class="k">Config</span> → <b>Set up the footswitch…</b>. The settings are saved <b>in the song</b>.</p>
+<ul>
+<li>Every connected MIDI input is listened to (USB pedalboard, MIDI interface…). The last message received is shown so you can check.</li>
+<li><b>Learn</b>: tap <b>Learn</b> next to a function, then press the switch. Recognised: Note On, Control Change (press = value ≥ 64), Program Change, MIDI Start / Stop. <b>✕</b> clears it.</li>
+<li><b>Start</b>: plays the song (or the pattern). <b>Stop</b>: stops and goes back to the start.</li>
+<li><b>Sequence n</b>: loops that sequence. If something is already playing, it takes over according to the launch mode (orange frame = waiting, green = looping).</li>
+</ul>
+<h3>Launch modes</h3>
+<ul>
+<li><b>End of bar (sync)</b>: the new sequence starts from its beginning at the next bar (16 steps).</li>
+<li><b>End of sequence</b>: at the end of the current sequence (or block).</li>
+<li><b>Legato</b>: right away, keeping the position in the bar (modulo the length of the new sequence).</li>
+</ul>
+
+<h2 id="import">MIDI file import (Ableton…)</h2>
+<ul>
+<li>In Ableton: right-click a drum clip → <b>Export MIDI Clip…</b> (.mid). Copy the file to the phone (cable, cloud…).</li>
+<li><b>Pattern</b>: <span class="k">Load</span> → <b>Import a MIDI file into the pattern…</b>.</li>
+<li><b>Sequence</b>: in Song mode, <b>+ New sequence</b> → starting content <b>Import a MIDI file (Ableton export…)</b>.</li>
+<li><b>Whole song</b>: in Song mode, <span class="k">Load</span> → <b>Import MIDI files (one sequence per file)…</b>: pick several files, each one becomes a sequence added to the arrangement (16 max).</li>
+<li>Then choose <b>where the file comes from</b>: the conversion table maps its notes to the 18 instruments. For Ableton (Drum Rack) choose <b>Ableton Drum Rack</b>. The choice is remembered.</li>
+<li>Notes are snapped to 16th notes; velocity ≥ 115 → <b>accent</b>. Length = clip length (64 steps max). The file's tempo is used.</li>
+<li>Notes with no matching instrument are listed at the end: try another table, or set your notes in Config and choose <b>Current kit notes (set in Config)</b>.</li>
+<li><b>My custom table</b>: if your Drum Rack doesn't follow the standard (e.g. swapped hi-hats), tap <b>Edit my table…</b> in the list of tables and enter, for each instrument, the note used in your file. It is saved and offered at the top of the list.</li>
+</ul>
+<p class="note">Ableton calls note 36 "C1", Roland calls it "C2": it is the same note, only the octave name differs. JossLink uses the Roland convention (60 = C4) by default; Config → <b>Note names</b> switches to the Ableton convention.</p>
+
+<h2 id="als">Importing an Ableton project (.als)</h2>
+<ul>
+<li>Copy the project's <b>.als</b> file to the phone, then <span class="k">Load</span> → <b>Import an Ableton project (.als)…</b>. The file is only read, never modified.</li>
+<li>If there are several MIDI tracks, pick the drum track (tracks with a Drum Rack come first).</li>
+<li><b>Assignment</b>: every note played in the project is listed with, in quotes, its pad name in the Drum Rack (“Kick”, “Hihat Closed 707”…) and its number of hits. Pick the JossLink instrument that plays it, or “—” to ignore it. JossLink suggests an assignment from the names; several notes can go to the same instrument. Since each project may use a different Drum Rack, you're asked at every import.</li>
+<li><b>Existing sequences</b>: each clip (arrangement, then session) becomes a sequence, reduced to its shortest loop if it repeats. Identical clips are kept only once.</li>
+<li><b>Whole song — by parts</b>: the arrangement is cut at clip starts / ends; each part is reduced to its loop (16, 32, 48 or 64 steps) and the song chains these sequences as in Ableton, silences included. Parts are named after the clips.</li>
+<li><b>Whole song, optimized</b> (default): JossLink looks for the split that needs the fewest different sequences to replay the song exactly (blocks of 64 steps max, which may straddle two clips). Fewer sequences, longer blocks.</li>
+<li><b>Whole song, simplified</b>: same, but passages of at least 2 bars that differ by only one or two hits (variants of the same fill…) become a single sequence, the most frequent one. The import report says how many hits were changed.</li>
+<li>The project tempo is used, velocity ≥ 115 → accent. 16 sequences max. The imported song isn't saved: <span class="k">Save</span> to keep it.</li>
+</ul>
+
+<h2 id="config">Config</h2>
+<ul>
+<li><b>MIDI output</b>: the interface port. MIDI channel: 10 for most drum machines.</li>
+<li><b>Sound output</b>: Auto (MIDI if an interface is plugged in, otherwise internal sounds), MIDI only, internal sounds only, or both.</li>
+<li><b>Playhead calibration</b>: + if the playhead lags behind the sound, − if it runs ahead (5 ms steps).</li>
+<li><b>Drum machine</b>: note presets for each machine. "—" / note −1 = sound not available: nothing is sent.</li>
+<li><b>Instruments</b>: name of each one, and its MIDI note picked from a menu (G#-1 to G3 + the machine's known notes), with the manufacturer's sound name in brackets. ▶ to test. Without a drum machine (internal sounds), each instrument plays the sound of its note: pick e.g. “Cowbell” or “Hi Agogo” and that's what you hear. Every TR-626 sound is imitated (synthesis).</li>
+<li><b>♪ Sample</b> (button at the end of each instrument): replaces an instrument's sound with an audio file of your own (WAV, MP3…), played by the phone. Choose: <b>always played by the phone</b> (even with the drum machine connected: it plays the other instruments, the phone plays the samples), or <b>MIDI drum machine if a MIDI output is connected, otherwise the sample</b>. ▶ plays the sample. Samples are saved with the kit; the files are copied into the “Sons” folder. Mixer levels apply to samples too.</li>
+<li><b>Get the samples from a kit…</b>: copies the samples of a saved kit (and their MIDI / phone choice) into the current kit, without touching names or notes. Instruments with no sample in that kit keep theirs. Handy to reuse a sample set from another project. Tip: a sampled instrument set to “MIDI drum machine if connected” but with no MIDI note (“—”) always plays its sample.</li>
+<li><b>Velocities</b>: normal and accent.</li>
+<li><b>Kits</b>: save / reload your note assignments (long press a kit to delete it).</li>
+<li><b>Note names</b>: Roland (36 = C2, 60 = C4) or Ableton (36 = C1, 60 = C3). Only changes the display: note numbers stay the same.</li>
+</ul>
+<h3>Machine presets</h3>
+<table>
+<tr><th>Machine</th><th>Kick</th><th>Snare</th><th>OH</th><th>CH</th><th>Clap</th><th>Crash</th></tr>
+<tr><td>General MIDI</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Ableton Drum Rack</td><td>36</td><td>37 / 38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-626 / 707 / 727</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-505</td><td>35</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-909 / TR-8 / TR-8S</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Roland TR-6S / TR-06</td><td>36</td><td>38</td><td>46</td><td>42</td><td>—</td><td>— / 49</td></tr>
+<tr><td>Behringer RD-6 / RD-8</td><td>36</td><td>40</td><td>46</td><td>42</td><td>39</td><td>51</td></tr>
+<tr><td>Behringer RD-9</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+<tr><td>Behringer RD-78</td><td>36</td><td>40</td><td>80</td><td>46</td><td>39</td><td>49</td></tr>
+<tr><td>Korg Volca Beats</td><td>36</td><td>38</td><td>46</td><td>42</td><td>39</td><td>49</td></tr>
+</table>
+<p class="note">Always check your machine's MIDI menu: many let you change the notes.</p>
+
+<h2 id="files">New / Save / Load</h2>
+<ul>
+<li><span class="k">New</span>: start from scratch — new empty song or new empty pattern (asks first if the current work is not saved).</li>
+<li><span class="k">Save</span>: saves the pattern or song under a name, in the <b>folder</b> (set) of your choice — “+ New folder…” to create one. The ● dot before the name = unsaved changes.</li>
+<li><span class="k">Load</span>: browse your folders (📁, “◀ ..” to go up) and open a pattern or a song, import a MIDI file, or manage your setlists. Long press a name to delete it (a folder only if it is empty).</li>
+<li><b>Where are the files?</b> Config → <b>Save folder</b> → “Choose a folder on the phone…” (e.g. create <i>Documents/JossLink</i>). Everything is stored there in Morceaux/, Patterns/, Kits/ and Setlists/, visible and copyable from a computer. Your existing files are copied there. Without it, they stay in the app's internal memory (invisible, erased if you uninstall).</li>
+<li>Your current work is saved automatically (it comes back next time you open the app).</li>
+</ul>
+<h2 id="setlist">Setlists (live)</h2>
+<ul>
+<li>A setlist = an ordered list of songs for a gig. <span class="k">Load</span> → <b>Setlists (live)…</b> → “New setlist”: give it a name, add your songs (from any folder), order them with ▲ ▼, ✕ to remove.</li>
+<li><b>Chain without stopping</b> (ticked): at the end of a song, the next one starts right away, at its own tempo, with no gap. Unticked: playback stops and the next song is loaded, ready to go with ▶.</li>
+<li>“▶ Play this setlist” loads the 1st song. Under the song name you then see “Setlist 2/8 ▸ next song”.</li>
+<li>Live, tap the <b>middle field</b> (song name, left of Pattern/Song): the setlist appears (▶ playing, ⏭ next).<br>
+— while playing, a <b>tap</b> picks the song that comes <b>next</b> (it follows when the current song ends);<br>
+— a <b>long press</b> starts it <b>right now</b>;<br>
+— when stopped, a tap loads it.</li>
+<li>“Leave setlist” returns to normal use. Long press on the middle field = MIDI diagnostics.</li>
+<li>Shortcuts: tap the <b>middle field</b> (with no active setlist it opens the setlist list), or <span class="k">Save</span> → “Add “song” to a setlist…” to create a setlist or add the current song to one.</li>
+</ul>
+</body></html>

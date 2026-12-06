@@ -1,0 +1,326 @@
+no es un proyecto de Ableton (.als)
+Soporte MIDI: 
+Soporte USB host (OTG): 
+== Dispositivos MIDI (MidiManager) ==\n
+MidiManager no disponible\n
+(ninguno)\n
+   salidas utilizables (in ports): 
+  · entradas (out ports): 
+\n== Dispositivos USB conectados ==\n
+UsbManager no disponible\n
+(ninguno) → el teléfono NO ve nada por USB:\n
+   - ¿OTG desactivado? (Ajustes > Conexiones)\n
+   - ¿el hub no pasa a modo host / sin alimentación?\n
+   - prueba la interfaz MIDI conectada directamente\n
+     (adaptador simple USB-C → USB-A)\n
+  (clase 
+   interfaz 
+ : clase 
+ / subclase 
+ endpoints
+  ← MIDI estándar
+  ← propietaria
+  ← hub
+   ⚠ sin interfaz MIDI estándar: Android no la verá como MIDI\n
+sí
+NO
+virtual
+Interno de la app (invisible desde el teléfono)
+Este teléfono no es compatible con MIDI.
+◀ Volver\nal Song
+Song · sec.
+MIDI: %s · canal %d
+MIDI: ninguna interfaz
+MIDI no disponible
+Sonidos internos
+ + sonidos internos
+ + samples
+ — pulsación larga aquí: diagnóstico
+♫ «%s» está sonando (modo Song) · pulsación larga en un instrumento y desliza para ajustar su nivel
+Número de pasos de «%s» (1–64)
+Cancelar
+La canción está vacía: toca una fila para añadir bloques
+Ninguna salida MIDI conectada
+Cuadrícula %s
+Borrar
+Copiar
+Pegar
+Atención
+¿Borrar la cuadrícula %s?
+Cuadrícula %s copiada
+Pegado en %s
+Editar la cuadrícula
+Renombrar / número de pasos
+Duplicar la secuencia
+Borrar la secuencia
+duplicar la secuencia
+ bis
+¿Borrar la secuencia «%s» y todos sus bloques de la canción?
+Borrar
+borrar la secuencia
+Nombre (el número %d. se añade automáticamente)
+Intro, Estrofa, Estribillo, Puente…
+Número de pasos (1 a 64)
+Contenido inicial
+Cuadrícula vacía
+Importar un archivo MIDI (exportado de Ableton…)
+Copia del patrón actual («%s»)
+Patrón «%s»
+Nueva secuencia %d
+Secuencia %d
+nueva secuencia
+modificar la secuencia
+Error de carga: 
+añadir un bloque
+reemplazar un bloque
+Doble toque: borrar el bloque · pulsación larga: moverlo (o menú)
+borrar un bloque
+Bloque borrado · ↶ para deshacer
+mover un bloque
+mover la secuencia
+%s movida
+Duplicar (insertar una copia después)
+Mover a la izquierda
+Mover a la derecha
+Borrar este bloque
+Bloque %d: %s
+Nada que deshacer
+Deshecho: %s
+Carpeta: 
+(raíz)
++ Nueva carpeta…
+Guardar
+Nombre vacío
+«%s» ya existe. ¿Reemplazar?
+Reemplazar
+Ej. Concierto Pogo, Ensayos…
+Nueva carpeta
+Error: 
+El patrón «%s»
+La canción «%s»
+Añadir «%s» a una setlist…
+Nueva canción (vacía)
+Nuevo patrón (vacío)
+Nuevo
+Guardar el patrón
+Patrón guardado
+Error al guardar: 
+Guardar la canción
+Canción guardada
+Una canción…
+Un patrón…
+Importar archivos MIDI (una secuencia por archivo)…
+Setlists (directo)…
+Importar un proyecto de Ableton (.als)…
+Importar un archivo MIDI en el patrón…
+Cargar
+La canción ya tiene %d secuencias
+Cargar una canción
+Cargar un patrón
+Nueva canción
+Nuevo (vacío)
+Aún no hay canciones guardadas.
+Aún no hay patrones guardados.
+¿Borrar «%s»?
+La carpeta no está vacía.
+«%s» cargado
+La canción actual no está guardada. ¿Continuar?
+El patrón actual no está guardado. ¿Continuar?
+Continuar
+Copiando archivos…
+Carpeta de guardado: %s (%d archivos copiados)
+Setlist %d/%d
+  ▸ fin
+«%s» no encontrado
+Setlist «%s»
+Después: %s
+Cerrar
+Gestionar…
+Salir de la setlist
+Toque = canción siguiente · pulsación larga = lanzar ya
+Toque = cargar · pulsación larga = lanzar
+Guarda primero la canción y luego añádela a una setlist.
++ Nueva setlist
+Añadir «%s» a…
+«%s» añadida a «%s» (%d canciones)
+Setlists
+Nueva setlist
+Aún no hay setlists. Una setlist encadena tus canciones para el directo: toca «Nueva setlist», o guarda una canción y luego Save → «Añadir a una setlist…».
+Nombre de la setlist
+Encadenar las canciones sin parar (si no: parada al final, la siguiente está lista)
+Ninguna canción: toca «+ Añadir canciones…».
++ Añadir canciones…
+Añadir canciones
+Añadir
+Setlist
+▶ Tocar esta setlist
+La setlist está vacía.
+Setlist guardada
+No hay selector de archivos en este teléfono
+Mi tabla personal (mi Drum Rack)
+Notas del kit actual (ajustadas en Config)
+El archivo viene de…
+Importar
+Editar mi tabla…
+Para cada instrumento, la nota de tu archivo MIDI («—» = ninguna). Ej. Drum Rack de Ableton: Kick C1 = 36, Snare C#1 = 37…
+Mi tabla personal
+Tabla personal guardada
+Importar un archivo de audio (WAV, MP3…)…
+Copiando «%s»…
+lectura imposible
+Pulsación larga en «Audio» y desliza a izquierda / derecha para ajustar el nivel de la pista · toca la pista para añadir un sonido
+Añadir un sonido en %s
+añadir un sonido
+«%s» ya está en la pista en este punto: las dos copias sonarían a la vez (sonido doblado, desfasado). ¿Añadirlo de todos modos?
+Doble toque: borrar el sonido · pulsación larga: moverlo (o menú)
+borrar un sonido
+Sonido borrado · ↶ para deshacer
+mover un sonido
+Nivel…
+Colocar al principio de la canción
+Reemplazar el sonido…
+Borrar este sonido
+Sonido ilegible: %s
+Nivel del sonido
+nivel de un sonido
+Reemplazar el sonido
+reemplazar un sonido
+Leyendo «%s»…
+Importar Ableton
+Ninguna pista MIDI con clips en este proyecto.
+Drum Rack
+%d clips
+¿Qué pista contiene la batería?
+Los clips de esta pista no contienen ninguna nota.
+Para cada nota tocada en el proyecto, elige el instrumento de JossLink («—» = ignorar). Entre comillas: el nombre del pad en el Drum Rack de Ableton.
+— (ignorar)
+nota %d · %d golpes
+Asignación de instrumentos · %s
+Aceptar
+Secuencias existentes: un clip = una secuencia (%d clips)
+Canción completa: el arreglo dividido en partes, encadenadas como en Ableton
+Canción completa, optimizada: el menor número de secuencias posible, sin cambiar ni una nota
+Canción completa, simplificada: igual, y las variantes con 1 o 2 golpes de diferencia se fusionan
+¿Qué hay que importar?
+Buscando la mejor división…
+Nada que importar.
+%d secuencias, %d bloques en la canción.
+Tempo del archivo: %d bpm.
+Límite de %d secuencias alcanzado: %d partes distintas no se han importado.
+Todo lo que pasa de 64 pasos se ha cortado.
+Simplificación: %d golpes modificados para fusionar variantes.
+La nota %s (%d) no se ha asignado (%d veces).
+La canción aún no está guardada: Save para conservarla.
+importar un archivo MIDI
+Límite de %d secuencias alcanzado: archivos siguientes ignorados.
+archivo MIDI ilegible
+Patrón importado.
+%d secuencias importadas.
+1 secuencia importada.
+Prueba otra tabla, o ajusta estas notas en Config y elige «Notas del kit actual».
+La nota %s (%d) no tiene instrumento propio: se toca en «%s» (%d veces).
+Si no es el sonido correcto, elige «Mi tabla personal» y asigna esta nota a un instrumento.
+Importar MIDI
+Último mensaje recibido: 
+Toca «Aprender» y pisa el pedal. Start lanza la canción (o el patrón si no hay arreglo); Stop para todo (canción, secuencia o patrón) y vuelve al principio. Un pedal de secuencia la toca en bucle; si ya suena algo, toma el relevo al final del compás (sincro), al final de la secuencia en curso, o al instante en legato (sigue en la misma posición, módulo su longitud), según el ajuste de abajo.
+Entradas MIDI escuchadas: 
+ninguna (conecta la pedalera / la interfaz)
+Último mensaje recibido: —
+Cambio de secuencia: 
+Fin de compás (sincro)
+Fin de secuencia
+Legato (conserva la posición)
+Lanzar %s
+Crea secuencias en el modo Song para poder lanzarlas con la pedalera.
+Pedalera
+Pisa el pedal…
+Aprender
+— (ninguna)
+Automático (idioma del teléfono)
+Carpeta de guardado
+Elegir una carpeta del teléfono…
+No hay selector de archivos en este teléfono
+Volver al almacenamiento interno
+¿Volver al almacenamiento interno? Los archivos de la carpeta se copiarán allí (no se borra nada).
+Consejo: crea una carpeta «JossLink» en Documentos. Canciones, patrones, kits y setlists se guardan allí (con tus carpetas de set) y se pueden ver y copiar desde un ordenador.
+Salida MIDI
+(ninguna)
+Canal MIDI
+Salida de sonido
+Ajuste de la barra de reproducción
+   + si la barra va retrasada respecto al sonido, − si va adelantada
+Caja de ritmos
+Elegir una máquina (preajuste de notas)…
+Preajuste de máquina
+ — confirma con OK
+Ajusta las notas y el canal para tu máquina. «—» = sonido inexistente en la máquina (nota -1: no se envía nada por MIDI). Luego puedes cambiarlo todo a mano.
+Instrumentos  (nombre · nota MIDI · prueba · ♪ sample)
+Cargando «%s»…
+caja de ritmos MIDI si está conectada, si no el teléfono
+tocado por el teléfono
+Nombres de las notas: 
+Roland (36 = C2, 60 = C4)
+Ableton (36 = C1, 60 = C3)
+Velocidades
+Normal
+     Acento (pulsación larga)
+Pedalera MIDI (ajustes guardados en la canción)
+Ajustar la pedalera…
+Kits de asignación (cambiar de caja de ritmos)
+Nombre del kit
+Guardar este kit
+Kit «%s» guardado
+Cargar un kit…
+Ningún kit guardado
+Cargar un kit
+Kit cargado — confirma con OK
+¿Borrar el kit «%s»?
+Recuperar los samples de un kit…
+1 sample
+%d samples
+Ningún kit guardado con samples
+Recuperar los samples de…
+%d samples recuperados (los demás instrumentos no cambian) — confirma con OK
+Consejo: en la cuadrícula, toca el nombre de un instrumento para escucharlo. Si un sonido no suena, comprueba los números de nota ajustados en tu caja de ritmos (menú MIDI) y ajústalos aquí si son distintos.
+Configuración
+Diagnóstico MIDI / USB
+Actualizar
+Reconectar
+Cambiar de sample…
+Siempre tocado por el teléfono (sample)
+Caja de ritmos MIDI si hay una salida MIDI conectada, si no el sample
+Quitar el sample (vuelta a la caja de ritmos / sonido interno)
+Elegir un sample…
+Sample de «%s»
+Sonido «%s» ilegible: %s
+Auto (MIDI si está conectado, si no sonidos internos)
+Solo MIDI
+Solo sonidos internos
+MIDI + sonidos internos
+archivo demasiado grande
+no es un archivo MIDI
+formato de tiempo SMPTE no compatible
+pista MIDI ilegible
+archivo MIDI truncado
+Dispositivo MIDI
+Dispositivo MIDI 
+Sin título
+no se puede crear la carpeta 
+no se puede crear 
+escritura imposible
+Teléfono
++ Nueva secuencia
+♪ Audio
+Toca aquí para añadir un archivo de audio (WAV, MP3…) en este punto
+▶ en bucle
+en espera
+%d pasos
+Duración 
+no hay pista de audio en este archivo
+formato de audio no compatible
+archivo demasiado largo para la memoria del teléfono
+▼ Instr. 7–12
+▼ Instr. 13–18
+▲ Instr. 1–6
+ · canal %d
+ vel. %d

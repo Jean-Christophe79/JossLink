@@ -1,0 +1,326 @@
+não é um projeto do Ableton (.als)
+Suporte MIDI: 
+Suporte USB host (OTG): 
+== Dispositivos MIDI (MidiManager) ==\n
+MidiManager indisponível\n
+(nenhum)\n
+   saídas utilizáveis (in ports): 
+  · entradas (out ports): 
+\n== Dispositivos USB conectados ==\n
+UsbManager indisponível\n
+(nenhum) → o telefone NÃO vê nada no USB:\n
+   - OTG desativado? (Configurações > Conexões)\n
+   - o hub não passa para modo host / sem alimentação?\n
+   - tente a interface MIDI ligada diretamente\n
+     (adaptador simples USB-C → USB-A)\n
+  (classe 
+   interface 
+ : classe 
+ / subclasse 
+ endpoints
+  ← MIDI padrão
+  ← proprietária
+  ← hub
+   ⚠ sem interface MIDI padrão: o Android não a verá como MIDI\n
+sim
+NÃO
+virtual
+Interno ao app (invisível pelo telefone)
+Este telefone não suporta MIDI.
+◀ Voltar\nao Song
+Song · seq.
+MIDI: %s · canal %d
+MIDI: nenhuma interface
+MIDI indisponível
+Sons internos
+ + sons internos
+ + samples
+ — toque longo aqui: diagnóstico
+♫ “%s” está tocando (modo Song) · toque longo num instrumento e deslize para ajustar o nível
+Número de passos de “%s” (1–64)
+Cancelar
+A música está vazia: toque numa linha para adicionar blocos
+Nenhuma saída MIDI conectada
+Grade %s
+Apagar
+Copiar
+Colar
+Atenção
+Apagar a grade %s?
+Grade %s copiada
+Colado em %s
+Editar a grade
+Renomear / número de passos
+Duplicar a sequência
+Apagar a sequência
+duplicar a sequência
+ bis
+Apagar a sequência “%s” e todos os seus blocos na música?
+Apagar
+apagar a sequência
+Nome (o número %d. é adicionado automaticamente)
+Intro, Verso, Refrão, Ponte…
+Número de passos (1 a 64)
+Conteúdo inicial
+Grade vazia
+Importar um arquivo MIDI (exportado do Ableton…)
+Cópia do padrão atual (“%s”)
+Padrão “%s”
+Nova sequência %d
+Sequência %d
+nova sequência
+alterar a sequência
+Erro ao carregar: 
+adicionar um bloco
+substituir um bloco
+Toque duplo: apagar o bloco · toque longo: movê-lo (ou menu)
+apagar um bloco
+Bloco apagado · ↶ para desfazer
+mover um bloco
+mover a sequência
+%s movida
+Duplicar (inserir uma cópia depois)
+Mover para a esquerda
+Mover para a direita
+Apagar este bloco
+Bloco %d: %s
+Nada para desfazer
+Desfeito: %s
+Pasta: 
+(raiz)
++ Nova pasta…
+Salvar
+Nome vazio
+“%s” já existe. Substituir?
+Substituir
+Ex. Show Pogo, Ensaios…
+Nova pasta
+Erro: 
+O padrão “%s”
+A música “%s”
+Adicionar “%s” a uma setlist…
+Nova música (vazia)
+Novo padrão (vazio)
+Novo
+Salvar o padrão
+Padrão salvo
+Erro ao salvar: 
+Salvar a música
+Música salva
+Uma música…
+Um padrão…
+Importar arquivos MIDI (uma sequência por arquivo)…
+Setlists (ao vivo)…
+Importar um projeto do Ableton (.als)…
+Importar um arquivo MIDI no padrão…
+Carregar
+A música já tem %d sequências
+Carregar uma música
+Carregar um padrão
+Nova música
+Novo (vazio)
+Nenhuma música salva por enquanto.
+Nenhum padrão salvo por enquanto.
+Apagar “%s”?
+A pasta não está vazia.
+“%s” carregado
+A música atual não está salva. Continuar?
+O padrão atual não está salvo. Continuar?
+Continuar
+Copiando arquivos…
+Pasta de gravação: %s (%d arquivos copiados)
+Setlist %d/%d
+  ▸ fim
+“%s” não encontrado
+Setlist “%s”
+Depois: %s
+Fechar
+Gerenciar…
+Sair da setlist
+Toque = música seguinte · toque longo = tocar agora
+Toque = carregar · toque longo = tocar
+Salve primeiro a música, depois adicione-a a uma setlist.
++ Nova setlist
+Adicionar “%s” a…
+“%s” adicionada a “%s” (%d músicas)
+Setlists
+Nova setlist
+Nenhuma setlist por enquanto. Uma setlist encadeia suas músicas para o ao vivo: toque em “Nova setlist”, ou salve uma música e depois Save → “Adicionar a uma setlist…”.
+Nome da setlist
+Encadear as músicas sem parar (senão: para no fim, a seguinte fica pronta)
+Nenhuma música: toque em “+ Adicionar músicas…”.
++ Adicionar músicas…
+Adicionar músicas
+Adicionar
+Setlist
+▶ Tocar esta setlist
+A setlist está vazia.
+Setlist salva
+Nenhum seletor de arquivos neste telefone
+Minha tabela pessoal (meu Drum Rack)
+Notas do kit atual (ajustadas em Config)
+O arquivo vem de…
+Importar
+Editar minha tabela…
+Para cada instrumento, a nota do seu arquivo MIDI (“—” = nenhuma). Ex. Drum Rack do Ableton: Kick C1 = 36, Snare C#1 = 37…
+Minha tabela pessoal
+Tabela pessoal salva
+Importar um arquivo de áudio (WAV, MP3…)…
+Copiando “%s”…
+leitura impossível
+Toque longo em “Áudio” e deslize para a esquerda / direita para ajustar o nível da faixa · toque na faixa para adicionar um som
+Adicionar um som em %s
+adicionar um som
+“%s” já está na faixa neste ponto: as duas cópias tocariam ao mesmo tempo (som dobrado, defasado). Adicionar mesmo assim?
+Toque duplo: apagar o som · toque longo: movê-lo (ou menu)
+apagar um som
+Som apagado · ↶ para desfazer
+mover um som
+Nível…
+Colocar no início da música
+Substituir o som…
+Apagar este som
+Som ilegível: %s
+Nível do som
+nível de um som
+Substituir o som
+substituir um som
+Lendo “%s”…
+Importar Ableton
+Nenhuma faixa MIDI com clipes neste projeto.
+Drum Rack
+%d clipes
+Qual faixa contém a bateria?
+Os clipes desta faixa não contêm nenhuma nota.
+Para cada nota tocada no projeto, escolha o instrumento do JossLink (“—” = ignorar). Entre aspas: o nome do pad no Drum Rack do Ableton.
+— (ignorar)
+nota %d · %d batidas
+Atribuição de instrumentos · %s
+Confirmar
+Sequências existentes: um clipe = uma sequência (%d clipes)
+Música completa: o arranjo dividido em partes, encadeadas como no Ableton
+Música completa, otimizada: o mínimo de sequências possível, sem mudar uma única nota
+Música completa, simplificada: idem, e as variantes com 1 ou 2 batidas de diferença são fundidas
+O que deve ser importado?
+Procurando a melhor divisão…
+Nada para importar.
+%d sequências, %d blocos na música.
+Andamento do arquivo: %d bpm.
+Limite de %d sequências atingido: %d partes diferentes não foram importadas.
+Tudo o que passa de 64 passos foi cortado.
+Simplificação: %d batidas alteradas para fundir variantes.
+A nota %s (%d) não foi atribuída (%d vezes).
+A música ainda não está salva: Save para guardá-la.
+importar um arquivo MIDI
+Limite de %d sequências atingido: arquivos seguintes ignorados.
+arquivo MIDI ilegível
+Padrão importado.
+%d sequências importadas.
+1 sequência importada.
+Tente outra tabela, ou ajuste essas notas em Config e escolha “Notas do kit atual”.
+A nota %s (%d) não tem instrumento próprio: tocada em “%s” (%d vezes).
+Se não for o som certo, escolha “Minha tabela pessoal” e atribua esta nota a um instrumento.
+Importar MIDI
+Última mensagem recebida: 
+Toque em “Aprender” e pise no pedal. Start inicia a música (ou o padrão se não houver arranjo); Stop para tudo (música, sequência ou padrão) e volta ao início. Um pedal de sequência toca-a em loop; se algo já estiver tocando, ela assume no fim do compasso (sincro), no fim da sequência atual, ou na hora em legato (continua na mesma posição, módulo o seu comprimento), conforme o ajuste abaixo.
+Entradas MIDI escutadas: 
+nenhuma (ligue a pedaleira / a interface)
+Última mensagem recebida: —
+Troca de sequência: 
+Fim do compasso (sincro)
+Fim da sequência
+Legato (mantém a posição)
+Iniciar %s
+Crie sequências no modo Song para poder iniciá-las pela pedaleira.
+Pedaleira
+Pise no pedal…
+Aprender
+— (nenhuma)
+Automático (idioma do telefone)
+Pasta de gravação
+Escolher uma pasta no telefone…
+Nenhum seletor de arquivos neste telefone
+Voltar ao armazenamento interno
+Voltar ao armazenamento interno? Os arquivos da pasta serão copiados para lá (nada é apagado).
+Dica: crie uma pasta “JossLink” em Documentos. Músicas, padrões, kits e setlists ficam lá (com suas pastas de set) e podem ser vistos e copiados de um computador.
+Saída MIDI
+(nenhuma)
+Canal MIDI
+Saída de som
+Ajuste da barra de reprodução
+   + se a barra está atrasada em relação ao som, − se está adiantada
+Bateria eletrônica
+Escolher uma máquina (predefinição de notas)…
+Predefinição de máquina
+ — confirme com OK
+Ajusta as notas e o canal para a sua máquina. “—” = som inexistente na máquina (nota -1: nada é enviado por MIDI). Depois pode alterar tudo à mão.
+Instrumentos  (nome · nota MIDI · teste · ♪ sample)
+Carregando “%s”…
+bateria eletrônica MIDI se ligada, senão telefone
+tocado pelo telefone
+Nomes das notas: 
+Roland (36 = C2, 60 = C4)
+Ableton (36 = C1, 60 = C3)
+Velocities
+Normal
+     Acento (toque longo)
+Pedaleira MIDI (ajustes salvos na música)
+Ajustar a pedaleira…
+Kits de atribuição (trocar de bateria eletrônica)
+Nome do kit
+Salvar este kit
+Kit “%s” salvo
+Carregar um kit…
+Nenhum kit salvo
+Carregar um kit
+Kit carregado — confirme com OK
+Apagar o kit “%s”?
+Recuperar os samples de um kit…
+1 sample
+%d samples
+Nenhum kit salvo com samples
+Recuperar os samples de…
+%d samples recuperados (os outros instrumentos não mudam) — confirme com OK
+Dica: na grade, toque no nome de um instrumento para ouvi-lo. Se um som não tocar, confira os números de nota ajustados na sua bateria eletrônica (menu MIDI) e ajuste-os aqui se forem diferentes.
+Configuração
+Diagnóstico MIDI / USB
+Atualizar
+Reconectar
+Trocar de sample…
+Sempre tocado pelo telefone (sample)
+Bateria eletrônica MIDI se houver uma saída MIDI ligada, senão o sample
+Remover o sample (volta à bateria eletrônica / som interno)
+Escolher um sample…
+Sample de “%s”
+Som “%s” ilegível: %s
+Auto (MIDI se conectado, senão sons internos)
+Só MIDI
+Só sons internos
+MIDI + sons internos
+arquivo grande demais
+não é um arquivo MIDI
+formato de tempo SMPTE não suportado
+faixa MIDI ilegível
+arquivo MIDI truncado
+Dispositivo MIDI
+Dispositivo MIDI 
+Sem título
+impossível criar a pasta 
+impossível criar 
+gravação impossível
+Telefone
++ Nova sequência
+♪ Áudio
+Toque aqui para adicionar um arquivo de áudio (WAV, MP3…) neste ponto
+▶ em loop
+em espera
+%d passos
+Duração 
+nenhuma faixa de áudio neste arquivo
+formato de áudio não suportado
+arquivo longo demais para a memória do telefone
+▼ Instr. 7–12
+▼ Instr. 13–18
+▲ Instr. 1–6
+ · canal %d
+ vel. %d

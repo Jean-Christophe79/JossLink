@@ -1,0 +1,14 @@
+# Compilation
+build/
+*.apk
+*.idsig
+
+# Clé de signature et son mot de passe : ne jamais publier
+keystore/
+*.jks
+*.keystore
+
+# Divers
+.DS_Store
+__pycache__/
+demo_sons_TR-626.wav

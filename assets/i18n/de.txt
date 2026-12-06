@@ -1,0 +1,979 @@
+# JossLink — de (généré par tools/i18n_build.py)
+
+ce n'est pas un projet Ableton (.als)
+keine Ableton-Projektdatei (.als)
+
+Support MIDI : 
+MIDI-Unterstützung: 
+
+Support USB hôte (OTG) : 
+USB-Host-Unterstützung (OTG): 
+
+== Périphériques MIDI (MidiManager) ==\n
+== MIDI-Geräte (MidiManager) ==\n
+
+MidiManager indisponible\n
+MidiManager nicht verfügbar\n
+
+(aucun)\n
+(keine)\n
+
+   sorties utilisables (in ports) : 
+   nutzbare Ausgänge (in ports): 
+
+  · entrées (out ports) : 
+  · Eingänge (out ports): 
+
+\n== Périphériques USB branchés ==\n
+\n== Angeschlossene USB-Geräte ==\n
+
+UsbManager indisponible\n
+UsbManager nicht verfügbar\n
+
+(aucun) → le téléphone ne voit RIEN sur l'USB :\n
+(keine) → das Telefon sieht NICHTS am USB:\n
+
+   - OTG désactivé ? (Paramètres > Connexions)\n
+   - OTG deaktiviert? (Einstellungen > Verbindungen)\n
+
+   - hub qui ne passe pas en mode hôte / pas alimenté ?\n
+   - Hub schaltet nicht in den Host-Modus / keine Stromversorgung?\n
+
+   - essaie l'interface MIDI branchée directement\n
+   - MIDI-Interface direkt anschließen\n
+
+     (adaptateur USB-C → USB-A simple)\n
+     (einfacher USB-C → USB-A-Adapter)\n
+
+  (classe 
+  (Klasse 
+
+   interface 
+   Interface 
+
+ : classe 
+ : Klasse 
+
+ / sous-classe 
+ / Unterklasse 
+
+ endpoints
+ Endpoints
+
+  ← MIDI standard
+  ← Standard-MIDI
+
+  ← propriétaire
+  ← proprietär
+
+  ← hub
+  ← Hub
+
+   ⚠ pas d'interface MIDI standard : Android ne la verra pas comme MIDI\n
+   ⚠ kein Standard-MIDI-Interface: Android erkennt es nicht als MIDI\n
+
+oui
+ja
+
+NON
+NEIN
+
+virtuel
+virtuell
+
+Interne à l'appli (invisible depuis le téléphone)
+In der App (vom Telefon aus unsichtbar)
+
+Ce téléphone ne prend pas en charge le MIDI.
+Dieses Telefon unterstützt kein MIDI.
+
+◀ Retour\nau Song
+◀ Zurück\nzum Song
+
+Song · séq.
+Song · Seq.
+
+MIDI : %s · canal %d
+MIDI: %s · Kanal %d
+
+MIDI : aucune interface
+MIDI: kein Interface
+
+MIDI non disponible
+MIDI nicht verfügbar
+
+Sons internes
+Interne Sounds
+
+ + sons internes
+ + interne Sounds
+
+ + samples
+ + Samples
+
+ — appui long ici : diagnostic
+ — hier lange drücken: Diagnose
+
+♫ « %s » joue (mode Song) · appui long sur un instrument puis glisse pour régler son niveau
+♫ „%s“ läuft (Song-Modus) · Instrument lange drücken und wischen, um den Pegel einzustellen
+
+Nombre de pas de « %s » (1–64)
+Anzahl Steps von „%s“ (1–64)
+
+Annuler
+Abbrechen
+
+Le morceau est vide : touche une ligne pour ajouter des blocs
+Der Song ist leer: tippe auf eine Zeile, um Blöcke hinzuzufügen
+
+Aucune sortie MIDI connectée
+Kein MIDI-Ausgang verbunden
+
+Grille %s
+Raster %s
+
+Effacer
+Löschen
+
+Copier
+Kopieren
+
+Coller
+Einfügen
+
+Attention
+Achtung
+
+Effacer la grille %s ?
+Raster %s löschen?
+
+Grille %s copiée
+Raster %s kopiert
+
+Collé dans %s
+Eingefügt in %s
+
+Éditer la grille
+Raster bearbeiten
+
+Renommer / nombre de pas
+Umbenennen / Anzahl Steps
+
+Dupliquer la séquence
+Sequenz duplizieren
+
+Supprimer la séquence
+Sequenz löschen
+
+dupliquer la séquence
+Sequenz duplizieren
+
+ bis
+ bis
+
+Supprimer la séquence « %s » et tous ses blocs dans le morceau ?
+Sequenz „%s“ und alle ihre Blöcke im Song löschen?
+
+Supprimer
+Löschen
+
+supprimer la séquence
+Sequenz löschen
+
+Nom (le numéro %d. est ajouté automatiquement)
+Name (die Nummer %d. wird automatisch ergänzt)
+
+Intro, Couplet, Refrain, Pont…
+Intro, Strophe, Refrain, Bridge…
+
+Nombre de pas (1 à 64)
+Anzahl Steps (1 bis 64)
+
+Contenu de départ
+Startinhalt
+
+Grille vide
+Leeres Raster
+
+Importer un fichier MIDI (export Ableton…)
+MIDI-Datei importieren (Ableton-Export…)
+
+Copie du pattern en cours (« %s »)
+Kopie des aktuellen Patterns („%s“)
+
+Pattern « %s »
+Pattern „%s“
+
+Nouvelle séquence %d
+Neue Sequenz %d
+
+Séquence %d
+Sequenz %d
+
+nouvelle séquence
+neue Sequenz
+
+modifier la séquence
+Sequenz ändern
+
+Erreur de chargement : 
+Ladefehler: 
+
+ajouter un bloc
+Block hinzufügen
+
+remplacer un bloc
+Block ersetzen
+
+Double-tap : supprimer le bloc · appui long : le déplacer (ou menu)
+Doppeltippen: Block löschen · lange drücken: verschieben (oder Menü)
+
+supprimer un bloc
+Block löschen
+
+Bloc supprimé · ↶ pour annuler
+Block gelöscht · ↶ zum Rückgängigmachen
+
+déplacer un bloc
+Block verschieben
+
+déplacer la séquence
+Sequenz verschieben
+
+%s déplacée
+%s verschoben
+
+Dupliquer (insérer une copie après)
+Duplizieren (Kopie dahinter einfügen)
+
+Déplacer vers la gauche
+Nach links verschieben
+
+Déplacer vers la droite
+Nach rechts verschieben
+
+Supprimer ce bloc
+Diesen Block löschen
+
+Bloc %d : %s
+Block %d: %s
+
+Rien à annuler
+Nichts rückgängig zu machen
+
+Annulé : %s
+Rückgängig: %s
+
+Dossier : 
+Ordner: 
+
+(racine)
+(Hauptordner)
+
++ Nouveau dossier…
++ Neuer Ordner…
+
+Enregistrer
+Speichern
+
+Nom vide
+Leerer Name
+
+« %s » existe déjà. Remplacer ?
+„%s“ existiert bereits. Ersetzen?
+
+Remplacer
+Ersetzen
+
+Ex. Concert Pogo, Répètes…
+Z. B. Konzert Pogo, Proben…
+
+Nouveau dossier
+Neuer Ordner
+
+Erreur : 
+Fehler: 
+
+Le pattern « %s »
+Das Pattern „%s“
+
+Le morceau « %s »
+Den Song „%s“
+
+Ajouter « %s » à une setlist…
+„%s“ zu einer Setlist hinzufügen…
+
+Nouveau morceau (vide)
+Neuer Song (leer)
+
+Nouveau pattern (vide)
+Neues Pattern (leer)
+
+Nouveau
+Neu
+
+Enregistrer le pattern
+Pattern speichern
+
+Pattern enregistré
+Pattern gespeichert
+
+Erreur d'enregistrement : 
+Fehler beim Speichern: 
+
+Enregistrer le morceau
+Song speichern
+
+Morceau enregistré
+Song gespeichert
+
+Un morceau…
+Einen Song…
+
+Un pattern…
+Ein Pattern…
+
+Importer des fichiers MIDI (une séquence par fichier)…
+MIDI-Dateien importieren (eine Sequenz pro Datei)…
+
+Setlists (live)…
+Setlists (live)…
+
+Importer un projet Ableton (.als)…
+Ableton-Projekt importieren (.als)…
+
+Importer un fichier MIDI dans le pattern…
+MIDI-Datei ins Pattern importieren…
+
+Charger
+Laden
+
+Le morceau a déjà %d séquences
+Der Song hat bereits %d Sequenzen
+
+Charger un morceau
+Song laden
+
+Charger un pattern
+Pattern laden
+
+Nouveau morceau
+Neuer Song
+
+Nouveau (vide)
+Neu (leer)
+
+Aucun morceau enregistré pour l'instant.
+Noch kein Song gespeichert.
+
+Aucun pattern enregistré pour l'instant.
+Noch kein Pattern gespeichert.
+
+Supprimer « %s » ?
+„%s“ löschen?
+
+Le dossier n'est pas vide.
+Der Ordner ist nicht leer.
+
+« %s » chargé
+„%s“ geladen
+
+Le morceau en cours n'est pas enregistré. Continuer ?
+Der aktuelle Song ist nicht gespeichert. Fortfahren?
+
+Le pattern en cours n'est pas enregistré. Continuer ?
+Das aktuelle Pattern ist nicht gespeichert. Fortfahren?
+
+Continuer
+Fortfahren
+
+Copie des fichiers…
+Dateien werden kopiert…
+
+Dossier d'enregistrement : %s (%d fichiers copiés)
+Speicherordner: %s (%d Dateien kopiert)
+
+Setlist %d/%d
+Setlist %d/%d
+
+  ▸ fin
+  ▸ Ende
+
+« %s » introuvable
+„%s“ nicht gefunden
+
+Setlist « %s »
+Setlist „%s“
+
+Ensuite : %s
+Danach: %s
+
+Fermer
+Schließen
+
+Gérer…
+Verwalten…
+
+Quitter la setlist
+Setlist verlassen
+
+Tap = morceau suivant · appui long = lancer maintenant
+Tippen = nächster Song · lange drücken = sofort starten
+
+Tap = charger · appui long = lancer
+Tippen = laden · lange drücken = starten
+
+Enregistre d'abord le morceau, puis ajoute-le à une setlist.
+Speichere zuerst den Song und füge ihn dann einer Setlist hinzu.
+
++ Nouvelle setlist
++ Neue Setlist
+
+Ajouter « %s » à…
+„%s“ hinzufügen zu…
+
+« %s » ajouté à « %s » (%d morceaux)
+„%s“ zu „%s“ hinzugefügt (%d Songs)
+
+Setlists
+Setlists
+
+Nouvelle setlist
+Neue Setlist
+
+Aucune setlist pour l'instant. Une setlist enchaîne tes morceaux pour le live : touche « Nouvelle setlist », ou enregistre un morceau puis Save → « Ajouter à une setlist… ».
+Noch keine Setlist. Eine Setlist spielt deine Songs live nacheinander: tippe auf „Neue Setlist“ oder speichere einen Song und dann Save → „Zu einer Setlist hinzufügen…“.
+
+Nom de la setlist
+Name der Setlist
+
+Enchaîner les morceaux sans arrêt (sinon : arrêt à la fin, le suivant est prêt)
+Songs ohne Pause aneinanderreihen (sonst: Stopp am Ende, der nächste ist bereit)
+
+Aucun morceau : touche « + Ajouter des morceaux… ».
+Keine Songs: tippe auf „+ Songs hinzufügen…“.
+
++ Ajouter des morceaux…
++ Songs hinzufügen…
+
+Ajouter des morceaux
+Songs hinzufügen
+
+Ajouter
+Hinzufügen
+
+Setlist
+Setlist
+
+▶ Jouer cette setlist
+▶ Diese Setlist spielen
+
+La setlist est vide.
+Die Setlist ist leer.
+
+Setlist enregistrée
+Setlist gespeichert
+
+Pas de sélecteur de fichiers sur ce téléphone
+Keine Dateiauswahl auf diesem Telefon
+
+Ma table perso (mon Drum Rack)
+Meine eigene Tabelle (mein Drum Rack)
+
+Notes du kit actuel (réglées dans Config)
+Noten des aktuellen Kits (in Config eingestellt)
+
+Le fichier vient de…
+Die Datei stammt von…
+
+Importer
+Importieren
+
+Modifier ma table…
+Meine Tabelle bearbeiten…
+
+Pour chaque instrument, la note de ton fichier MIDI (« — » = aucune). Ex. Drum Rack Ableton : Kick C1 = 36, Snare C#1 = 37…
+Für jedes Instrument die Note in deiner MIDI-Datei („—“ = keine). Z. B. Ableton Drum Rack: Kick C1 = 36, Snare C#1 = 37…
+
+Ma table perso
+Meine eigene Tabelle
+
+Table perso enregistrée
+Eigene Tabelle gespeichert
+
+Importer un fichier audio (WAV, MP3…)…
+Audiodatei importieren (WAV, MP3…)…
+
+Copie de « %s »…
+Kopiere „%s“…
+
+lecture impossible
+nicht lesbar
+
+Appui long sur « Audio » puis glisse à gauche / à droite pour régler le niveau de la piste · touche la piste pour ajouter un son
+„Audio“ lange drücken, dann nach links / rechts wischen, um den Spurpegel einzustellen · Spur antippen, um einen Sound hinzuzufügen
+
+Ajouter un son à %s
+Sound bei %s hinzufügen
+
+ajouter un son
+Sound hinzufügen
+
+« %s » est déjà dans la piste à cet endroit : les deux copies joueraient en même temps (son doublé, décalé). L'ajouter quand même ?
+„%s“ ist an dieser Stelle schon in der Spur: beide Kopien würden gleichzeitig spielen (doppelter, versetzter Sound). Trotzdem hinzufügen?
+
+Double-tap : supprimer le son · appui long : le déplacer (ou menu)
+Doppeltippen: Sound löschen · lange drücken: verschieben (oder Menü)
+
+supprimer un son
+Sound löschen
+
+Son supprimé · ↶ pour annuler
+Sound gelöscht · ↶ zum Rückgängigmachen
+
+déplacer un son
+Sound verschieben
+
+Niveau…
+Pegel…
+
+Caler au début du morceau
+An den Songanfang setzen
+
+Remplacer le son…
+Sound ersetzen…
+
+Supprimer ce son
+Diesen Sound löschen
+
+Son illisible : %s
+Sound nicht lesbar: %s
+
+Niveau du son
+Pegel des Sounds
+
+niveau d'un son
+Pegel eines Sounds
+
+Remplacer le son
+Sound ersetzen
+
+remplacer un son
+Sound ersetzen
+
+Lecture de « %s »…
+„%s“ wird gelesen…
+
+Import Ableton
+Ableton-Import
+
+Aucune piste MIDI avec des clips dans ce projet.
+Keine MIDI-Spur mit Clips in diesem Projekt.
+
+Drum Rack
+Drum Rack
+
+%d clips
+%d Clips
+
+Quelle piste contient la batterie ?
+Welche Spur enthält das Schlagzeug?
+
+Les clips de cette piste ne contiennent aucune note.
+Die Clips dieser Spur enthalten keine Noten.
+
+Pour chaque note jouée dans le projet, choisis l'instrument JossLink (« — » = ignorer). Entre guillemets : le nom du pad dans le Drum Rack d'Ableton.
+Wähle für jede im Projekt gespielte Note das JossLink-Instrument („—“ = ignorieren). In Anführungszeichen: der Pad-Name im Drum Rack von Ableton.
+
+— (ignorer)
+— (ignorieren)
+
+note %d · %d coups
+Note %d · %d Schläge
+
+Affectation des instruments · %s
+Instrumentzuordnung · %s
+
+Valider
+OK
+
+Séquences existantes : un clip = une séquence (%d clips)
+Vorhandene Sequenzen: ein Clip = eine Sequenz (%d Clips)
+
+Morceau complet : l'arrangement découpé en parties, enchaînées comme dans Ableton
+Ganzer Song: das Arrangement in Teile zerlegt, aneinandergereiht wie in Ableton
+
+Morceau complet, optimisé : le moins de séquences possible, sans changer une note
+Ganzer Song, optimiert: so wenige Sequenzen wie möglich, ohne eine einzige Note zu ändern
+
+Morceau complet, simplifié : idem, et les variantes à 1 ou 2 coups près sont fusionnées
+Ganzer Song, vereinfacht: ebenso, und Varianten mit 1 oder 2 Schlägen Unterschied werden zusammengelegt
+
+Que faut-il importer ?
+Was soll importiert werden?
+
+Recherche du découpage optimal…
+Suche die beste Aufteilung…
+
+Rien à importer.
+Nichts zu importieren.
+
+%d séquences, %d blocs dans le morceau.
+%d Sequenzen, %d Blöcke im Song.
+
+Tempo du fichier : %d bpm.
+Tempo der Datei: %d bpm.
+
+Limite de %d séquences atteinte : %d parties différentes n'ont pas été importées.
+Limit von %d Sequenzen erreicht: %d verschiedene Teile wurden nicht importiert.
+
+Tout ce qui dépasse 64 pas a été coupé.
+Alles über 64 Steps wurde abgeschnitten.
+
+Simplification : %d coups modifiés pour fusionner des variantes.
+Vereinfachung: %d Schläge geändert, um Varianten zusammenzulegen.
+
+La note %s (%d) n'a pas été attribuée (%d fois).
+Die Note %s (%d) wurde nicht zugeordnet (%d-mal).
+
+Le morceau n'est pas encore enregistré : Save pour le garder.
+Der Song ist noch nicht gespeichert: Save, um ihn zu behalten.
+
+importer un fichier MIDI
+MIDI-Datei importieren
+
+Limite de %d séquences atteinte : fichiers suivants ignorés.
+Limit von %d Sequenzen erreicht: weitere Dateien ignoriert.
+
+fichier MIDI illisible
+MIDI-Datei unlesbar
+
+Pattern importé.
+Pattern importiert.
+
+%d séquences importées.
+%d Sequenzen importiert.
+
+1 séquence importée.
+1 Sequenz importiert.
+
+Essaie une autre table, ou règle ces notes dans Config puis choisis « Notes du kit actuel ».
+Probiere eine andere Tabelle oder stelle diese Noten in Config ein und wähle „Noten des aktuellen Kits“.
+
+La note %s (%d) n'a pas d'instrument dédié : jouée sur « %s » (%d fois).
+Die Note %s (%d) hat kein eigenes Instrument: gespielt auf „%s“ (%d-mal).
+
+Si ce n'est pas le bon son, choisis « Ma table perso » et attribue cette note à un instrument.
+Falls das nicht der richtige Sound ist, wähle „Meine eigene Tabelle“ und ordne diese Note einem Instrument zu.
+
+Import MIDI
+MIDI-Import
+
+Dernier message reçu : 
+Zuletzt empfangen: 
+
+Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (ou le pattern s'il n'y a pas d'arrangement) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
+Tippe auf „Lernen“ und tritt dann den Schalter. Start startet den Song (oder das Pattern, wenn es kein Arrangement gibt); Stop stoppt alles (Song, Sequenz oder Pattern) und geht zum Anfang. Ein Sequenz-Schalter spielt sie in Schleife; läuft schon etwas, übernimmt sie am Taktende (Sync), am Ende der laufenden Sequenz oder sofort im Legato (an derselben Position, modulo ihrer Länge), je nach Einstellung unten.
+
+Entrées MIDI écoutées : 
+Abgehörte MIDI-Eingänge: 
+
+aucune (branche le footswitch / l'interface)
+keine (Fußschalter / Interface anschließen)
+
+Dernier message reçu : —
+Zuletzt empfangen: —
+
+Changement de séquence : 
+Sequenzwechsel: 
+
+Fin de mesure (synchro)
+Taktende (Sync)
+
+Fin de séquence
+Sequenzende
+
+Legato (garde la position)
+Legato (behält die Position)
+
+Lancer %s
+%s starten
+
+Crée des séquences dans le mode Song pour pouvoir les lancer au footswitch.
+Erstelle Sequenzen im Song-Modus, um sie per Fußschalter zu starten.
+
+Footswitch
+Fußschalter
+
+Appuie sur le switch…
+Schalter treten…
+
+Apprendre
+Lernen
+
+— (aucune)
+— (keine)
+
+Automatique (langue du téléphone)
+Automatisch (Sprache des Telefons)
+
+Dossier d'enregistrement
+Speicherordner
+
+Choisir un dossier sur le téléphone…
+Ordner auf dem Telefon wählen…
+
+Aucun sélecteur de fichiers sur ce téléphone
+Keine Dateiauswahl auf diesem Telefon
+
+Revenir au stockage interne
+Zurück zum internen Speicher
+
+Revenir au stockage interne ? Les fichiers du dossier y seront copiés (rien n'est effacé).
+Zurück zum internen Speicher? Die Dateien des Ordners werden dorthin kopiert (nichts wird gelöscht).
+
+Conseil : crée un dossier « JossLink » dans Documents. Morceaux, patterns, kits et setlists y sont rangés (avec tes dossiers de set) et restent visibles et copiables depuis un ordinateur.
+Tipp: Lege in Dokumente einen Ordner „JossLink“ an. Songs, Patterns, Kits und Setlists liegen dort (mit deinen Set-Ordnern) und sind am Computer sichtbar und kopierbar.
+
+Sortie MIDI
+MIDI-Ausgang
+
+(aucune)
+(keiner)
+
+Canal MIDI
+MIDI-Kanal
+
+Sortie son
+Tonausgabe
+
+Calage de la barre de lecture
+Abgleich der Wiedergabeleiste
+
+   + si la barre est en retard sur le son, − si elle est en avance
+   + wenn die Leiste dem Ton hinterherläuft, − wenn sie vorauseilt
+
+Boîte à rythme
+Drumcomputer
+
+Choisir une machine (préréglage des notes)…
+Gerät wählen (Noten-Preset)…
+
+Préréglage machine
+Geräte-Preset
+
+ — valide avec OK
+ — mit OK bestätigen
+
+Règle les notes et le canal pour ta machine. « — » = son absent sur la machine (note -1 : rien n'est envoyé en MIDI). Tu peux ensuite tout modifier à la main.
+Stellt Noten und Kanal für dein Gerät ein. „—“ = Sound auf dem Gerät nicht vorhanden (Note -1: es wird nichts per MIDI gesendet). Danach kannst du alles von Hand ändern.
+
+Instruments  (nom · note MIDI · test · ♪ sample)
+Instrumente  (Name · MIDI-Note · Test · ♪ Sample)
+
+Chargement de « %s »…
+Lade „%s“…
+
+boîte à rythme MIDI si branchée, sinon téléphone
+MIDI-Drumcomputer wenn angeschlossen, sonst Telefon
+
+joué par le téléphone
+vom Telefon gespielt
+
+Noms des notes : 
+Notennamen: 
+
+Roland (36 = C2, 60 = C4)
+Roland (36 = C2, 60 = C4)
+
+Ableton (36 = C1, 60 = C3)
+Ableton (36 = C1, 60 = C3)
+
+Vélocités
+Velocities
+
+Normale
+Normal
+
+     Accent (appui long)
+     Akzent (lange drücken)
+
+Footswitch MIDI (réglages enregistrés dans le morceau)
+MIDI-Fußschalter (Einstellungen im Song gespeichert)
+
+Régler le footswitch…
+Fußschalter einstellen…
+
+Kits d'affectation (changer de boîte à rythme)
+Zuordnungs-Kits (Drumcomputer wechseln)
+
+Nom du kit
+Kit-Name
+
+Enregistrer ce kit
+Dieses Kit speichern
+
+Kit « %s » enregistré
+Kit „%s“ gespeichert
+
+Charger un kit…
+Kit laden…
+
+Aucun kit enregistré
+Kein Kit gespeichert
+
+Charger un kit
+Kit laden
+
+Kit chargé — valide avec OK
+Kit geladen — mit OK bestätigen
+
+Supprimer le kit « %s » ?
+Kit „%s“ löschen?
+
+Récupérer les samples d'un kit…
+Samples aus einem Kit übernehmen…
+
+1 sample
+1 Sample
+
+%d samples
+%d Samples
+
+Aucun kit enregistré avec des samples
+Kein gespeichertes Kit mit Samples
+
+Récupérer les samples de…
+Samples übernehmen aus…
+
+%d samples récupérés (les autres instruments ne changent pas) — valide avec OK
+%d Samples übernommen (die anderen Instrumente bleiben gleich) — mit OK bestätigen
+
+Astuce : sur la grille, touche le nom d'un instrument pour l'écouter. Si un son ne joue pas, vérifie les numéros de note réglés dans ta boîte à rythme (menu MIDI) et règle-les ici s'ils diffèrent.
+Tipp: Tippe im Raster auf einen Instrumentnamen, um ihn anzuhören. Spielt ein Sound nicht, prüfe die im Drumcomputer eingestellten Notennummern (MIDI-Menü) und passe sie hier an, falls sie abweichen.
+
+Configuration
+Konfiguration
+
+Diagnostic MIDI / USB
+MIDI-/USB-Diagnose
+
+Actualiser
+Aktualisieren
+
+Reconnecter
+Neu verbinden
+
+Changer de sample…
+Sample wechseln…
+
+Toujours joué par le téléphone (sample)
+Immer vom Telefon gespielt (Sample)
+
+Boîte à rythme MIDI si une sortie MIDI est branchée, sinon le sample
+MIDI-Drumcomputer, wenn ein MIDI-Ausgang angeschlossen ist, sonst das Sample
+
+Retirer le sample (retour à la boîte à rythme / son interne)
+Sample entfernen (zurück zum Drumcomputer / internen Sound)
+
+Choisir un sample…
+Sample wählen…
+
+Sample de « %s »
+Sample für „%s“
+
+Son « %s » illisible : %s
+Sound „%s“ nicht lesbar: %s
+
+Auto (MIDI si branché, sinon sons internes)
+Auto (MIDI wenn angeschlossen, sonst interne Sounds)
+
+MIDI uniquement
+Nur MIDI
+
+Sons internes uniquement
+Nur interne Sounds
+
+MIDI + sons internes
+MIDI + interne Sounds
+
+fichier trop gros
+Datei zu groß
+
+ce n'est pas un fichier MIDI
+keine MIDI-Datei
+
+format temporel SMPTE non pris en charge
+SMPTE-Zeitformat nicht unterstützt
+
+piste MIDI illisible
+MIDI-Spur unlesbar
+
+fichier MIDI tronqué
+MIDI-Datei abgeschnitten
+
+Périphérique MIDI
+MIDI-Gerät
+
+Périphérique MIDI 
+MIDI-Gerät 
+
+Sans titre
+Ohne Titel
+
+impossible de créer le dossier 
+Ordner kann nicht erstellt werden: 
+
+impossible de créer 
+kann nicht erstellt werden: 
+
+écriture impossible
+Schreiben unmöglich
+
+Téléphone
+Telefon
+
++ Nouvelle séquence
++ Neue Sequenz
+
+♪ Audio
+♪ Audio
+
+Touche ici pour ajouter un fichier audio (WAV, MP3…) à cet endroit
+Hier tippen, um an dieser Stelle eine Audiodatei (WAV, MP3…) einzufügen
+
+▶ en boucle
+▶ in Schleife
+
+en attente
+wartet
+
+%d pas
+%d Steps
+
+Durée 
+Dauer 
+
+pas de piste audio dans ce fichier
+keine Audiospur in dieser Datei
+
+format audio non pris en charge
+Audioformat nicht unterstützt
+
+fichier trop long pour la mémoire du téléphone
+Datei zu lang für den Telefonspeicher
+
+▼ Instr. 7–12
+▼ Instr. 7–12
+
+▼ Instr. 13–18
+▼ Instr. 13–18
+
+▲ Instr. 1–6
+▲ Instr. 1–6
+
+ · canal %d
+ · Kanal %d
+
+ vél. %d
+ Vel. %d
