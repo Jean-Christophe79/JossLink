@@ -153,6 +153,12 @@ Cuadrícula %s copiada
 Collé dans %s
 Pegado en %s
 
+▶ Lancer (mode session)
+▶ Lanzar (modo sesión)
+
+Enchaînement : %s…
+Encadenamiento: %s…
+
 Éditer la grille
 Editar la cuadrícula
 
@@ -179,6 +185,33 @@ Borrar
 
 supprimer la séquence
 borrar la secuencia
+
+En boucle sans fin
+En bucle sin fin
+
+Jouer un nombre de fois, puis enchaîner
+Tocar un número de veces y luego encadenar
+
+Nombre de fois : 
+Número de veces: 
+
+Puis : 
+Luego: 
+
+Stop
+Stop
+
+ (elle-même)
+ (ella misma)
+
+S'applique quand la séquence est lancée en mode session (menu ▶ Lancer, footswitch, ou Play sans arrangement). Dans l'arrangement, les blocs s'enchaînent comme dessinés.
+Se aplica cuando la secuencia se lanza en modo sesión (menú ▶ Lanzar, pedal, o Play sin arreglo). En el arreglo, los bloques se encadenan como están dibujados.
+
+Enchaînement de %s
+Encadenamiento de %s
+
+enchaînement
+encadenamiento
 
 Nom (le numéro %d. est ajouté automatiquement)
 Nombre (el número %d. se añade automáticamente)
@@ -624,6 +657,18 @@ Nada que importar.
 Tempo du fichier : %d bpm.
 Tempo del archivo: %d bpm.
 
+Pas d'arrangement : mode session (Play lance la séquence 1).
+Sin arreglo: modo sesión (Play lanza la secuencia 1).
+
+%d séquences avec un enchaînement (follow actions d'Ableton).
+%d secuencias con encadenamiento (follow actions de Ableton).
+
+%d follow actions au hasard : JossLink garde toujours la plus probable.
+%d follow actions al azar: JossLink siempre elige la más probable.
+
+%d enchaînements approximatifs : vérifie-les.
+%d encadenamientos aproximados: revísalos.
+
 Limite de %d séquences atteinte : %d parties différentes n'ont pas été importées.
 Límite de %d secuencias alcanzado: %d partes distintas no se han importado.
 
@@ -672,8 +717,8 @@ Importar MIDI
 Dernier message reçu : 
 Último mensaje recibido: 
 
-Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (ou le pattern s'il n'y a pas d'arrangement) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
-Toca «Aprender» y pisa el pedal. Start lanza la canción (o el patrón si no hay arreglo); Stop para todo (canción, secuencia o patrón) y vuelve al principio. Un pedal de secuencia la toca en bucle; si ya suena algo, toma el relevo al final del compás (sincro), al final de la secuencia en curso, o al instante en legato (sigue en la misma posición, módulo su longitud), según el ajuste de abajo.
+Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
+Toca «Aprender» y pisa el pedal. Start lanza la canción (sin arreglo: la secuencia 1, en modo sesión); Stop para todo (canción, secuencia o patrón) y vuelve al principio. Un pedal de secuencia la toca en bucle; si ya suena algo, toma el relevo al final del compás (sincro), al final de la secuencia en curso, o al instante en legato (sigue en la misma posición, módulo su longitud), según el ajuste de abajo.
 
 Entrées MIDI écoutées : 
 Entradas MIDI escuchadas: 
@@ -942,11 +987,11 @@ Teléfono
 Touche ici pour ajouter un fichier audio (WAV, MP3…) à cet endroit
 Toca aquí para añadir un archivo de audio (WAV, MP3…) en este punto
 
-▶ en boucle
-▶ en bucle
-
 en attente
 en espera
+
+▶ en boucle
+▶ en bucle
 
 %d pas
 %d pasos

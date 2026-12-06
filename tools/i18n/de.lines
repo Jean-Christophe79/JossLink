@@ -49,6 +49,8 @@ Achtung
 Raster %s löschen?
 Raster %s kopiert
 Eingefügt in %s
+▶ Starten (Session-Modus)
+Folgeaktion: %s…
 Raster bearbeiten
 Umbenennen / Anzahl Steps
 Sequenz duplizieren
@@ -58,6 +60,15 @@ Sequenz duplizieren
 Sequenz „%s“ und alle ihre Blöcke im Song löschen?
 Löschen
 Sequenz löschen
+Endlos in Schleife
+Mehrmals spielen, dann weiter
+Anzahl: 
+Dann: 
+Stop
+ (sie selbst)
+Gilt, wenn die Sequenz im Session-Modus gestartet wird (Menü ▶ Starten, Fußschalter oder Play ohne Arrangement). Im Arrangement laufen die Blöcke wie gezeichnet.
+Folgeaktion von %s
+Folgeaktion
 Name (die Nummer %d. wird automatisch ergänzt)
 Intro, Strophe, Refrain, Bridge…
 Anzahl Steps (1 bis 64)
@@ -206,6 +217,10 @@ Suche die beste Aufteilung…
 Nichts zu importieren.
 %d Sequenzen, %d Blöcke im Song.
 Tempo der Datei: %d bpm.
+Kein Arrangement: Session-Modus (Play startet Sequenz 1).
+%d Sequenzen mit Folgeaktion (Follow Actions aus Ableton).
+%d zufällige Follow Actions: JossLink nimmt immer die wahrscheinlichste.
+%d ungefähre Folgeaktionen: bitte prüfen.
 Limit von %d Sequenzen erreicht: %d verschiedene Teile wurden nicht importiert.
 Alles über 64 Steps wurde abgeschnitten.
 Vereinfachung: %d Schläge geändert, um Varianten zusammenzulegen.
@@ -222,7 +237,7 @@ Die Note %s (%d) hat kein eigenes Instrument: gespielt auf „%s“ (%d-mal).
 Falls das nicht der richtige Sound ist, wähle „Meine eigene Tabelle“ und ordne diese Note einem Instrument zu.
 MIDI-Import
 Zuletzt empfangen: 
-Tippe auf „Lernen“ und tritt dann den Schalter. Start startet den Song (oder das Pattern, wenn es kein Arrangement gibt); Stop stoppt alles (Song, Sequenz oder Pattern) und geht zum Anfang. Ein Sequenz-Schalter spielt sie in Schleife; läuft schon etwas, übernimmt sie am Taktende (Sync), am Ende der laufenden Sequenz oder sofort im Legato (an derselben Position, modulo ihrer Länge), je nach Einstellung unten.
+Tippe auf „Lernen“ und tritt dann den Schalter. Start startet den Song (ohne Arrangement: Sequenz 1, im Session-Modus); Stop stoppt alles (Song, Sequenz oder Pattern) und geht zum Anfang. Ein Sequenz-Schalter spielt sie in Schleife; läuft schon etwas, übernimmt sie am Taktende (Sync), am Ende der laufenden Sequenz oder sofort im Legato (an derselben Position, modulo ihrer Länge), je nach Einstellung unten.
 Abgehörte MIDI-Eingänge: 
 keine (Fußschalter / Interface anschließen)
 Zuletzt empfangen: —
@@ -312,8 +327,8 @@ Telefon
 + Neue Sequenz
 ♪ Audio
 Hier tippen, um an dieser Stelle eine Audiodatei (WAV, MP3…) einzufügen
-▶ in Schleife
 wartet
+▶ in Schleife
 %d Steps
 Dauer 
 keine Audiospur in dieser Datei

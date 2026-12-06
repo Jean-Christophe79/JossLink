@@ -124,7 +124,7 @@ public class MainActivity extends Activity
             boolean ok = seq.position(t, pos);
             if (mode == MODE_SONG) {
                 songView.setPlayPosition(ok && seq.isPlayingSong() ? pos.global : -1);
-                songView.setLive(seq.liveIndex(), seq.pendingIndex());
+                songView.setLive(seq.liveIndex(), seq.pendingIndex(), seq.liveLoops());
             } else {
                 grid.setPlayStep(ok && !seq.isSongMode() && seq.currentPattern() == current() ? pos.step : -1);
             }
@@ -157,9 +157,10 @@ public class MainActivity extends Activity
         storage = new Storage(this);
         L.load(this, storage.getLang());
         Kit.abletonNames = storage.getAbletonNames();
-        kit = storage.loadCurrentKit();
-        pattern = storage.loadCurrentPattern();
-        song = storage.loadCurrentSong();
+        legacyKit = storage.loadCurrentKit();
+        pattern = withKit(storage.loadCurrentPattern());
+        song = withKit(storage.loadCurrentSong());
+        kit = pattern.kit;
         songFolder = storage.getFolder(Storage.SONGS);
         patternFolder = storage.getFolder(Storage.PATTERNS);
         String sln = storage.getActiveSetlist();
@@ -220,7 +221,6 @@ public class MainActivity extends Activity
         super.onPause();
         storage.saveCurrentPattern(pattern);
         storage.saveCurrentSong(song);
-        storage.saveCurrentKit(kit);
         storage.setMixer(mixer);
     }
 
@@ -422,6 +422,37 @@ public class MainActivity extends Activity
     }
 
     /** Le morceau continue de jouer pendant qu'on est sur l'écran Pattern (réglage des niveaux…). */
+    /**
+     * Kit des fichiers d'avant les kits par projet (l'ancien kit commun à toute l'appli) :
+     * ces fichiers gardent les instruments avec lesquels ils ont été faits.
+     */
+    private Kit legacyKit;
+
+    private Pattern withKit(Pattern p) {
+        if (p.kit == null) p.kit = legacyKit.copy();
+        return p;
+    }
+
+    private Song withKit(Song s) {
+        if (s.kit == null) s.kit = legacyKit.copy();
+        return s;
+    }
+
+    /** Instruments en jeu : ceux du pattern en mode Pattern, sinon (ou si le morceau joue derrière) ceux du morceau. */
+    private Kit activeKit() {
+        return mode == MODE_PATTERN && !songBehind() ? pattern.kit : song.kit;
+    }
+
+    /** Le séquenceur, les samples et le routage suivent le kit du projet affiché. */
+    private void syncKit() {
+        Kit a = activeKit();
+        if (a == null || a == kit) return;
+        kit = a;
+        seq.setKit(a);
+        applySamples();
+        refreshMidi();
+    }
+
     private boolean songBehind() {
         return mode == MODE_PATTERN && seq.isRunning() && seq.isSongMode();
     }
@@ -450,6 +481,7 @@ public class MainActivity extends Activity
     }
 
     private void refreshAll() {
+        syncKit();
         grid.setLabels(kit.names);
         bpmText.setText(bpmLabel(currentBpm()));
         lenBtn.setVisibility(mode == MODE_SONG ? View.GONE : View.VISIBLE);
@@ -606,6 +638,10 @@ public class MainActivity extends Activity
 
     private void play() {
         if (mode == MODE_SONG && song.totalSteps() == 0 && song.clips.isEmpty()) {
+            if (!song.sequences.isEmpty()) { // pas d'arrangement : mode session
+                sessionStart();
+                return;
+            }
             toast(t("Le morceau est vide : touche une ligne pour ajouter des blocs"));
             return;
         }
@@ -631,6 +667,11 @@ public class MainActivity extends Activity
         songView.setPlayPosition(-1);
         songView.setLive(-1, -1);
         songView.rewind(); // Stop = retour au début
+        if (activeKit() != kit) {
+            syncKit();
+            grid.setLabels(kit.names);
+            grid.refresh();
+        }
     }
 
     private void setBpm(int bpm) {
@@ -754,11 +795,21 @@ public class MainActivity extends Activity
             return;
         }
         if (row >= n) return;
-        String[] items = {t("Éditer la grille"), t("Renommer / nombre de pas"), t("Dupliquer la séquence"),
+        String[] items = {t("▶ Lancer (mode session)"), f("Enchaînement : %s…", song.followLabel(row)),
+                t("Éditer la grille"), t("Renommer / nombre de pas"), t("Dupliquer la séquence"),
                 t("Supprimer la séquence")};
         new AlertDialog.Builder(this)
                 .setTitle(song.label(row))
-                .setAdapter(menuAdapter(items, new boolean[]{true, true, n < Song.MAX_SEQ, true}), (d, which) -> {
+                .setAdapter(menuAdapter(items, new boolean[]{true, true, true, true, n < Song.MAX_SEQ, true}), (d, w0) -> {
+                    if (w0 == 0) {
+                        footLaunch(row);
+                        return;
+                    }
+                    if (w0 == 1) {
+                        followDialog(row);
+                        return;
+                    }
+                    int which = w0 - 2;
                     if (which == 0) {
                         editSeq = row;
                         setMode(MODE_SEQ);
@@ -785,6 +836,92 @@ public class MainActivity extends Activity
                 })
                 .setNegativeButton(t("Annuler"), null)
                 .show();
+    }
+
+    /**
+     * Enchaînement d'une séquence en mode session (comme les « follow actions » d'Ableton) :
+     * en boucle sans fin, ou jouée N fois puis la séquence choisie (ou Stop).
+     */
+    private void followDialog(final int row) {
+        final Pattern p = song.sequences.get(row);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+
+        final android.widget.RadioGroup rg = new android.widget.RadioGroup(this);
+        final android.widget.RadioButton loop = new android.widget.RadioButton(this);
+        loop.setText(t("En boucle sans fin"));
+        loop.setId(View.generateViewId());
+        final android.widget.RadioButton times = new android.widget.RadioButton(this);
+        times.setText(t("Jouer un nombre de fois, puis enchaîner"));
+        times.setId(View.generateViewId());
+        rg.addView(loop);
+        rg.addView(times);
+        box.addView(rg);
+
+        LinearLayout r1 = new LinearLayout(this);
+        r1.setGravity(Gravity.CENTER_VERTICAL);
+        r1.setPadding(dp(32), dp(6), 0, 0);
+        TextView l1 = new TextView(this);
+        l1.setText(t("Nombre de fois : "));
+        r1.addView(l1);
+        final EditText count = numberField(p.repeat > 0 ? p.repeat : 4);
+        r1.addView(count, new LinearLayout.LayoutParams(dp(80), LinearLayout.LayoutParams.WRAP_CONTENT));
+        box.addView(r1);
+
+        LinearLayout r2 = new LinearLayout(this);
+        r2.setGravity(Gravity.CENTER_VERTICAL);
+        r2.setPadding(dp(32), dp(6), 0, 0);
+        TextView l2 = new TextView(this);
+        l2.setText(t("Puis : "));
+        r2.addView(l2);
+        final Spinner next = new Spinner(this);
+        List<String> opts = new ArrayList<>();
+        opts.add(t("Stop"));
+        for (int i = 0; i < song.sequences.size(); i++) opts.add(song.label(i) + (i == row ? t(" (elle-même)") : ""));
+        next.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, opts));
+        int f = p.repeat > 0 ? song.followOf(row) : (row + 1 < song.sequences.size() ? row + 1 : -1);
+        next.setSelection(f + 1);
+        r2.addView(next);
+        box.addView(r2);
+
+        TextView help = new TextView(this);
+        help.setText(t("S'applique quand la séquence est lancée en mode session (menu ▶ Lancer, footswitch, "
+                + "ou Play sans arrangement). Dans l'arrangement, les blocs s'enchaînent comme dessinés."));
+        help.setTextColor(0xFF9C968B);
+        help.setPadding(0, dp(12), 0, 0);
+        box.addView(help);
+
+        Runnable en = () -> {
+            boolean on = times.isChecked();
+            count.setEnabled(on);
+            next.setEnabled(on);
+            r1.setAlpha(on ? 1f : 0.4f);
+            r2.setAlpha(on ? 1f : 0.4f);
+        };
+        rg.check(p.repeat > 0 ? times.getId() : loop.getId());
+        rg.setOnCheckedChangeListener((g, id) -> en.run());
+        en.run();
+
+        new AlertDialog.Builder(this)
+                .setTitle(f("Enchaînement de %s", song.label(row)))
+                .setView(wrap(box))
+                .setPositiveButton("OK", (d, w) -> {
+                    int rep = times.isChecked() ? parse(count, 4, 1, Pattern.MAX_REPEAT) : 0;
+                    int fol = rep > 0 ? next.getSelectedItemPosition() - 1 : Pattern.FOLLOW_STOP;
+                    if (rep == p.repeat && (rep == 0 || fol == p.follow)) return;
+                    pushUndo(t("enchaînement"));
+                    p.repeat = rep;
+                    p.follow = fol;
+                    songChanged();
+                })
+                .setNegativeButton(t("Annuler"), null)
+                .show();
+    }
+
+    /** Mode session : lance la 1re séquence ; les enchaînements font le reste. */
+    private void sessionStart() {
+        footLaunch(0);
+        songPlayback = true; // fin (Stop) : en setlist, le morceau suivant est chargé
     }
 
     /** Création (idx = -1) ou modification d'une séquence : nom, nombre de pas, contenu de départ. */
@@ -1376,17 +1513,18 @@ public class MainActivity extends Activity
     private void newPattern() {
         Pattern p = new Pattern();
         p.bpm = pattern.bpm;
+        p.kit = Kit.defaults(); // nouveau projet : instruments d'origine
         setPattern(p);
     }
 
     private void setPattern(Pattern p) {
-        pattern = p;
+        pattern = withKit(p);
         dirty = false;
         setMode(MODE_PATTERN);
     }
 
     private void setSong(Song s) {
-        song = s;
+        song = withKit(s);
         undoStack.clear();
         preloadSongSounds();
         songDirty = false;
@@ -1443,7 +1581,7 @@ public class MainActivity extends Activity
         int n = nextIndex();
         if (setlist != null && setlist.chain && n >= 0 && seq.isRunning() && songPlayback) {
             try {
-                armedSong = storage.loadSong(setlist.songs.get(n));
+                armedSong = withKit(storage.loadSong(setlist.songs.get(n)));
                 armedIdx = n;
             } catch (Exception e) {
                 toast(f("« %s » introuvable", setlist.songs.get(n)));
@@ -2237,6 +2375,7 @@ public class MainActivity extends Activity
         }
         Song s = new Song();
         s.name = name;
+        s.kit = kit.copy(); // les notes ont été rangées d'après les instruments en cours
         if (p.tempo >= Sequencer.MIN_BPM && p.tempo <= Sequencer.MAX_BPM) s.bpm = p.tempo;
         s.sequences.addAll(r.sequences);
         s.arrangement.addAll(r.arrangement);
@@ -2246,6 +2385,12 @@ public class MainActivity extends Activity
         StringBuilder msg = new StringBuilder();
         msg.append(f("%d séquences, %d blocs dans le morceau.", r.sequences.size(), r.arrangement.size()));
         msg.append(" ").append(f("Tempo du fichier : %d bpm.", p.tempo)).append("\n");
+        if (r.arrangement.isEmpty()) msg.append(t("Pas d'arrangement : mode session (Play lance la séquence 1).")).append("\n");
+        if (r.follows > 0) msg.append(f("%d séquences avec un enchaînement (follow actions d'Ableton).", r.follows)).append("\n");
+        if (r.followRandom > 0) {
+            msg.append(f("%d follow actions au hasard : JossLink garde toujours la plus probable.", r.followRandom)).append("\n");
+        }
+        if (r.followApprox > 0) msg.append(f("%d enchaînements approximatifs : vérifie-les.", r.followApprox)).append("\n");
         if (r.dropped > 0) {
             msg.append("\n").append(f("Limite de %d séquences atteinte : %d parties différentes n'ont pas été importées.",
                     Song.MAX_SEQ, r.dropped)).append("\n");
@@ -2431,9 +2576,13 @@ public class MainActivity extends Activity
         }
     }
 
-    /** Start : lance le morceau (ou le pattern s'il n'y a pas d'arrangement). Sans effet si ça joue déjà. */
+    /** Start : lance le morceau (sans arrangement : mode session ; sans séquence : le pattern). Sans effet si ça joue déjà. */
     private void footStart() {
         if (seq.isRunning()) return;
+        if (song.totalSteps() == 0 && song.clips.isEmpty() && !song.sequences.isEmpty()) {
+            sessionStart(); // pas d'arrangement : mode session
+            return;
+        }
         if (song.totalSteps() > 0) {
             if (mode != MODE_SONG) setMode(MODE_SONG);
         } else if (mode == MODE_SONG) {
@@ -2475,7 +2624,7 @@ public class MainActivity extends Activity
 
         TextView help = new TextView(this);
         help.setText(t("Touche « Apprendre » puis appuie sur le switch. "
-                + "Start lance le morceau (ou le pattern s'il n'y a pas d'arrangement) ; Stop arrête tout "
+                + "Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout "
                 + "(morceau, séquence ou pattern) et revient au début. "
                 + "Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais "
                 + "à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato "
@@ -3193,11 +3342,20 @@ public class MainActivity extends Activity
                 .show();
     }
 
+    /** Réglages d'instruments validés dans Config : ils vont dans le projet affiché (enregistrés avec lui). */
     private void applyKit(Kit k) {
+        if (mode == MODE_PATTERN && !songBehind()) {
+            pattern.kit = k;
+            dirty = true;
+        } else {
+            song.kit = k;
+            songDirty = true;
+        }
+        refreshName();
+        scheduleAutosave();
         kit = k;
         seq.setKit(k);
         grid.setLabels(k.names);
-        storage.saveCurrentKit(k);
         applySamples();
         refreshMidi();
     }

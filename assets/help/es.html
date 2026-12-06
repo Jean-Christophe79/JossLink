@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="song">Modo Song (canción)</h2>
-<p>Una canción contiene hasta 16 <b>secuencias</b> (Intro, Estrofa, Estribillo…) y un <b>arreglo</b>: la lista de bloques que se tocan. A partir de 6, desliza arriba / abajo para ver las demás. <b>Pellizca con dos dedos</b> para hacer zoom: dedos lado a lado para el tiempo (aleja para ver toda la canción), uno encima del otro para las filas (aleja para ver todas las secuencias).</p>
+<p>Una canción contiene hasta 32 <b>secuencias</b> (Intro, Estrofa, Estribillo…) y un <b>arreglo</b>: la lista de bloques que se tocan. A partir de 6, desliza arriba / abajo para ver las demás. <b>Pellizca con dos dedos</b> para hacer zoom: dedos lado a lado para el tiempo (aleja para ver toda la canción), uno encima del otro para las filas (aleja para ver todas las secuencias).</p>
 <ul>
 <li><b>+ Nueva secuencia</b>: nombre, número de pasos, contenido inicial (cuadrícula vacía, <b>archivo MIDI</b>, copia del patrón, patrón guardado).</li>
 <li><b>Toque en el nombre</b> de una secuencia: editar la cuadrícula, renombrar / cambiar los pasos, duplicar, borrar.</li>
@@ -47,6 +47,7 @@
 <li><b>↶</b> (arriba, modo Song): deshace el último cambio de la canción (bloques, secuencias añadidas, borradas, renombradas, movidas), varias veces seguidas si hace falta.</li>
 <li><b>Pista ♪ Audio</b> (abajo, encima de la regla): reproduce un archivo de audio (WAV, MP3, AAC, FLAC, OGG…) en paralelo con las secuencias, p. ej. una pista de acompañamiento o una intro. Toca un hueco de la pista: el sonido empieza ahí (al tiempo). El archivo se copia en la carpeta «Sons» de la carpeta de guardado. Toque = seleccionar, doble toque = borrar, pulsación larga y deslizar = mover (al paso), pulsación larga sin mover = nivel, al principio, reemplazar, borrar. El sonido suena hasta el final, incluso tras el último bloque; ■ Stop lo corta. Siempre sale por el teléfono. Los sonidos que se solapan se apilan (8 a la vez como máximo). Pulsación larga y desliza a izquierda / derecha sobre la casilla «♪ Audio» para ajustar el nivel de toda la pista (de −40 a +6 dB, en directo, guardado con la canción). Un archivo estéreo es un solo sonido, en estéreo; uno mono sale por las dos vías.</li>
 <li><span class="k">▶</span> toca toda la canción y se para al final; <span class="k">■</span> vuelve al principio.</li>
+<li><b>Modo sesión y encadenamientos</b> (como las follow actions de Ableton): toca el nombre de una secuencia → <b>▶ Lanzar</b> la toca en bucle (como un pedal); <b>Encadenamiento…</b> define qué hace después: <b>en bucle sin fin</b>, o <b>tocar N veces y luego</b> otra secuencia (o Stop). El nombre muestra «×4 → 3»; durante la reproducción, el contador «▶ 2/4». Sin arreglo, <span class="k">▶</span> lanza la secuencia 1 y los encadenamientos hacen el resto. Un pedal siempre tiene prioridad. En el arreglo, los bloques suenan como están dibujados (los encadenamientos se ignoran).</li>
 <li>Mientras editas una secuencia, el botón <span class="k">◀ Volver al Song</span> (o la tecla atrás del teléfono) vuelve a la lista de secuencias.</li>
 <li><b>Niveles = mesa de mezclas</b>: desliza a izquierda/derecha sobre el nombre de un instrumento en la cuadrícula. Un solo ajuste para todo — patrones, canciones, setlist — modificable durante la reproducción. No se guarda en las canciones.</li>
 </ul>
@@ -56,7 +57,7 @@
 <ul>
 <li>Se escuchan todas las entradas MIDI conectadas (pedalera USB, interfaz MIDI…). Se muestra el último mensaje recibido para comprobarlo.</li>
 <li><b>Aprender</b>: toca <b>Aprender</b> junto a una función y pisa el pedal. Se reconoce: Note On, Control Change (pulsado = valor ≥ 64), Program Change, Start / Stop MIDI. <b>✕</b> lo borra.</li>
-<li><b>Start</b>: lanza la canción (o el patrón). <b>Stop</b>: para y vuelve al principio.</li>
+<li><b>Start</b>: lanza la canción (sin arreglo: la secuencia 1, en modo sesión; sin secuencias: el patrón). <b>Stop</b>: para y vuelve al principio.</li>
 <li><b>Secuencia n</b>: toca esa secuencia en bucle. Si ya suena algo, toma el relevo según el modo de encadenamiento (marco naranja = en espera, verde = en bucle).</li>
 </ul>
 <h3>Modos de encadenamiento</h3>
@@ -84,15 +85,16 @@
 <li>Copia el archivo <b>.als</b> del proyecto en el teléfono y luego <span class="k">Load</span> → <b>Importar un proyecto de Ableton (.als)…</b>. El archivo solo se lee, nunca se modifica.</li>
 <li>Si hay varias pistas MIDI, elige la de la batería (las pistas con Drum Rack aparecen primero).</li>
 <li><b>Asignación</b>: cada nota tocada en el proyecto aparece con, entre comillas, el nombre de su pad en el Drum Rack («Kick», «Hihat Closed 707»…) y su número de golpes. Elige el instrumento de JossLink que la toca, o «—» para ignorarla. JossLink propone una asignación según los nombres; varias notas pueden ir al mismo instrumento. Como cada proyecto puede tener otro Drum Rack, se pregunta en cada importación.</li>
-<li><b>Secuencias existentes</b>: cada clip (arreglo y luego sesión) se convierte en una secuencia, reducida a su bucle más corto si se repite. Los clips idénticos se guardan una sola vez.</li>
+<li><b>Secuencias existentes</b>: cada clip (arreglo y luego sesión) se convierte en una secuencia, reducida a su bucle más corto si se repite. Si solo hay clips de sesión, la canción no tiene arreglo (<b>modo sesión</b>) y las <b>follow actions</b> de Ableton se vuelven encadenamientos: «tras 2 bucles → Next» da «×2 → secuencia siguiente»; Stop, Previous, First, Last y Jump se respetan, dentro del grupo de clips como en Ableton. Una follow action al azar (Any / Other, o A/B repartidas) conserva la más probable; un clip sin bucle suena una vez y para.</li>
 <li><b>Canción completa — por partes</b>: el arreglo se corta en los inicios / finales de clips; cada parte se reduce a su bucle (16, 32, 48 o 64 pasos) y la canción encadena esas secuencias como en Ableton, silencios incluidos. Las partes toman el nombre de los clips.</li>
 <li><b>Canción completa, optimizada</b> (por defecto): JossLink busca la división que necesita menos secuencias distintas para reproducir exactamente la canción (bloques de 64 pasos máx., que pueden abarcar dos clips). Menos secuencias, bloques más largos.</li>
 <li><b>Canción completa, simplificada</b>: igual, pero los pasajes de al menos 2 compases que solo difieren en uno o dos golpes (variantes de un mismo break…) se convierten en una sola secuencia, la más frecuente. El informe indica cuántos golpes se cambiaron.</li>
-<li>Se usa el tempo del proyecto, velocidad ≥ 115 → acento. 16 secuencias como máximo. La canción importada no está guardada: <span class="k">Save</span> para conservarla.</li>
+<li>Se usa el tempo del proyecto, velocidad ≥ 115 → acento. 32 secuencias como máximo. La canción importada no está guardada: <span class="k">Save</span> para conservarla.</li>
 </ul>
 
 <h2 id="config">Config</h2>
 <ul>
+<li><b>Instrumentos propios de cada proyecto</b>: nombres, notas MIDI, canal, velocidades y samples se guardan <b>con la canción o el patrón actual</b> (no olvides Save). <span class="k">New</span> siempre vuelve a los instrumentos de origen; al cargar un proyecto vuelven sus instrumentos. Para reutilizarlos, guárdalos como kit y luego «Cargar un kit…».</li>
 <li><b>Salida MIDI</b>: el puerto de la interfaz. Canal MIDI: 10 para la mayoría de cajas de ritmos.</li>
 <li><b>Salida de sonido</b>: Auto (MIDI si hay interfaz, si no sonidos internos), solo MIDI, solo sonidos internos, o ambos.</li>
 <li><b>Ajuste de la barra de reproducción</b>: + si la barra va retrasada respecto al sonido, − si va adelantada (pasos de 5 ms).</li>

@@ -153,6 +153,12 @@ Grid %s copied
 Collé dans %s
 Pasted into %s
 
+▶ Lancer (mode session)
+▶ Launch (session mode)
+
+Enchaînement : %s…
+Follow action: %s…
+
 Éditer la grille
 Edit the grid
 
@@ -179,6 +185,33 @@ Delete
 
 supprimer la séquence
 delete the sequence
+
+En boucle sans fin
+Loop forever
+
+Jouer un nombre de fois, puis enchaîner
+Play a number of times, then go on
+
+Nombre de fois : 
+Number of times: 
+
+Puis : 
+Then: 
+
+Stop
+Stop
+
+ (elle-même)
+ (itself)
+
+S'applique quand la séquence est lancée en mode session (menu ▶ Lancer, footswitch, ou Play sans arrangement). Dans l'arrangement, les blocs s'enchaînent comme dessinés.
+Applies when the sequence is launched in session mode (▶ Launch menu, footswitch, or Play without an arrangement). In the arrangement, blocks play in the order drawn.
+
+Enchaînement de %s
+Follow action of %s
+
+enchaînement
+follow action
 
 Nom (le numéro %d. est ajouté automatiquement)
 Name (number %d. is added automatically)
@@ -624,6 +657,18 @@ Nothing to import.
 Tempo du fichier : %d bpm.
 File tempo: %d bpm.
 
+Pas d'arrangement : mode session (Play lance la séquence 1).
+No arrangement: session mode (Play launches sequence 1).
+
+%d séquences avec un enchaînement (follow actions d'Ableton).
+%d sequences with a follow action (from Ableton).
+
+%d follow actions au hasard : JossLink garde toujours la plus probable.
+%d random follow actions: JossLink always keeps the most likely one.
+
+%d enchaînements approximatifs : vérifie-les.
+%d approximate follow actions: check them.
+
 Limite de %d séquences atteinte : %d parties différentes n'ont pas été importées.
 Limit of %d sequences reached: %d different parts were not imported.
 
@@ -672,8 +717,8 @@ MIDI import
 Dernier message reçu : 
 Last message received: 
 
-Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (ou le pattern s'il n'y a pas d'arrangement) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
-Tap “Learn”, then press the switch. Start plays the song (or the pattern if there is no arrangement); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
+Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
+Tap “Learn”, then press the switch. Start plays the song (without an arrangement: sequence 1, in session mode); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
 
 Entrées MIDI écoutées : 
 MIDI inputs listened to: 
@@ -942,11 +987,11 @@ Phone
 Touche ici pour ajouter un fichier audio (WAV, MP3…) à cet endroit
 Tap here to add an audio file (WAV, MP3…) at this point
 
-▶ en boucle
-▶ looping
-
 en attente
 waiting
+
+▶ en boucle
+▶ looping
 
 %d pas
 %d steps

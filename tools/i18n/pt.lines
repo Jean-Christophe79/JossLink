@@ -49,6 +49,8 @@ Atenção
 Apagar a grade %s?
 Grade %s copiada
 Colado em %s
+▶ Lançar (modo sessão)
+Encadeamento: %s…
 Editar a grade
 Renomear / número de passos
 Duplicar a sequência
@@ -58,6 +60,15 @@ duplicar a sequência
 Apagar a sequência “%s” e todos os seus blocos na música?
 Apagar
 apagar a sequência
+Em loop sem fim
+Tocar algumas vezes e depois encadear
+Número de vezes: 
+Depois: 
+Stop
+ (ela mesma)
+Aplica-se quando a sequência é lançada no modo sessão (menu ▶ Lançar, pedal, ou Play sem arranjo). No arranjo, os blocos seguem como desenhados.
+Encadeamento de %s
+encadeamento
 Nome (o número %d. é adicionado automaticamente)
 Intro, Verso, Refrão, Ponte…
 Número de passos (1 a 64)
@@ -206,6 +217,10 @@ Procurando a melhor divisão…
 Nada para importar.
 %d sequências, %d blocos na música.
 Andamento do arquivo: %d bpm.
+Sem arranjo: modo sessão (Play lança a sequência 1).
+%d sequências com encadeamento (follow actions do Ableton).
+%d follow actions aleatórias: JossLink fica sempre com a mais provável.
+%d encadeamentos aproximados: verifique-os.
 Limite de %d sequências atingido: %d partes diferentes não foram importadas.
 Tudo o que passa de 64 passos foi cortado.
 Simplificação: %d batidas alteradas para fundir variantes.
@@ -222,7 +237,7 @@ A nota %s (%d) não tem instrumento próprio: tocada em “%s” (%d vezes).
 Se não for o som certo, escolha “Minha tabela pessoal” e atribua esta nota a um instrumento.
 Importar MIDI
 Última mensagem recebida: 
-Toque em “Aprender” e pise no pedal. Start inicia a música (ou o padrão se não houver arranjo); Stop para tudo (música, sequência ou padrão) e volta ao início. Um pedal de sequência toca-a em loop; se algo já estiver tocando, ela assume no fim do compasso (sincro), no fim da sequência atual, ou na hora em legato (continua na mesma posição, módulo o seu comprimento), conforme o ajuste abaixo.
+Toque em “Aprender” e pise no pedal. Start inicia a música (sem arranjo: a sequência 1, no modo sessão); Stop para tudo (música, sequência ou padrão) e volta ao início. Um pedal de sequência toca-a em loop; se algo já estiver tocando, ela assume no fim do compasso (sincro), no fim da sequência atual, ou na hora em legato (continua na mesma posição, módulo o seu comprimento), conforme o ajuste abaixo.
 Entradas MIDI escutadas: 
 nenhuma (ligue a pedaleira / a interface)
 Última mensagem recebida: —
@@ -312,8 +327,8 @@ Telefone
 + Nova sequência
 ♪ Áudio
 Toque aqui para adicionar um arquivo de áudio (WAV, MP3…) neste ponto
-▶ em loop
 em espera
+▶ em loop
 %d passos
 Duração 
 nenhuma faixa de áudio neste arquivo

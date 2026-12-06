@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="song">Modo Song (canzone)</h2>
-<p>Una canzone contiene fino a 16 <b>sequenze</b> (Intro, Strofa, Ritornello…) e un <b>arrangiamento</b>: la successione dei blocchi. Oltre 6, scorri su / giù per vedere le altre. <b>Pizzica con due dita</b> per lo zoom: dita affiancate per il tempo (allontana per vedere tutto il brano), una sopra l'altra per le righe (allontana per vedere tutte le sequenze).</p>
+<p>Una canzone contiene fino a 32 <b>sequenze</b> (Intro, Strofa, Ritornello…) e un <b>arrangiamento</b>: la successione dei blocchi. Oltre 6, scorri su / giù per vedere le altre. <b>Pizzica con due dita</b> per lo zoom: dita affiancate per il tempo (allontana per vedere tutto il brano), una sopra l'altra per le righe (allontana per vedere tutte le sequenze).</p>
 <ul>
 <li><b>+ Nuova sequenza</b>: nome, numero di passi, contenuto iniziale (griglia vuota, <b>file MIDI</b>, copia del pattern, pattern salvato).</li>
 <li><b>Tocco sul nome</b> di una sequenza: modifica griglia, rinomina / cambia passi, duplica, elimina.</li>
@@ -47,6 +47,7 @@
 <li><b>↶</b> (in alto, modo Song): annulla l'ultima modifica del brano (blocchi, sequenze aggiunte, eliminate, rinominate, spostate), più volte di seguito se serve.</li>
 <li><b>Traccia ♪ Audio</b> (in basso, sopra il righello): suona un file audio (WAV, MP3, AAC, FLAC, OGG…) in parallelo alle sequenze, ad es. una base o un intro. Tocca un punto vuoto della traccia: il suono parte lì (sul movimento). Il file viene copiato nella cartella «Sons» della cartella di salvataggio. Tocco = seleziona, doppio tocco = elimina, pressione lunga e trascina = sposta (al passo), pressione lunga senza muovere = livello, all'inizio, sostituisci, elimina. Il suono va fino alla fine, anche dopo l'ultimo blocco; ■ Stop lo interrompe. Esce sempre dal telefono. I suoni sovrapposti si impilano (al massimo 8 insieme). Pressione lunga poi scorri a sinistra / destra sulla casella «♪ Audio» per regolare il livello di tutta la traccia (da −40 a +6 dB, dal vivo, salvato con il brano). Un file stereo resta un solo suono, in stereo; un file mono esce su entrambi i canali.</li>
 <li><span class="k">▶</span> suona tutta la canzone e si ferma alla fine; <span class="k">■</span> torna all'inizio.</li>
+<li><b>Modalità session e concatenazioni</b> (come le follow action di Ableton): tocca il nome di una sequenza → <b>▶ Avvia</b> la suona in loop (come un pedale); <b>Concatenazione…</b> stabilisce cosa fa dopo: <b>in loop all'infinito</b>, oppure <b>suonata N volte poi</b> un'altra sequenza (o Stop). Il nome mostra «×4 → 3»; durante la riproduzione, il contatore «▶ 2/4». Senza arrangiamento, <span class="k">▶</span> avvia la sequenza 1 e le concatenazioni fanno il resto. Un pedale ha sempre la priorità. Nell'arrangiamento, i blocchi suonano come disegnati (le concatenazioni sono ignorate).</li>
 <li>Durante la modifica di una sequenza, il tasto <span class="k">◀ Torna al Song</span> (o il tasto indietro del telefono) riporta all'elenco delle sequenze.</li>
 <li><b>Livelli = mixer</b>: trascina a sinistra/destra sul nome di uno strumento nella griglia. Un'unica impostazione per tutto — pattern, brani, setlist — regolabile durante la riproduzione. Non viene salvata nei brani.</li>
 </ul>
@@ -56,7 +57,7 @@
 <ul>
 <li>Vengono ascoltati tutti gli ingressi MIDI collegati (pedaliera USB, interfaccia MIDI…). L'ultimo messaggio ricevuto è mostrato per verifica.</li>
 <li><b>Apprendimento</b>: tocca <b>Impara</b> accanto a una funzione, poi premi il pedale. Riconosciuti: Note On, Control Change (premuto = valore ≥ 64), Program Change, Start / Stop MIDI. <b>✕</b> cancella.</li>
-<li><b>Start</b>: avvia la canzone (o il pattern). <b>Stop</b>: ferma e torna all'inizio.</li>
+<li><b>Start</b>: avvia la canzone (senza arrangiamento: la sequenza 1, in modalità session; senza sequenze: il pattern). <b>Stop</b>: ferma e torna all'inizio.</li>
 <li><b>Sequenza n</b>: suona quella sequenza in loop. Se qualcosa sta già suonando, subentra secondo il modo di concatenazione (cornice arancione = in attesa, verde = in loop).</li>
 </ul>
 <h3>Modi di concatenazione</h3>
@@ -84,15 +85,16 @@
 <li>Copia il file <b>.als</b> del progetto sul telefono, poi <span class="k">Load</span> → <b>Importa un progetto Ableton (.als)…</b>. Il file viene solo letto, mai modificato.</li>
 <li>Se ci sono più tracce MIDI, scegli quella della batteria (le tracce con un Drum Rack sono in cima).</li>
 <li><b>Assegnazione</b>: ogni nota suonata nel progetto è elencata con, tra virgolette, il nome del suo pad nel Drum Rack («Kick», «Hihat Closed 707»…) e il numero di colpi. Scegli lo strumento JossLink che la suona, o «—» per ignorarla. JossLink propone un'assegnazione in base ai nomi; più note possono andare sullo stesso strumento. Ogni progetto può avere un Drum Rack diverso, quindi viene chiesto a ogni import.</li>
-<li><b>Sequenze esistenti</b>: ogni clip (arrangiamento, poi session) diventa una sequenza, ridotta al suo loop più corto se si ripete. Le clip identiche sono tenute una sola volta.</li>
+<li><b>Sequenze esistenti</b>: ogni clip (arrangiamento, poi session) diventa una sequenza, ridotta al suo loop più corto se si ripete. Se ci sono solo clip di session, il brano non ha arrangiamento (<b>modalità session</b>) e le <b>follow action</b> di Ableton diventano concatenazioni: «dopo 2 loop → Next» dà «×2 → sequenza seguente»; Stop, Previous, First, Last e Jump sono ripresi, nel gruppo di clip come in Ableton. Una follow action casuale (Any / Other, o A/B divise) tiene la più probabile; una clip senza loop suona una volta poi Stop.</li>
 <li><b>Brano completo — per parti</b>: l'arrangiamento viene tagliato agli inizi / fini delle clip; ogni parte è ridotta al suo loop (16, 32, 48 o 64 passi) e il brano concatena queste sequenze come in Ableton, silenzi compresi. Le parti prendono il nome delle clip.</li>
 <li><b>Brano completo, ottimizzato</b> (predefinito): JossLink cerca la suddivisione che richiede meno sequenze diverse per riprodurre esattamente il brano (blocchi di max 64 passi, anche a cavallo di due clip). Meno sequenze, blocchi più lunghi.</li>
 <li><b>Brano completo, semplificato</b>: idem, ma i passaggi di almeno 2 battute che differiscono solo di uno o due colpi (varianti dello stesso fill…) diventano una sola sequenza, la più frequente. Il resoconto indica quanti colpi sono stati cambiati.</li>
-<li>Viene ripreso il tempo del progetto, velocity ≥ 115 → accento. Massimo 16 sequenze. Il brano importato non è salvato: <span class="k">Save</span> per tenerlo.</li>
+<li>Viene ripreso il tempo del progetto, velocity ≥ 115 → accento. Massimo 32 sequenze. Il brano importato non è salvato: <span class="k">Save</span> per tenerlo.</li>
 </ul>
 
 <h2 id="config">Config</h2>
 <ul>
+<li><b>Strumenti propri di ogni progetto</b>: nomi, note MIDI, canale, velocity e sample vengono salvati <b>con il brano o il pattern corrente</b> (ricordati di Save). <span class="k">New</span> riparte sempre dagli strumenti originali; ricaricando un progetto tornano i suoi strumenti. Per riutilizzarli, salvali come kit e poi «Carica un kit…».</li>
 <li><b>Uscita MIDI</b>: la porta dell'interfaccia. Canale MIDI: 10 per la maggior parte delle drum machine.</li>
 <li><b>Uscita audio</b>: Auto (MIDI se c'è un'interfaccia, altrimenti suoni interni), solo MIDI, solo suoni interni, o entrambi.</li>
 <li><b>Allineamento della barra di riproduzione</b>: + se la barra è in ritardo sul suono, − se è in anticipo (passi di 5 ms).</li>

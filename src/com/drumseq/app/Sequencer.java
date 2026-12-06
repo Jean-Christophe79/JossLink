@@ -206,6 +206,11 @@ public class Sequencer {
 
     public int liveIndex() { return isRunning() ? liveIdx : -1; }
 
+    /** Nombre de boucles déjà jouées par la séquence lancée (pour l'affichage « 2/4 »). */
+    private volatile int liveLoops;
+
+    public int liveLoops() { return liveLoops; }
+
     public int pendingIndex() {
         Launch l = pending;
         return isRunning() && l != null ? l.idx : -1;
@@ -281,6 +286,8 @@ public class Sequencer {
         long next = System.nanoTime() + startDelay;
         int step = 0, entry = 0, global = 0;
         long count = 0; // pas joués depuis le départ (repère des mesures)
+        int loops = 0;  // boucles jouées par la séquence lancée (enchaînements automatiques)
+        liveLoops = 0;
         long endT = -1;
         Song s = song;
         playingSong = sm;
@@ -300,6 +307,7 @@ public class Sequencer {
                         pending = null;
                         pattern = p = l.p;
                         liveIdx = l.idx;
+                        loops = 0;
                     }
                     int len = p.length;
                     int[] mx = mixer;
@@ -307,6 +315,23 @@ public class Sequencer {
                     mark(next, dur, step, -1, step);
                     step = (step + 1) % len;
                     count++;
+                    if (step == 0) { // une boucle de plus : enchaînement automatique (follow action) ?
+                        loops++;
+                        Song cs = song;
+                        int li = liveIdx;
+                        if (pending == null && cs != null && li >= 0 && li < cs.sequences.size()
+                                && cs.sequences.get(li) == p && p.repeat > 0 && loops >= p.repeat) {
+                            loops = 0;
+                            int f = cs.followOf(li);
+                            if (f < 0) {
+                                endT = next + dur; // Stop : fin naturelle après ce pas
+                            } else {
+                                pattern = cs.sequences.get(f);
+                                liveIdx = f;
+                            }
+                        }
+                    }
+                    liveLoops = loops;
                 } else {
                     Pattern p = songPattern(s, entry, step);
                     Launch l = pending;
@@ -318,6 +343,7 @@ public class Sequencer {
                         playingSong = false;
                         pattern = l.p;
                         liveIdx = l.idx;
+                        loops = 0;
                         step = lm == LAUNCH_LEGATO && p != null ? step % l.p.length : 0;
                         continue;
                     }
@@ -341,6 +367,7 @@ public class Sequencer {
                         if (ns != null && ns != s && songEnd(ns) > 0) { // setlist : on enchaîne, sans trou
                             nextSong = null;
                             song = s = ns;
+                            if (ns.kit != null && ns.kit != kit) setKit(ns.kit); // chaque morceau a ses instruments
                             bpm = Kit.clamp(ns.bpm, MIN_BPM, MAX_BPM);
                             entry = 0;
                             step = 0;

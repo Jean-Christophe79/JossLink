@@ -153,6 +153,12 @@ Gridski %s kopiado-shita
 Collé dans %s
 Pastu-shita en %s
 
+▶ Lancer (mode session)
+▶ Lancaru (modo sessionu)
+
+Enchaînement : %s…
+Enchainu-chainu: %s…
+
 Éditer la grille
 Edita el gridski
 
@@ -179,6 +185,33 @@ Kaputt-machen
 
 supprimer la séquence
 kaputto la sekuensu
+
+En boucle sans fin
+Loopu-loopu sin fin
+
+Jouer un nombre de fois, puis enchaîner
+Jouar X fois-kai, puis enchainu
+
+Nombre de fois : 
+Kazu de fois: 
+
+Puis : 
+Puis-tachi: 
+
+Stop
+Stoppu
+
+ (elle-même)
+ (ella-même-san)
+
+S'applique quand la séquence est lancée en mode session (menu ▶ Lancer, footswitch, ou Play sans arrangement). Dans l'arrangement, les blocs s'enchaînent comme dessinés.
+Marcha quand la sekuencia es lancada en modo sessionu (menu ▶ Lancaru, switch, o Play si nada arrangemento). En el arrangemento, los blokus van comme dessinados-desu.
+
+Enchaînement de %s
+Enchainu-chainu de %s
+
+enchaînement
+enchainu
 
 Nom (le numéro %d. est ajouté automatiquement)
 Nomo (el número %d. se añade auto-matiko)
@@ -624,6 +657,18 @@ Nada a importar, nichts.
 Tempo du fichier : %d bpm.
 Tempo del fail: %d bpm, wunderbaru.
 
+Pas d'arrangement : mode session (Play lance la séquence 1).
+Nada arrangemento: modo sessionu (Play lancaru la sekuencia 1).
+
+%d séquences avec un enchaînement (follow actions d'Ableton).
+%d sekuencias con enchainu (follow actionu d'Ableton).
+
+%d follow actions au hasard : JossLink garde toujours la plus probable.
+%d follow actionu au hasardu: JossLink pikku toujours la plus probable-desu.
+
+%d enchaînements approximatifs : vérifie-les.
+%d enchainus approximatifu: chekku-los.
+
 Limite de %d séquences atteinte : %d parties différentes n'ont pas été importées.
 Limite de %d sekuencias, basta! %d partes diferentas no importadas.
 
@@ -672,8 +717,8 @@ MIDI-importa
 Dernier message reçu : 
 Último messagio recibido: 
 
-Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (ou le pattern s'il n'y a pas d'arrangement) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
-Tappa « Lernu » y stampa el switch con el pie-ashi. Start lanza el songu (o el patterno si nada arrangemento); Stop stoppu todo (songu, sekuencia o patterno) y retour al komienzo. Un switch de sekuencia la joua en loopu; si algo joua ya, ella prend el relevo al final de la mesura (synchro), al final de la sekuencia en kurso, o sofort en legato (misma posición, modulo su longitudo), según el réglage abajo-shita.
+Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
+Tappa « Lernu » y stampa el switch con el pie-ashi. Start lanza el songu (si nada arrangemento: la sekuencia 1, en modo sessionu); Stop stoppu todo (songu, sekuencia o patterno) y retour al komienzo. Un switch de sekuencia la joua en loopu; si algo joua ya, ella prend el relevo al final de la mesura (synchro), al final de la sekuencia en kurso, o sofort en legato (misma posición, modulo su longitudo), según el réglage abajo-shita.
 
 Entrées MIDI écoutées : 
 Entradas MIDI escuchadas-desu: 
@@ -942,11 +987,11 @@ Telefonski
 Touche ici pour ajouter un fichier audio (WAV, MP3…) à cet endroit
 Tappa aquí por un audio-chan (WAV, MP3…), sugoi
 
-▶ en boucle
-▶ loopu-loopu
-
 en attente
 attendre-matte
+
+▶ en boucle
+▶ loopu-loopu
 
 %d pas
 %d steps

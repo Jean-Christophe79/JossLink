@@ -28,6 +28,10 @@ final class AlsImport {
         boolean truncated;
         int dropped; // séquences au-delà de Song.MAX_SEQ
         int changed; // coups modifiés par la simplification (fusion des variantes)
+        /** Mode CLIPS : séquences avec un enchaînement ; follow actions au hasard (on garde la plus probable) ; approximations. */
+        int follows, followRandom, followApprox;
+        /** Mode SONG : temps (noires) d'Ableton qui correspond au pas 0 du morceau. */
+        double origin;
     }
 
     // ------------------------------------------------------------------ notes utilisées / étiquettes
@@ -137,16 +141,22 @@ final class AlsImport {
         r.ignored.put(note, (c == null ? 0 : c) + 1);
     }
 
-    /** Mode CLIPS : un clip = une séquence (boucle la plus courte si le clip se répète). */
+    /**
+     * Mode CLIPS : un clip = une séquence (boucle la plus courte si le clip se répète).
+     * Clips de Session seuls : pas d'arrangement (mode session), et les « follow actions » d'Ableton
+     * deviennent des enchaînements (séquence jouée N fois puis la suivante, ou Stop).
+     */
     static Result fromClips(AlsProject p, AlsProject.Track t, int[] rowOfNote) {
         Result r = new Result();
-        Map<String, Integer> seen = new HashMap<>();
-        List<AlsProject.Clip> list = new ArrayList<>();
+        Map<String, Integer> plain = new HashMap<>(); // clips identiques en boucle sans fin : une seule séquence
         List<AlsProject.Clip> arr = new ArrayList<>();
         for (AlsProject.Clip c : t.arrangement) if (!c.disabled) arr.add(c);
         Collections.sort(arr, (a, b) -> Double.compare(a.start, b.start));
-        list.addAll(arr);
-        list.addAll(t.session);
+        List<AlsProject.Clip> ses = new ArrayList<>(t.session);
+        Collections.sort(ses, (a, b) -> Integer.compare(a.slot, b.slot));
+        List<AlsProject.Clip> list = new ArrayList<>(arr);
+        list.addAll(ses);
+        List<List<int[]>> chains = new ArrayList<>(); // par clip : {séquence, nombre de fois} dans l'ordre
         int num = 0;
         for (AlsProject.Clip c : list) {
             num++;
@@ -160,19 +170,104 @@ final class AlsImport {
                 if (row < 0) { ignore(r, (int) n[1]); continue; }
                 hit(cells, row, s, n[2]);
             }
-            String base = c.name.isEmpty() ? "Clip " + num : c.name;
-            List<int[]> parts = split(cells, 0, len, false);
-            int k = 0;
-            for (int[] part : parts) {
-                k++;
-                String name = parts.size() > 1 && part[2] == 0 ? base + " (" + k + "/" + parts.size() + ")" : base;
-                add(r, seen, cells, part[0], part[1], name, p.tempo, false);
+            // parties du clip ; les parties identiques qui se suivent = une séquence répétée
+            List<int[]> runs = new ArrayList<>(); // {début, longueur, nombre de fois}
+            for (int[] part : split(cells, 0, len, false)) {
+                int[] last = runs.isEmpty() ? null : runs.get(runs.size() - 1);
+                if (last != null && last[1] == part[1] && same(cells, last[0], part[0], part[1])) last[2]++;
+                else runs.add(new int[]{part[0], part[1], 1});
             }
+            boolean session = c.slot >= 0;
+            boolean forever = !session || (!c.followOn && c.loopOn);
+            String base = c.name.isEmpty() ? "Clip " + num : c.name;
+            List<int[]> chain = new ArrayList<>();
+            int k = 0;
+            for (int[] run : runs) {
+                k++;
+                String name = runs.size() > 1 ? base + " (" + k + "/" + runs.size() + ")" : base;
+                Map<String, Integer> seen = forever && runs.size() == 1 ? plain : new HashMap<>();
+                int idx = add(r, seen, cells, run[0], run[1], name, p.tempo, false);
+                if (idx >= 0) chain.add(new int[]{idx, run[2]});
+            }
+            chains.add(chain);
         }
-        // chaque séquence une fois, dans l'ordre
+        // enchaînements
+        for (int i = 0; i < list.size(); i++) {
+            List<int[]> chain = chains.get(i);
+            if (chain.isEmpty()) continue;
+            AlsProject.Clip c = list.get(i);
+            int times = 0;      // 0 = en boucle sans fin
+            int target = Pattern.FOLLOW_STOP;
+            if (c.slot >= 0 && c.followOn) {
+                boolean useA = c.chanceA >= c.chanceB;
+                int act = useA ? c.followA : c.followB;
+                if (c.chanceA > 0 && c.chanceB > 0 && c.followA != c.followB) r.followRandom++;
+                if (act == AlsProject.FA_ANY || act == AlsProject.FA_OTHER) { r.followRandom++; act = AlsProject.FA_NEXT; }
+                double clipBeats = Math.max(0.25, c.loopEnd - c.loopStart);
+                if (c.followLinked) {
+                    times = Math.max(1, c.loopIterations);
+                } else {
+                    double n = c.followTime / clipBeats;
+                    times = Math.max(1, (int) Math.round(n));
+                    if (Math.abs(n - times) > 0.01) r.followApprox++;
+                }
+                int tc = followTarget(ses, c, act, useA ? c.jumpA : c.jumpB);
+                if (act == AlsProject.FA_NONE || act == AlsProject.FA_AGAIN || tc == ses.indexOf(c)) {
+                    times = 0; // rejoue le même clip : en boucle
+                } else if (tc >= 0) {
+                    List<int[]> tch = chains.get(arr.size() + tc);
+                    if (tch.isEmpty()) r.followApprox++;
+                    else target = tch.get(0)[0];
+                }
+            } else if (c.slot >= 0 && !c.loopOn) {
+                times = 1; // clip non bouclé : joué une fois puis arrêt (comme dans Ableton)
+            }
+            if (chain.size() == 1) {
+                Pattern q = r.sequences.get(chain.get(0)[0]);
+                if (times == 0) {
+                    q.repeat = 0;
+                } else {
+                    long n = (long) chain.get(0)[1] * times;
+                    if (n > Pattern.MAX_REPEAT) r.followApprox++;
+                    q.repeat = (int) Math.min(n, Pattern.MAX_REPEAT);
+                    q.follow = target;
+                }
+            } else { // plusieurs parties : enchaînées une à une, la dernière mène à la suite
+                if (times > 1) r.followApprox++; // le clip entier n'est joué qu'une fois avant l'enchaînement
+                for (int j = 0; j < chain.size(); j++) {
+                    Pattern q = r.sequences.get(chain.get(j)[0]);
+                    q.repeat = chain.get(j)[1];
+                    q.follow = j + 1 < chain.size() ? chain.get(j + 1)[0] : times == 0 ? chain.get(0)[0] : target;
+                }
+            }
+            for (int[] e : chain) if (r.sequences.get(e[0]).repeat > 0) r.follows++;
+        }
         r.arrangement.clear();
-        for (int i = 0; i < r.sequences.size(); i++) r.arrangement.add(i);
+        if (!arr.isEmpty()) { // des clips de l'arrangement : chaque séquence une fois, dans l'ordre
+            for (int i = 0; i < r.sequences.size(); i++) r.arrangement.add(i);
+        }
         return r;
+    }
+
+    /**
+     * Clip visé par une follow action (indice dans la liste des clips de Session, triée par case), -1 = Stop.
+     * Comme dans Ableton, Suivant / Précédent / Premier / Dernier / Saut restent dans le groupe de clips
+     * qui se suivent sans case vide.
+     */
+    static int followTarget(List<AlsProject.Clip> ses, AlsProject.Clip c, int act, int jump) {
+        int i = ses.indexOf(c);
+        if (i < 0 || act == AlsProject.FA_STOP) return -1;
+        int a = i, b = i;
+        while (a > 0 && ses.get(a - 1).slot == ses.get(a).slot - 1) a--;
+        while (b + 1 < ses.size() && ses.get(b + 1).slot == ses.get(b).slot + 1) b++;
+        switch (act) {
+            case AlsProject.FA_NEXT: return i < b ? i + 1 : a;
+            case AlsProject.FA_PREV: return i > a ? i - 1 : b;
+            case AlsProject.FA_FIRST: return a;
+            case AlsProject.FA_LAST: return b;
+            case AlsProject.FA_JUMP: return a + Math.max(0, Math.min(b - a, jump - 1));
+            default: return i;
+        }
     }
 
     static final int PARTS = 0, EXACT = 1, SIMPLE = 2;
@@ -187,6 +282,7 @@ final class AlsImport {
         double first = arr.get(0).start, last = 0;
         for (AlsProject.Clip c : arr) last = Math.max(last, c.end);
         double origin = Math.floor(first / 4 + 1e-6) * 4; // début de la mesure du premier clip
+        r.origin = origin;
         int total = step(last - origin);
         int[][] cells = new int[Kit.SIZE][total];
         java.util.TreeSet<Integer> cuts = new java.util.TreeSet<>();
@@ -475,7 +571,7 @@ final class AlsImport {
         return true;
     }
 
-    private static boolean same(int[][] cells, int a, int b, int len) {
+    static boolean same(int[][] cells, int a, int b, int len) {
         for (int[] row : cells) for (int s = 0; s < len; s++) if (row[a + s] != row[b + s]) return false;
         return true;
     }

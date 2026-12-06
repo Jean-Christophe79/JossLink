@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="song">Mode Song (morceau)</h2>
-<p>Un morceau contient jusqu'à 16 <b>séquences</b> (Intro, Couplet, Refrain…) et un <b>arrangement</b> : la suite des blocs à jouer. Au-delà de 6, glisse haut / bas pour voir les autres. <b>Pince à deux doigts</b> pour zoomer : doigts côte à côte pour le temps (dézoome pour voir tout le morceau), l'un au-dessus de l'autre pour les lignes (dézoome pour voir toutes les séquences).</p>
+<p>Un morceau contient jusqu'à 32 <b>séquences</b> (Intro, Couplet, Refrain…) et un <b>arrangement</b> : la suite des blocs à jouer. Au-delà de 6, glisse haut / bas pour voir les autres. <b>Pince à deux doigts</b> pour zoomer : doigts côte à côte pour le temps (dézoome pour voir tout le morceau), l'un au-dessus de l'autre pour les lignes (dézoome pour voir toutes les séquences).</p>
 <ul>
 <li><b>+ Nouvelle séquence</b> : nom, nombre de pas, contenu de départ (grille vide, <b>fichier MIDI</b>, copie du pattern, pattern enregistré).</li>
 <li><b>Tap sur le nom</b> d'une séquence : éditer la grille, renommer / changer le nombre de pas, dupliquer, supprimer.</li>
@@ -47,6 +47,7 @@
 <li><b>↶</b> (en haut, mode Song) : annule la dernière modification du morceau (blocs, séquences ajoutées, supprimées, renommées, déplacées), plusieurs fois de suite si besoin.</li>
 <li><b>Piste ♪ Audio</b> (en bas, au-dessus de la règle) : pour jouer un fichier audio (WAV, MP3, AAC, FLAC, OGG…) en parallèle des séquences, par ex. une piste d'accompagnement ou une intro. Touche un endroit vide de la piste : le son démarre là (au temps près). Le fichier est copié dans le dossier « Sons » du dossier d'enregistrement. Tap = sélection, double-tap = supprimer, appui long puis glisser = déplacer (au pas près), appui long sans bouger = niveau, caler au début, remplacer, supprimer. Le son joue jusqu'à sa fin, même après le dernier bloc (le morceau continue jusqu'au départ du dernier son) ; ■ Stop le coupe. Il sort toujours par le téléphone, quel que soit le réglage de sortie. Les sons qui se chevauchent s'empilent dans la piste (8 en même temps au maximum). Appui long puis glisse à gauche / à droite sur la case « ♪ Audio » pour régler le niveau de toute la piste (de −40 à +6 dB, en direct pendant la lecture, enregistré avec le morceau). Un fichier stéréo reste un seul son, joué en stéréo ; un fichier mono sort sur les deux voies.</li>
 <li><span class="k">▶</span> joue tout le morceau puis s'arrête à la fin ; <span class="k">■</span> revient au début.</li>
+<li><b>Mode session et enchaînements</b> (comme les follow actions d'Ableton) : tap sur le nom d'une séquence → <b>▶ Lancer</b> la joue en boucle (comme un switch du footswitch) ; <b>Enchaînement…</b> règle ce qu'elle fait ensuite : <b>en boucle sans fin</b>, ou <b>jouée N fois puis</b> une autre séquence (ou Stop). Le nom affiche « ×4 → 3 » ; pendant la lecture, le compteur « ▶ 2/4 ». S'il n'y a pas d'arrangement, <span class="k">▶</span> lance la séquence 1 et les enchaînements font le reste. Un switch du footswitch reste prioritaire. Dans l'arrangement, les blocs se jouent comme dessinés (les enchaînements sont ignorés).</li>
 <li>Pendant l'édition d'une séquence, le bouton <span class="k">◀ Retour au Song</span> (ou la touche retour du téléphone) ramène à la liste des séquences.</li>
 <li><b>Niveaux = table de mixage</b> : glisse de gauche à droite sur le nom d'un instrument dans la grille. Un seul réglage pour tout — patterns, morceaux, setlist — modifiable pendant la lecture. Il n'est pas enregistré dans les morceaux.</li>
 </ul>
@@ -56,7 +57,7 @@
 <ul>
 <li>Toutes les entrées MIDI branchées sont écoutées (pédalier USB, interface MIDI…). Le dernier message reçu s'affiche pour vérifier.</li>
 <li><b>Apprendre</b> : touche <b>Apprendre</b> à côté d'une fonction puis appuie sur le switch. Reconnu : Note On, Control Change (appui = valeur ≥ 64), Program Change, Start / Stop MIDI. <b>✕</b> efface.</li>
-<li><b>Start</b> : lance le morceau (ou le pattern). <b>Stop</b> : arrête et revient au début.</li>
+<li><b>Start</b> : lance le morceau (sans arrangement : la séquence 1, en mode session ; sans séquence : le pattern). <b>Stop</b> : arrête et revient au début.</li>
 <li><b>Séquence n</b> : lance cette séquence en boucle. Si ça joue déjà, elle prend le relais selon le mode d'enchaînement (cadre orange = en attente, vert = en boucle).</li>
 </ul>
 <h3>Modes d'enchaînement</h3>
@@ -84,15 +85,16 @@
 <li>Copie le fichier <b>.als</b> du projet sur le téléphone, puis <span class="k">Load</span> → <b>Importer un projet Ableton (.als)…</b>. Le fichier est seulement lu, jamais modifié.</li>
 <li>S'il y a plusieurs pistes MIDI, choisis celle de la batterie (les pistes avec un Drum Rack sont en tête).</li>
 <li><b>Affectation</b> : chaque note jouée dans le projet est listée avec, entre guillemets, le nom de son pad dans le Drum Rack (« Kick », « Hihat Closed 707 »…) et le nombre de coups. Choisis l'instrument JossLink qui la joue, ou « — » pour l'ignorer. JossLink propose une affectation d'après les noms ; plusieurs notes peuvent aller sur le même instrument. Comme chaque projet peut avoir un Drum Rack différent, l'affectation est demandée à chaque import.</li>
-<li><b>Séquences existantes</b> : chaque clip (arrangement puis session) devient une séquence, réduite à sa plus petite boucle s'il se répète. Les clips identiques ne sont gardés qu'une fois.</li>
+<li><b>Séquences existantes</b> : chaque clip (arrangement puis session) devient une séquence, réduite à sa plus petite boucle s'il se répète. S'il n'y a que des clips de session, le morceau n'a pas d'arrangement (<b>mode session</b>) et les <b>follow actions</b> d'Ableton deviennent des enchaînements : « après 2 boucles → Suivant » donne « ×2 → séquence suivante » ; Stop, Précédent, Premier, Dernier et Saut sont repris, dans le groupe de clips comme dans Ableton. Une follow action au hasard (Any / Other, ou A et B partagées) garde la plus probable ; un clip sans boucle est joué une fois puis Stop.</li>
 <li><b>Morceau complet — par parties</b> : l'arrangement est découpé aux débuts / fins de clips ; chaque partie est ramenée à sa boucle (16, 32, 48 ou 64 pas) et le morceau enchaîne ces séquences comme dans Ableton, silences compris. Les parties prennent le nom des clips.</li>
 <li><b>Morceau complet, optimisé</b> (proposé par défaut) : JossLink cherche le découpage qui demande le moins de séquences différentes pour rejouer exactement le morceau (blocs de 64 pas max, qui peuvent chevaucher deux clips). Moins de séquences, des blocs plus longs.</li>
 <li><b>Morceau complet, simplifié</b> : idem, mais les passages d'au moins 2 mesures qui ne diffèrent que d'un ou deux coups (variantes d'un même break…) deviennent une seule séquence, la plus fréquente. Le rapport d'import indique combien de coups ont été changés.</li>
-<li>Le tempo du projet est repris, vélocité ≥ 115 → accent. 16 séquences au maximum. Le morceau importé n'est pas enregistré : <span class="k">Save</span> pour le garder.</li>
+<li>Le tempo du projet est repris, vélocité ≥ 115 → accent. 32 séquences au maximum. Le morceau importé n'est pas enregistré : <span class="k">Save</span> pour le garder.</li>
 </ul>
 
 <h2 id="config">Config</h2>
 <ul>
+<li><b>Instruments propres à chaque projet</b> : noms, notes MIDI, canal, vélocités et samples réglés ici sont enregistrés <b>avec le morceau ou le pattern</b> en cours (pense à Save). <span class="k">New</span> repart toujours des instruments d'origine ; recharger un projet retrouve ses instruments. Pour réutiliser des instruments, enregistre-les comme kit puis « Charger un kit… ».</li>
 <li><b>Sortie MIDI</b> : le port de l'interface. Canal MIDI : 10 pour la plupart des boîtes à rythme.</li>
 <li><b>Sortie son</b> : Auto (MIDI si une interface est branchée, sinon sons internes), MIDI seul, sons internes seuls, ou les deux.</li>
 <li><b>Calage de la barre de lecture</b> : + si la barre est en retard sur le son, − si elle est en avance (par pas de 5 ms).</li>

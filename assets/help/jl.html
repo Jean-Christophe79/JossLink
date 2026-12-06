@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="song">Songu Modo</h2>
-<p>Un songu kontiene hasta 16 <b>sekuencias</b> (Intro, Kupleto, Refrän-ya…) y un <b>arrangemento</b>: la lista de blokku a jouer, ichi-ni-san-shi. Más de 6? Swipu arriba / abajo, sugoi. <b>Pinchu con dos dedos</b>: horizontal = el tiempo (todo el songu, sugoi), vertikal = las linias (todas las sekuencias, ichi-ni-san).</p>
+<p>Un songu kontiene hasta 32 <b>sekuencias</b> (Intro, Kupleto, Refrän-ya…) y un <b>arrangemento</b>: la lista de blokku a jouer, ichi-ni-san-shi. Más de 6? Swipu arriba / abajo, sugoi. <b>Pinchu con dos dedos</b>: horizontal = el tiempo (todo el songu, sugoi), vertikal = las linias (todas las sekuencias, ichi-ni-san).</p>
 <ul>
 <li><b>+ Nueva sekuencia</b>: nomo, steps, kontenido de départ (grid vacío, <b>MIDI-fail</b>, kopia del patterno, patterno salvado).</li>
 <li><b>Tappu el nomo</b>: edita gridski, renomma / steps, duplika, kaputt-machen (supprimer).</li>
@@ -47,6 +47,7 @@
 <li><b>↶</b> (arriba, Songu Modo): annulu-nein la última bêtise, mehrmals si nécessaire, sugoi.</li>
 <li><b>Pista ♪ Audio-chan</b> (abajo): un WAV / MP3 kon las sekuencias, sugoi. Tappa un vacío: el sono komienza aquí. Doublu-tappa = kaputt, lang-pressu y swipu = moovu. Toka hasta el final, ■ Stop = nyet. Siempre por el telefono. Swipu sobre « ♪ Audio » por el volumu de toda la pista, sugoi. Stereo = un solo sono; mono = las dos orejas.</li>
 <li><span class="k">▶</span> joua todo el songu y stoppu al final; <span class="k">■</span> retour al komienzo. Fertig!</li>
+<li><b>Modo sessionu y enchainus</b> (comme los follow actionu d'Ableton-san): tappa el nomo de una sekuencia → <b>▶ Lancaru</b> la joua en loopu (comme un switch); <b>Enchainu-chainu…</b>: <b>loopu-loopu sin fin</b>, o <b>jouar N fois-kai, puis</b> otra sekuencia (o Stoppu). El nomo muestra « ×4 → 3 »; en jouando, el kompteur « ▶ 2/4 ». Si nada arrangemento, <span class="k">▶</span> lancaru la sekuencia 1 y los enchainus hacen el resto, sugoi. El switch del pie-ashi es siempre prioritario. En el arrangemento, los blokus van comme dessinados.</li>
 <li>Editando una sekuencia, el knöpfu <span class="k">◀ Nazad-modoru al Songu</span> (o la tecla retour del telefonski) te ramène a la lista de sekuencias. Easy-desu.</li>
 <li><b>Nivelos = mixu-tablo</b>: glissa links/rechts sobre el nomo de un instrumento en el gridski. Un solo réglage por todo — patternos, songus, setlistu — cambiable en live, sugoi. No salvado en los songus.</li>
 </ul>
@@ -56,7 +57,7 @@
 <ul>
 <li>Todas las entradas MIDI sont escuchadas (pedalboard USB, interfaz MIDI…). El último messagio recibido se montra, por verifikar, da da.</li>
 <li><b>Lernu</b>: tappa <b>Lernu</b> al lado de una funktion, después stampa el switch con el pie-ashi. Reconocido: Note On, Control Change (≥ 64), Program Change, Start / Stop MIDI. <b>✕</b> efface.</li>
-<li><b>Start</b>: lanza el songu (o el patterno). <b>Stop</b>: stoppu y retour.</li>
+<li><b>Start</b>: lanza el songu (si nada arrangemento: la sekuencia 1, modo sessionu; si nada sekuencia: el patterno). <b>Stop</b>: stoppu y retour.</li>
 <li><b>Sekuencia n</b>: joua esta sekuencia en loopu. Si algo joua ya, ella prend el relevo según el modo (kadro orange = attendre-matte, verde = loopu-loopu).</li>
 </ul>
 <h3>Modos de enchaînamento</h3>
@@ -84,15 +85,16 @@
 <li>Kopia el fail <b>.als</b> sur el telefono-denwa, después <span class="k">Load</span> → <b>Importa un projekto Ableton (.als)…</b>. El fail es solo lekturado, jamás tokado, promis.</li>
 <li>Si hay multi-pista MIDI, chusa la pista de la batteria (las pistas con Drum Racku son en primero).</li>
 <li><b>Affektación</b>: cada nota del projekto es listada con, entre comillas, el nomo de su pad en el Drum Racku (« Kick », « Hihat Closed 707 »…) y el número de bumm-bumm. Chusa el instrumento JossLink, o « — » por ignora-shite. JossLink propone una affektación por los nomos; multi-notas pueden ir al mismo instrumento. Cada projekto tiene su Drum Racku, entonces la pregunta es a cada importu, wakatta?</li>
-<li><b>Sekuencias existentas</b>: cada clipu (arrangemento, después session) devient una sekuencia, reducida a su loopu más kurto si se repite. Los clipus idénticos: una sola vez, basta.</li>
+<li><b>Sekuencias existentas</b>: cada clipu (arrangemento, después session) devient una sekuencia, reducida a su loopu más corto. Si solo clipus de session: nada arrangemento (<b>modo sessionu</b>) y los <b>follow actionu</b> d'Ableton-san devienen enchainus: « 2 loopus → Next » = « ×2 → sekuencia siguiente », sugoi. Stop, Previous, First, Last y Jump marchan, en el grupo de clipus como en Ableton. Follow actionu au hasardu (Any / Other, o A/B) → JossLink pikku la más probable; clipu sin loopu = una fois y stoppu.</li>
 <li><b>Songu kompleto — por partus</b>: el arrangemento es kortado a los débuts / fines de clipus; cada parte es reducida a su loopu (16, 32, 48 o 64 pasos) y el songu enchaîna todo como en Ableton, silencio-shizuka incluido. Las partes llevan el nomo de los clipus.</li>
 <li><b>Songu kompleto, optimizado</b> (por defekto): JossLink searchu el kutting con el minimum de sekuencias, ni una nota kaputt. Blokku más largos, sugoi.</li>
 <li><b>Songu kompleto, simplifikado</b>: idem, y las variantas casi-pareil (1 o 2 bumm) fusionnu-desu. El raporto dice kuántos.</li>
-<li>Tempo del projekto repriso, velocity ≥ 115 → akzento-ya. 16 sekuencias max, nicht mehr. El songu importado no es salvado: <span class="k">Save</span> por guardarlo!</li>
+<li>Tempo del projekto repriso, velocity ≥ 115 → akzento-ya. 32 sekuencias max, nicht mehr. El songu importado no es salvado: <span class="k">Save</span> por guardarlo!</li>
 </ul>
 
 <h2 id="config">Konfig-sama</h2>
 <ul>
+<li><b>Instrumentos por projekto</b>: nomos, notas, samplus = guardados <b>con el song o pattern</b> (Save, onegai). <span class="k">New</span> = instrumentos originales, sugoi. Kitto para reutilisaru.</li>
 <li><b>Salida MIDI</b>: el porto de la interfaz. Kanalo MIDI: 10 por la majorité de boom-kasten.</li>
 <li><b>Salida sono</b>: Auto (MIDI si interfaz, sino sonidos interno-chan), solo MIDI, solo interno, o los dos-ni.</li>
 <li><b>Kalage de la barra</b>: + si la barra es en retardo sur el sono, − si es en avance (5 ms por paso, piano-piano).</li>

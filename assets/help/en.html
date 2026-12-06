@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="song">Song mode</h2>
-<p>A song holds up to 16 <b>sequences</b> (Intro, Verse, Chorus…) and an <b>arrangement</b>: the list of blocks to play. Beyond 6, swipe up / down to see the others. <b>Pinch with two fingers</b> to zoom: fingers side by side for time (zoom out to see the whole song), one above the other for rows (zoom out to see every sequence).</p>
+<p>A song holds up to 32 <b>sequences</b> (Intro, Verse, Chorus…) and an <b>arrangement</b>: the list of blocks to play. Beyond 6, swipe up / down to see the others. <b>Pinch with two fingers</b> to zoom: fingers side by side for time (zoom out to see the whole song), one above the other for rows (zoom out to see every sequence).</p>
 <ul>
 <li><b>+ New sequence</b>: name, number of steps, starting content (empty grid, <b>MIDI file</b>, copy of the pattern, saved pattern).</li>
 <li><b>Tap a sequence name</b>: edit the grid, rename / change the number of steps, duplicate, delete.</li>
@@ -47,6 +47,7 @@
 <li><b>↶</b> (top bar, Song mode): undoes the last change to the song (blocks, sequences added, deleted, renamed, moved), several times in a row if needed.</li>
 <li><b>♪ Audio track</b> (bottom, above the ruler): plays an audio file (WAV, MP3, AAC, FLAC, OGG…) alongside the sequences, e.g. a backing track or an intro. Tap an empty spot of the track: the sound starts there (to the beat). The file is copied into the “Sons” folder of the save folder. Tap = select, double-tap = delete, long press then drag = move (to the step), long press without moving = level, snap to start, replace, delete. The sound plays to its end, even after the last block (the song runs until the last sound has started); ■ Stop cuts it. It always comes out of the phone, whatever the output setting. Overlapping sounds stack up in the track (8 at once at most). Long press then swipe left / right on the “♪ Audio” cell to set the level of the whole track (−40 to +6 dB, live while playing, saved with the song). A stereo file stays a single sound, played in stereo; a mono file comes out on both channels.</li>
 <li><span class="k">▶</span> plays the whole song and stops at the end; <span class="k">■</span> goes back to the start.</li>
+<li><b>Session mode and follow actions</b> (like Ableton's): tap a sequence name → <b>▶ Launch</b> loops it (like a footswitch switch); <b>Follow action…</b> sets what it does next: <b>loop forever</b>, or <b>play N times then</b> another sequence (or Stop). The name shows “×4 → 3”; while playing, the counter “▶ 2/4”. Without an arrangement, <span class="k">▶</span> launches sequence 1 and the follow actions do the rest. A footswitch switch always takes priority. In the arrangement, blocks play as drawn (follow actions are ignored).</li>
 <li>While editing a sequence, the <span class="k">◀ Back to Song</span> button (or the phone's back key) returns to the list of sequences.</li>
 <li><b>Levels = mixer</b>: drag left/right on an instrument name in the grid. One setting for everything — patterns, songs, setlist — adjustable while playing. It is not saved in the songs.</li>
 </ul>
@@ -56,7 +57,7 @@
 <ul>
 <li>Every connected MIDI input is listened to (USB pedalboard, MIDI interface…). The last message received is shown so you can check.</li>
 <li><b>Learn</b>: tap <b>Learn</b> next to a function, then press the switch. Recognised: Note On, Control Change (press = value ≥ 64), Program Change, MIDI Start / Stop. <b>✕</b> clears it.</li>
-<li><b>Start</b>: plays the song (or the pattern). <b>Stop</b>: stops and goes back to the start.</li>
+<li><b>Start</b>: plays the song (without an arrangement: sequence 1, in session mode; without sequences: the pattern). <b>Stop</b>: stops and goes back to the start.</li>
 <li><b>Sequence n</b>: loops that sequence. If something is already playing, it takes over according to the launch mode (orange frame = waiting, green = looping).</li>
 </ul>
 <h3>Launch modes</h3>
@@ -84,15 +85,16 @@
 <li>Copy the project's <b>.als</b> file to the phone, then <span class="k">Load</span> → <b>Import an Ableton project (.als)…</b>. The file is only read, never modified.</li>
 <li>If there are several MIDI tracks, pick the drum track (tracks with a Drum Rack come first).</li>
 <li><b>Assignment</b>: every note played in the project is listed with, in quotes, its pad name in the Drum Rack (“Kick”, “Hihat Closed 707”…) and its number of hits. Pick the JossLink instrument that plays it, or “—” to ignore it. JossLink suggests an assignment from the names; several notes can go to the same instrument. Since each project may use a different Drum Rack, you're asked at every import.</li>
-<li><b>Existing sequences</b>: each clip (arrangement, then session) becomes a sequence, reduced to its shortest loop if it repeats. Identical clips are kept only once.</li>
+<li><b>Existing sequences</b>: each clip (arrangement, then session) becomes a sequence, reduced to its shortest loop if it repeats. If there are only session clips, the song has no arrangement (<b>session mode</b>) and Ableton's <b>follow actions</b> become chains: “after 2 loops → Next” gives “×2 → next sequence”; Stop, Previous, First, Last and Jump are kept, within the clip group as in Ableton. A random follow action (Any / Other, or split A/B) keeps the most likely one; a clip without loop plays once then stops.</li>
 <li><b>Whole song — by parts</b>: the arrangement is cut at clip starts / ends; each part is reduced to its loop (16, 32, 48 or 64 steps) and the song chains these sequences as in Ableton, silences included. Parts are named after the clips.</li>
 <li><b>Whole song, optimized</b> (default): JossLink looks for the split that needs the fewest different sequences to replay the song exactly (blocks of 64 steps max, which may straddle two clips). Fewer sequences, longer blocks.</li>
 <li><b>Whole song, simplified</b>: same, but passages of at least 2 bars that differ by only one or two hits (variants of the same fill…) become a single sequence, the most frequent one. The import report says how many hits were changed.</li>
-<li>The project tempo is used, velocity ≥ 115 → accent. 16 sequences max. The imported song isn't saved: <span class="k">Save</span> to keep it.</li>
+<li>The project tempo is used, velocity ≥ 115 → accent. 32 sequences max. The imported song isn't saved: <span class="k">Save</span> to keep it.</li>
 </ul>
 
 <h2 id="config">Config</h2>
 <ul>
+<li><b>Instruments belong to each project</b>: names, MIDI notes, channel, velocities and samples set here are saved <b>with the current song or pattern</b> (remember to Save). <span class="k">New</span> always starts from the original instruments; loading a project brings back its instruments. To reuse instruments, save them as a kit, then “Load a kit…”.</li>
 <li><b>MIDI output</b>: the interface port. MIDI channel: 10 for most drum machines.</li>
 <li><b>Sound output</b>: Auto (MIDI if an interface is plugged in, otherwise internal sounds), MIDI only, internal sounds only, or both.</li>
 <li><b>Playhead calibration</b>: + if the playhead lags behind the sound, − if it runs ahead (5 ms steps).</li>

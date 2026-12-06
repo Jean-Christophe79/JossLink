@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="song">Modo Song (música)</h2>
-<p>Uma música contém até 16 <b>sequências</b> (Intro, Verso, Refrão…) e um <b>arranjo</b>: a lista de blocos a tocar. Acima de 6, deslize para cima / baixo para ver as outras. <b>Faça pinça com dois dedos</b> para zoom: dedos lado a lado para o tempo (afaste para ver a música toda), um acima do outro para as linhas (afaste para ver todas as sequências).</p>
+<p>Uma música contém até 32 <b>sequências</b> (Intro, Verso, Refrão…) e um <b>arranjo</b>: a lista de blocos a tocar. Acima de 6, deslize para cima / baixo para ver as outras. <b>Faça pinça com dois dedos</b> para zoom: dedos lado a lado para o tempo (afaste para ver a música toda), um acima do outro para as linhas (afaste para ver todas as sequências).</p>
 <ul>
 <li><b>+ Nova sequência</b>: nome, número de passos, conteúdo inicial (grade vazia, <b>arquivo MIDI</b>, cópia do padrão, padrão salvo).</li>
 <li><b>Toque no nome</b> de uma sequência: editar a grade, renomear / mudar os passos, duplicar, apagar.</li>
@@ -47,6 +47,7 @@
 <li><b>↶</b> (em cima, modo Song): desfaz a última alteração da música (blocos, sequências adicionadas, apagadas, renomeadas, movidas), várias vezes seguidas se preciso.</li>
 <li><b>Faixa ♪ Áudio</b> (embaixo, acima da régua): toca um arquivo de áudio (WAV, MP3, AAC, FLAC, OGG…) em paralelo com as sequências, ex. um playback ou uma intro. Toque num espaço vazio da faixa: o som começa ali (no tempo). O arquivo é copiado para a pasta «Sons» da pasta de gravação. Toque = selecionar, toque duplo = apagar, toque longo e arrastar = mover (ao passo), toque longo sem mover = nível, no início, substituir, apagar. O som toca até o fim, mesmo depois do último bloco; ■ Stop o corta. Sai sempre pelo telefone. Sons sobrepostos se empilham (no máximo 8 ao mesmo tempo). Toque longo e deslize para a esquerda / direita na casa “♪ Áudio” para ajustar o nível da faixa toda (de −40 a +6 dB, ao vivo, salvo com a música). Um arquivo estéreo continua um só som, em estéreo; um mono sai nos dois canais.</li>
 <li><span class="k">▶</span> toca a música inteira e para no fim; <span class="k">■</span> volta ao início.</li>
+<li><b>Modo sessão e encadeamentos</b> (como as follow actions do Ableton): toque no nome de uma sequência → <b>▶ Lançar</b> toca-a em loop (como um pedal); <b>Encadeamento…</b> define o que ela faz depois: <b>em loop sem fim</b>, ou <b>tocar N vezes e depois</b> outra sequência (ou Stop). O nome mostra «×4 → 3»; durante a reprodução, o contador «▶ 2/4». Sem arranjo, <span class="k">▶</span> lança a sequência 1 e os encadeamentos fazem o resto. Um pedal tem sempre prioridade. No arranjo, os blocos tocam como desenhados (os encadeamentos são ignorados).</li>
 <li>Ao editar uma sequência, o botão <span class="k">◀ Voltar ao Song</span> (ou a tecla voltar do telefone) regressa à lista de sequências.</li>
 <li><b>Níveis = mesa de mixagem</b>: arraste para a esquerda/direita sobre o nome de um instrumento na grade. Um só ajuste para tudo — padrões, músicas, setlist — ajustável durante a reprodução. Não é salvo nas músicas.</li>
 </ul>
@@ -56,7 +57,7 @@
 <ul>
 <li>Todas as entradas MIDI ligadas são escutadas (pedaleira USB, interface MIDI…). A última mensagem recebida é mostrada para conferir.</li>
 <li><b>Aprender</b>: toque em <b>Aprender</b> ao lado de uma função e pise no pedal. Reconhecidos: Note On, Control Change (pisado = valor ≥ 64), Program Change, Start / Stop MIDI. <b>✕</b> apaga.</li>
-<li><b>Start</b>: inicia a música (ou o padrão). <b>Stop</b>: para e volta ao início.</li>
+<li><b>Start</b>: inicia a música (sem arranjo: a sequência 1, no modo sessão; sem sequências: o padrão). <b>Stop</b>: para e volta ao início.</li>
 <li><b>Sequência n</b>: toca essa sequência em loop. Se algo já estiver tocando, ela assume conforme o modo de encadeamento (moldura laranja = em espera, verde = em loop).</li>
 </ul>
 <h3>Modos de encadeamento</h3>
@@ -84,15 +85,16 @@
 <li>Copie o arquivo <b>.als</b> do projeto para o telefone e depois <span class="k">Load</span> → <b>Importar um projeto do Ableton (.als)…</b>. O arquivo é apenas lido, nunca modificado.</li>
 <li>Se houver várias faixas MIDI, escolha a da bateria (as faixas com Drum Rack aparecem primeiro).</li>
 <li><b>Atribuição</b>: cada nota tocada no projeto aparece com, entre aspas, o nome do seu pad no Drum Rack (“Kick”, “Hihat Closed 707”…) e o número de batidas. Escolha o instrumento do JossLink que a toca, ou “—” para ignorá-la. O JossLink sugere uma atribuição pelos nomes; várias notas podem ir para o mesmo instrumento. Como cada projeto pode ter outro Drum Rack, a pergunta é feita a cada importação.</li>
-<li><b>Sequências existentes</b>: cada clipe (arranjo e depois sessão) vira uma sequência, reduzida ao seu loop mais curto se se repetir. Clipes idênticos são mantidos uma só vez.</li>
+<li><b>Sequências existentes</b>: cada clipe (arranjo e depois sessão) vira uma sequência, reduzida ao seu loop mais curto se repetir. Se houver só clipes de sessão, a música não tem arranjo (<b>modo sessão</b>) e as <b>follow actions</b> do Ableton viram encadeamentos: «após 2 loops → Next» dá «×2 → sequência seguinte»; Stop, Previous, First, Last e Jump são mantidos, dentro do grupo de clipes como no Ableton. Uma follow action aleatória (Any / Other, ou A/B divididas) fica com a mais provável; um clipe sem loop toca uma vez e para.</li>
 <li><b>Música completa — por partes</b>: o arranjo é cortado nos inícios / fins de clipes; cada parte é reduzida ao seu loop (16, 32, 48 ou 64 passos) e a música encadeia essas sequências como no Ableton, silêncios incluídos. As partes recebem o nome dos clipes.</li>
 <li><b>Música completa, otimizada</b> (padrão): o JossLink procura a divisão que exige menos sequências diferentes para tocar a música exatamente (blocos de até 64 passos, que podem abranger dois clipes). Menos sequências, blocos mais longos.</li>
 <li><b>Música completa, simplificada</b>: idem, mas trechos de pelo menos 2 compassos que só diferem em uma ou duas batidas (variantes de uma mesma virada…) viram uma única sequência, a mais frequente. O relatório diz quantas batidas foram alteradas.</li>
-<li>O andamento do projeto é usado, velocity ≥ 115 → acento. No máximo 16 sequências. A música importada não está salva: <span class="k">Save</span> para guardá-la.</li>
+<li>O andamento do projeto é usado, velocity ≥ 115 → acento. No máximo 32 sequências. A música importada não está salva: <span class="k">Save</span> para guardá-la.</li>
 </ul>
 
 <h2 id="config">Config</h2>
 <ul>
+<li><b>Instrumentos próprios de cada projeto</b>: nomes, notas MIDI, canal, velocities e samples são salvos <b>com a música ou o padrão atual</b> (lembre de Save). <span class="k">New</span> sempre volta aos instrumentos originais; ao carregar um projeto, voltam os seus instrumentos. Para reutilizar, salve como kit e depois “Carregar um kit…”.</li>
 <li><b>Saída MIDI</b>: a porta da interface. Canal MIDI: 10 para a maioria das baterias eletrônicas.</li>
 <li><b>Saída de som</b>: Auto (MIDI se houver interface, senão sons internos), só MIDI, só sons internos, ou ambos.</li>
 <li><b>Ajuste da barra de reprodução</b>: + se a barra está atrasada em relação ao som, − se está adiantada (passos de 5 ms).</li>

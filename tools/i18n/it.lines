@@ -49,6 +49,8 @@ Attenzione
 Cancellare la griglia %s?
 Griglia %s copiata
 Incollato in %s
+▶ Avvia (modalità session)
+Concatenazione: %s…
 Modifica la griglia
 Rinomina / numero di passi
 Duplica la sequenza
@@ -58,6 +60,15 @@ duplicare la sequenza
 Eliminare la sequenza «%s» e tutti i suoi blocchi nella canzone?
 Elimina
 eliminare la sequenza
+In loop all'infinito
+Suonare un certo numero di volte, poi concatenare
+Numero di volte: 
+Poi: 
+Stop
+ (se stessa)
+Vale quando la sequenza è avviata in modalità session (menu ▶ Avvia, pedale, o Play senza arrangiamento). Nell'arrangiamento, i blocchi si susseguono come disegnati.
+Concatenazione di %s
+concatenazione
 Nome (il numero %d. viene aggiunto automaticamente)
 Intro, Strofa, Ritornello, Ponte…
 Numero di passi (da 1 a 64)
@@ -206,6 +217,10 @@ Ricerca della suddivisione migliore…
 Niente da importare.
 %d sequenze, %d blocchi nel brano.
 Tempo del file: %d bpm.
+Nessun arrangiamento: modalità session (Play avvia la sequenza 1).
+%d sequenze con concatenazione (follow action di Ableton).
+%d follow action casuali: JossLink sceglie sempre la più probabile.
+%d concatenazioni approssimate: controllale.
 Limite di %d sequenze raggiunto: %d parti diverse non sono state importate.
 Tutto ciò che supera 64 passi è stato tagliato.
 Semplificazione: %d colpi modificati per unire le varianti.
@@ -222,7 +237,7 @@ La nota %s (%d) non ha uno strumento dedicato: suonata su «%s» (%d volte).
 Se non è il suono giusto, scegli «La mia tabella» e assegna questa nota a uno strumento.
 Import MIDI
 Ultimo messaggio ricevuto: 
-Tocca «Impara» poi premi il pedale. Start avvia la canzone (o il pattern se non c'è arrangiamento); Stop ferma tutto (canzone, sequenza o pattern) e torna all'inizio. Un pedale di sequenza la suona in loop; se sta già suonando qualcosa, subentra a fine battuta (sincro), alla fine della sequenza in corso, o subito in legato (riprende dalla stessa posizione, modulo la sua lunghezza), secondo l'impostazione qui sotto.
+Tocca «Impara» poi premi il pedale. Start avvia la canzone (senza arrangiamento: la sequenza 1, in modalità session); Stop ferma tutto (canzone, sequenza o pattern) e torna all'inizio. Un pedale di sequenza la suona in loop; se sta già suonando qualcosa, subentra a fine battuta (sincro), alla fine della sequenza in corso, o subito in legato (riprende dalla stessa posizione, modulo la sua lunghezza), secondo l'impostazione qui sotto.
 Ingressi MIDI ascoltati: 
 nessuno (collega la pedaliera / l'interfaccia)
 Ultimo messaggio ricevuto: —
@@ -312,8 +327,8 @@ Telefono
 + Nuova sequenza
 ♪ Audio
 Tocca qui per aggiungere un file audio (WAV, MP3…) in questo punto
-▶ in loop
 in attesa
+▶ in loop
 %d passi
 Durata 
 nessuna traccia audio in questo file

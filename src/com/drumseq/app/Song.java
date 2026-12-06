@@ -15,7 +15,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * Les listes sont "copy-on-write" : on peut modifier le morceau pendant la lecture.
  */
 public class Song {
-    public static final int MAX_SEQ = 16;
+    public static final int MAX_SEQ = 32;
 
     public String name = L.t("Sans titre");
     public volatile int bpm = 120;
@@ -27,6 +27,8 @@ public class Song {
     /** Niveau de toute la piste audio, en dB (AUDIO_MIN_DB à AUDIO_MAX_DB). */
     public static final int AUDIO_MIN_DB = -40, AUDIO_MAX_DB = 6;
     public volatile int audioLevel;
+    /** Instruments du morceau (noms, notes, samples…), enregistrés avec lui. Nouveau morceau : kit d'origine. */
+    public Kit kit = Kit.defaults();
 
     public static final class AudioClip {
         public String file;
@@ -69,6 +71,21 @@ public class Song {
         return si >= 0 && si < sequences.size() ? sequences.get(si).length : 0;
     }
 
+    /** Séquence qui suit la n° i en mode session (après ses répétitions), -1 = arrêt ou boucle sans fin. */
+    public int followOf(int i) {
+        if (i < 0 || i >= sequences.size()) return -1;
+        Pattern p = sequences.get(i);
+        return p.repeat > 0 && p.follow >= 0 && p.follow < sequences.size() ? p.follow : -1;
+    }
+
+    /** Résumé de l'enchaînement d'une séquence : « ∞ », « ×4 → 3 », « ×2 → Stop ». */
+    public String followLabel(int i) {
+        Pattern p = sequences.get(i);
+        if (p.repeat <= 0) return "∞";
+        int f = followOf(i);
+        return "×" + p.repeat + " → " + (f >= 0 ? String.valueOf(f + 1) : L.t("Stop"));
+    }
+
     public int totalSteps() {
         int n = 0;
         for (int i = 0; i < arrangement.size(); i++) n += entryLength(i);
@@ -88,6 +105,10 @@ public class Song {
     /** Supprime une séquence et la retire de l'arrangement (les numéros suivants se décalent). */
     public void removeSequence(int idx) {
         sequences.remove(idx);
+        for (Pattern p : sequences) { // enchaînements : la séquence supprimée → boucle sans fin
+            if (p.repeat > 0 && p.follow == idx) { p.repeat = 0; p.follow = Pattern.FOLLOW_STOP; }
+            else if (p.follow > idx) p.follow--;
+        }
         List<Integer> next = new ArrayList<>();
         for (int v : arrangement) {
             if (v == idx) continue;
@@ -111,6 +132,7 @@ public class Song {
         int[] map = new int[n]; // ancien indice -> nouvel indice
         for (int i = 0; i < n; i++) map[i] = order.indexOf(sequences.get(i));
         for (int i = 0; i < n; i++) sequences.set(i, order.get(i));
+        for (Pattern p : sequences) if (p.follow >= 0 && p.follow < n) p.follow = map[p.follow];
         for (int i = 0; i < arrangement.size(); i++) {
             int v = arrangement.get(i);
             if (v >= 0 && v < n) arrangement.set(i, map[v]);
@@ -142,6 +164,7 @@ public class Song {
         if (start != null) o.put("start", start.toJson());
         if (stop != null) o.put("stop", stop.toJson());
         o.put("launchMode", launchMode);
+        if (kit != null) o.put("kit", kit.toJson());
         return o;
     }
 
@@ -152,6 +175,8 @@ public class Song {
         s.start = Trigger.fromJson(o.optJSONObject("start"));
         if (s.start == null) s.start = Trigger.fromJson(o.optJSONObject("playStop")); // ancien réglage Play/Stop
         s.stop = Trigger.fromJson(o.optJSONObject("stop"));
+        JSONObject ko = o.optJSONObject("kit");
+        s.kit = ko != null ? Kit.fromJson(ko) : null; // null : fichier d'avant les kits par morceau
         s.launchMode = Kit.clamp(o.optInt("launchMode",
                 o.optBoolean("launchAtBar", true) ? Sequencer.LAUNCH_BAR : Sequencer.LAUNCH_SEQ_END), 0, 2);
         JSONArray seqs = o.optJSONArray("sequences");

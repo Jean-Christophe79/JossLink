@@ -49,6 +49,8 @@ Warning
 Clear grid %s?
 Grid %s copied
 Pasted into %s
+▶ Launch (session mode)
+Follow action: %s…
 Edit the grid
 Rename / number of steps
 Duplicate the sequence
@@ -58,6 +60,15 @@ duplicate the sequence
 Delete the sequence “%s” and all its blocks in the song?
 Delete
 delete the sequence
+Loop forever
+Play a number of times, then go on
+Number of times: 
+Then: 
+Stop
+ (itself)
+Applies when the sequence is launched in session mode (▶ Launch menu, footswitch, or Play without an arrangement). In the arrangement, blocks play in the order drawn.
+Follow action of %s
+follow action
 Name (number %d. is added automatically)
 Intro, Verse, Chorus, Bridge…
 Number of steps (1 to 64)
@@ -206,6 +217,10 @@ Looking for the best split…
 Nothing to import.
 %d sequences, %d blocks in the song.
 File tempo: %d bpm.
+No arrangement: session mode (Play launches sequence 1).
+%d sequences with a follow action (from Ableton).
+%d random follow actions: JossLink always keeps the most likely one.
+%d approximate follow actions: check them.
 Limit of %d sequences reached: %d different parts were not imported.
 Everything beyond 64 steps was cut.
 Simplification: %d hits changed to merge variants.
@@ -222,7 +237,7 @@ Note %s (%d) has no dedicated instrument: played on “%s” (%d times).
 If that's not the right sound, choose “My custom table” and assign this note to an instrument.
 MIDI import
 Last message received: 
-Tap “Learn”, then press the switch. Start plays the song (or the pattern if there is no arrangement); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
+Tap “Learn”, then press the switch. Start plays the song (without an arrangement: sequence 1, in session mode); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
 MIDI inputs listened to: 
 none (plug in the footswitch / interface)
 Last message received: —
@@ -312,8 +327,8 @@ Phone
 + New sequence
 ♪ Audio
 Tap here to add an audio file (WAV, MP3…) at this point
-▶ looping
 waiting
+▶ looping
 %d steps
 Duration 
 no audio track in this file

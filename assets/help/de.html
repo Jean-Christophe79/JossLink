@@ -36,7 +36,7 @@
 </ul>
 
 <h2 id="song">Song-Modus</h2>
-<p>Ein Song enthält bis zu 16 <b>Sequenzen</b> (Intro, Strophe, Refrain…) und ein <b>Arrangement</b>: die Abfolge der Blöcke. Ab 6 Sequenzen nach oben / unten wischen, um die anderen zu sehen. <b>Mit zwei Fingern zoomen</b>: Finger nebeneinander für die Zeit (herauszoomen = ganzer Song), übereinander für die Zeilen (herauszoomen = alle Sequenzen).</p>
+<p>Ein Song enthält bis zu 32 <b>Sequenzen</b> (Intro, Strophe, Refrain…) und ein <b>Arrangement</b>: die Abfolge der Blöcke. Ab 6 Sequenzen nach oben / unten wischen, um die anderen zu sehen. <b>Mit zwei Fingern zoomen</b>: Finger nebeneinander für die Zeit (herauszoomen = ganzer Song), übereinander für die Zeilen (herauszoomen = alle Sequenzen).</p>
 <ul>
 <li><b>+ Neue Sequenz</b>: Name, Anzahl Steps, Startinhalt (leeres Raster, <b>MIDI-Datei</b>, Kopie des Patterns, gespeichertes Pattern).</li>
 <li><b>Namen einer Sequenz antippen</b>: Raster bearbeiten, umbenennen / Steps ändern, duplizieren, löschen.</li>
@@ -47,6 +47,7 @@
 <li><b>↶</b> (oben, Song-Modus): macht die letzte Änderung am Song rückgängig (Blöcke, Sequenzen hinzugefügt, gelöscht, umbenannt, verschoben), bei Bedarf mehrmals hintereinander.</li>
 <li><b>♪ Audio-Spur</b> (unten, über dem Lineal): spielt eine Audiodatei (WAV, MP3, AAC, FLAC, OGG…) parallel zu den Sequenzen, z. B. ein Playback oder ein Intro. Tippe auf eine freie Stelle der Spur: der Sound startet dort (auf den Schlag). Die Datei wird in den Ordner „Sons“ des Speicherordners kopiert. Tippen = auswählen, Doppeltippen = löschen, lange drücken und ziehen = verschieben (auf den Step), lange drücken ohne Bewegung = Pegel, an den Anfang, ersetzen, löschen. Der Sound spielt bis zu seinem Ende, auch nach dem letzten Block; ■ Stop schneidet ihn ab. Er kommt immer aus dem Telefon. Überlappende Sounds werden gestapelt (höchstens 8 gleichzeitig). Auf dem Feld „♪ Audio“ lange drücken und dann nach links / rechts wischen stellt den Pegel der ganzen Spur ein (−40 bis +6 dB, live beim Abspielen, mit dem Song gespeichert). Eine Stereodatei bleibt ein Sound in Stereo; eine Monodatei kommt auf beiden Kanälen.</li>
 <li><span class="k">▶</span> spielt den ganzen Song und stoppt am Ende; <span class="k">■</span> geht zum Anfang zurück.</li>
+<li><b>Session-Modus und Folgeaktionen</b> (wie Abletons Follow Actions): Tippe auf einen Sequenznamen → <b>▶ Starten</b> spielt sie in Schleife (wie ein Fußschalter); <b>Folgeaktion…</b> legt fest, was danach passiert: <b>endlos in Schleife</b> oder <b>N-mal spielen, dann</b> eine andere Sequenz (oder Stop). Der Name zeigt „×4 → 3“, beim Spielen den Zähler „▶ 2/4“. Ohne Arrangement startet <span class="k">▶</span> Sequenz 1 und die Folgeaktionen erledigen den Rest. Ein Fußschalter hat immer Vorrang. Im Arrangement laufen die Blöcke wie gezeichnet (Folgeaktionen werden ignoriert).</li>
 <li>Beim Bearbeiten einer Sequenz führt die Taste <span class="k">◀ Zurück zum Song</span> (oder die Zurück-Taste des Telefons) zur Liste der Sequenzen zurück.</li>
 <li><b>Pegel = Mischpult</b>: im Raster auf einem Instrumentnamen nach links/rechts wischen. Eine Einstellung für alles — Patterns, Songs, Setlist — während der Wiedergabe änderbar. Sie wird nicht in den Songs gespeichert.</li>
 </ul>
@@ -56,7 +57,7 @@
 <ul>
 <li>Alle angeschlossenen MIDI-Eingänge werden abgehört (USB-Pedalboard, MIDI-Interface…). Die zuletzt empfangene Nachricht wird zur Kontrolle angezeigt.</li>
 <li><b>Lernen</b>: <b>Lernen</b> neben einer Funktion antippen, dann den Schalter treten. Erkannt: Note On, Control Change (gedrückt = Wert ≥ 64), Program Change, MIDI Start / Stop. <b>✕</b> löscht.</li>
-<li><b>Start</b>: startet den Song (oder das Pattern). <b>Stop</b>: stoppt und geht zum Anfang.</li>
+<li><b>Start</b>: startet den Song (ohne Arrangement: Sequenz 1 im Session-Modus; ohne Sequenzen: das Pattern). <b>Stop</b>: stoppt und geht zum Anfang.</li>
 <li><b>Sequenz n</b>: spielt diese Sequenz in Schleife. Läuft schon etwas, übernimmt sie je nach Übergangsmodus (oranger Rahmen = wartet, grün = läuft).</li>
 </ul>
 <h3>Übergangsmodi</h3>
@@ -84,15 +85,16 @@
 <li>Kopiere die <b>.als</b>-Datei des Projekts aufs Telefon, dann <span class="k">Load</span> → <b>Ableton-Projekt importieren (.als)…</b>. Die Datei wird nur gelesen, nie verändert.</li>
 <li>Gibt es mehrere MIDI-Spuren, wähle die Schlagzeugspur (Spuren mit Drum Rack stehen oben).</li>
 <li><b>Zuordnung</b>: Jede im Projekt gespielte Note wird mit dem Pad-Namen im Drum Rack in Anführungszeichen („Kick“, „Hihat Closed 707“…) und der Anzahl Schläge aufgelistet. Wähle das JossLink-Instrument, das sie spielt, oder „—“ zum Ignorieren. JossLink schlägt eine Zuordnung anhand der Namen vor; mehrere Noten können auf dasselbe Instrument gehen. Da jedes Projekt ein anderes Drum Rack haben kann, wird bei jedem Import gefragt.</li>
-<li><b>Vorhandene Sequenzen</b>: Jeder Clip (Arrangement, dann Session) wird eine Sequenz, auf seine kürzeste Schleife reduziert, wenn er sich wiederholt. Identische Clips werden nur einmal übernommen.</li>
+<li><b>Vorhandene Sequenzen</b>: Jeder Clip (Arrangement, dann Session) wird eine Sequenz, auf seine kürzeste Schleife reduziert, wenn er sich wiederholt. Gibt es nur Session-Clips, hat der Song kein Arrangement (<b>Session-Modus</b>) und Abletons <b>Follow Actions</b> werden Folgeaktionen: „nach 2 Durchläufen → Next“ ergibt „×2 → nächste Sequenz“; Stop, Previous, First, Last und Jump werden übernommen, innerhalb der Clip-Gruppe wie in Ableton. Eine zufällige Follow Action (Any / Other oder geteiltes A/B) nimmt die wahrscheinlichste; ein Clip ohne Loop spielt einmal und stoppt.</li>
 <li><b>Ganzer Song — nach Teilen</b>: Das Arrangement wird an Clip-Anfängen / -Enden geschnitten; jeder Teil wird auf seine Schleife (16, 32, 48 oder 64 Steps) reduziert und der Song reiht diese Sequenzen wie in Ableton aneinander, Pausen inklusive. Die Teile tragen die Namen der Clips.</li>
 <li><b>Ganzer Song, optimiert</b> (Standard): JossLink sucht die Aufteilung, die am wenigsten verschiedene Sequenzen braucht, um den Song exakt wiederzugeben (Blöcke bis 64 Steps, auch über zwei Clips hinweg). Weniger Sequenzen, längere Blöcke.</li>
 <li><b>Ganzer Song, vereinfacht</b>: ebenso, aber Passagen von mindestens 2 Takten, die sich nur um ein oder zwei Schläge unterscheiden (Varianten desselben Fills…), werden zu einer Sequenz, der häufigsten. Der Bericht nennt die Zahl der geänderten Schläge.</li>
-<li>Das Projekttempo wird übernommen, Velocity ≥ 115 → Akzent. Höchstens 16 Sequenzen. Der importierte Song ist nicht gespeichert: <span class="k">Save</span>, um ihn zu behalten.</li>
+<li>Das Projekttempo wird übernommen, Velocity ≥ 115 → Akzent. Höchstens 32 Sequenzen. Der importierte Song ist nicht gespeichert: <span class="k">Save</span>, um ihn zu behalten.</li>
 </ul>
 
 <h2 id="config">Config</h2>
 <ul>
+<li><b>Instrumente gehören zum Projekt</b>: Namen, MIDI-Noten, Kanal, Velocities und Samples werden <b>mit dem aktuellen Song oder Pattern</b> gespeichert (Save nicht vergessen). <span class="k">New</span> startet immer mit den Original-Instrumenten; beim Laden eines Projekts kommen seine Instrumente zurück. Zum Wiederverwenden: als Kit speichern, dann „Kit laden…“.</li>
 <li><b>MIDI-Ausgang</b>: der Port des Interfaces. MIDI-Kanal: 10 bei den meisten Drumcomputern.</li>
 <li><b>Tonausgabe</b>: Auto (MIDI wenn Interface angeschlossen, sonst interne Sounds), nur MIDI, nur interne Sounds oder beides.</li>
 <li><b>Abgleich der Wiedergabeleiste</b>: + wenn die Leiste dem Ton hinterherläuft, − wenn sie vorauseilt (in 5-ms-Schritten).</li>

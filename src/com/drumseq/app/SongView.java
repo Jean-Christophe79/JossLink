@@ -263,13 +263,17 @@ public class SongView extends View {
         invalidate();
     }
 
-    private int liveSeq = -1, pendingSeq = -1;
+    private int liveSeq = -1, pendingSeq = -1, liveLoops;
 
     /** Séquence lancée au footswitch (verte) et séquence en attente (orange clignotant). */
-    public void setLive(int live, int pending) {
-        if (live != liveSeq || pending != pendingSeq || pending >= 0) {
+    public void setLive(int live, int pending) { setLive(live, pending, 0); }
+
+    /** Idem, avec le nombre de boucles déjà jouées par la séquence lancée (enchaînements). */
+    public void setLive(int live, int pending, int loops) {
+        if (live != liveSeq || pending != pendingSeq || pending >= 0 || loops != liveLoops) {
             liveSeq = live;
             pendingSeq = pending;
+            liveLoops = loops;
             invalidate();
         }
     }
@@ -637,11 +641,13 @@ public class SongView extends View {
             c.drawRoundRect(rect, radius, radius, fill);
             fill.setStyle(Paint.Style.FILL);
         }
+        float tagW = 0;
         if (live || waiting) {
             small.setColor(live ? 0xFF8DB05A : 0xFFD9772E);
-            String tag = live ? L.t("▶ en boucle") : L.t("en attente");
-            c.drawText(tag, rect.right - small.measureText(tag) - 8 * density,
-                    rect.bottom - 8 * density, small);
+            String tag = !live ? L.t("en attente")
+                    : p.repeat > 0 ? "▶ " + Math.min(liveLoops + 1, p.repeat) + "/" + p.repeat : L.t("▶ en boucle");
+            tagW = small.measureText(tag) + 14 * density;
+            c.drawText(tag, rect.right - tagW + 6 * density, rect.bottom - 8 * density, small);
         }
         if (lifted) {
             fill.setColor(seqColor(seq));
@@ -661,7 +667,8 @@ public class SongView extends View {
         c.drawText(fit(text, num + "." + p.name, rect.width() - 16 * density), 12 * density, ty, text);
         small.setColor(0xFF9C968B);
         String sub = L.f("%d pas", p.length) + " · " + Song.time(song.seconds(p.length));
-        c.drawText(sub, 12 * density, ty + rowH * 0.3f, small);
+        if (p.repeat > 0) sub += " · " + song.followLabel(seq);
+        c.drawText(fit(small, sub, rect.width() - 16 * density - tagW), 12 * density, ty + rowH * 0.3f, small);
     }
 
     private void drawRuler(Canvas c, int w, int h) {

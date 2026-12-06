@@ -49,6 +49,8 @@ Achtung-abunai!
 Effaçu el gridski %s, da?
 Gridski %s kopiado-shita
 Pastu-shita en %s
+▶ Lancaru (modo sessionu)
+Enchainu-chainu: %s…
 Edita el gridski
 Renomma / steps
 Duplika la sekuencia
@@ -58,6 +60,15 @@ duplikatu la sekuensu-desu
 Kaputt la sekuencia « %s » y todos sus blokku en el songu? Sicher-desu ka?
 Kaputt-machen
 kaputto la sekuensu
+Loopu-loopu sin fin
+Jouar X fois-kai, puis enchainu
+Kazu de fois: 
+Puis-tachi: 
+Stoppu
+ (ella-même-san)
+Marcha quand la sekuencia es lancada en modo sessionu (menu ▶ Lancaru, switch, o Play si nada arrangemento). En el arrangemento, los blokus van comme dessinados-desu.
+Enchainu-chainu de %s
+enchainu
 Nomo (el número %d. se añade auto-matiko)
 Intro, Kupleto, Refrän, Ponte-bashi…
 Steps (1 a 64)
@@ -206,6 +217,10 @@ Searchu el kutting optimal-desu…
 Nada a importar, nichts.
 %d sekuencias, %d blokus en el songu.
 Tempo del fail: %d bpm, wunderbaru.
+Nada arrangemento: modo sessionu (Play lancaru la sekuencia 1).
+%d sekuencias con enchainu (follow actionu d'Ableton).
+%d follow actionu au hasardu: JossLink pikku toujours la plus probable-desu.
+%d enchainus approximatifu: chekku-los.
 Limite de %d sekuencias, basta! %d partes diferentas no importadas.
 Todo más allá de 64 steps: kaputt-coupé.
 Simplifikasion: %d bumm-bumm modifikado por fusionnu, ichi-ni.
@@ -222,7 +237,7 @@ La nota %s (%d) no tiene instrumento propio-desu: jouée sur « %s » (%d veces-
 Si no es el bueno sono, chusa « Mi tabla-perso » y attribue esta nota a un instrumento, wakatta?
 MIDI-importa
 Último messagio recibido: 
-Tappa « Lernu » y stampa el switch con el pie-ashi. Start lanza el songu (o el patterno si nada arrangemento); Stop stoppu todo (songu, sekuencia o patterno) y retour al komienzo. Un switch de sekuencia la joua en loopu; si algo joua ya, ella prend el relevo al final de la mesura (synchro), al final de la sekuencia en kurso, o sofort en legato (misma posición, modulo su longitudo), según el réglage abajo-shita.
+Tappa « Lernu » y stampa el switch con el pie-ashi. Start lanza el songu (si nada arrangemento: la sekuencia 1, en modo sessionu); Stop stoppu todo (songu, sekuencia o patterno) y retour al komienzo. Un switch de sekuencia la joua en loopu; si algo joua ya, ella prend el relevo al final de la mesura (synchro), al final de la sekuencia en kurso, o sofort en legato (misma posición, modulo su longitudo), según el réglage abajo-shita.
 Entradas MIDI escuchadas-desu: 
 nada (plugga el piedoswitch / la interfaz)
 Último messagio recibido: —
@@ -312,8 +327,8 @@ Telefonski
 + Nueva sekuencia
 ♪ Audio-chan
 Tappa aquí por un audio-chan (WAV, MP3…), sugoi
-▶ loopu-loopu
 attendre-matte
+▶ loopu-loopu
 %d steps
 Durata-jikan 
 nada de audio aquí, nyet

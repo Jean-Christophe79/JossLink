@@ -49,6 +49,8 @@ Atención
 ¿Borrar la cuadrícula %s?
 Cuadrícula %s copiada
 Pegado en %s
+▶ Lanzar (modo sesión)
+Encadenamiento: %s…
 Editar la cuadrícula
 Renombrar / número de pasos
 Duplicar la secuencia
@@ -58,6 +60,15 @@ duplicar la secuencia
 ¿Borrar la secuencia «%s» y todos sus bloques de la canción?
 Borrar
 borrar la secuencia
+En bucle sin fin
+Tocar un número de veces y luego encadenar
+Número de veces: 
+Luego: 
+Stop
+ (ella misma)
+Se aplica cuando la secuencia se lanza en modo sesión (menú ▶ Lanzar, pedal, o Play sin arreglo). En el arreglo, los bloques se encadenan como están dibujados.
+Encadenamiento de %s
+encadenamiento
 Nombre (el número %d. se añade automáticamente)
 Intro, Estrofa, Estribillo, Puente…
 Número de pasos (1 a 64)
@@ -206,6 +217,10 @@ Buscando la mejor división…
 Nada que importar.
 %d secuencias, %d bloques en la canción.
 Tempo del archivo: %d bpm.
+Sin arreglo: modo sesión (Play lanza la secuencia 1).
+%d secuencias con encadenamiento (follow actions de Ableton).
+%d follow actions al azar: JossLink siempre elige la más probable.
+%d encadenamientos aproximados: revísalos.
 Límite de %d secuencias alcanzado: %d partes distintas no se han importado.
 Todo lo que pasa de 64 pasos se ha cortado.
 Simplificación: %d golpes modificados para fusionar variantes.
@@ -222,7 +237,7 @@ La nota %s (%d) no tiene instrumento propio: se toca en «%s» (%d veces).
 Si no es el sonido correcto, elige «Mi tabla personal» y asigna esta nota a un instrumento.
 Importar MIDI
 Último mensaje recibido: 
-Toca «Aprender» y pisa el pedal. Start lanza la canción (o el patrón si no hay arreglo); Stop para todo (canción, secuencia o patrón) y vuelve al principio. Un pedal de secuencia la toca en bucle; si ya suena algo, toma el relevo al final del compás (sincro), al final de la secuencia en curso, o al instante en legato (sigue en la misma posición, módulo su longitud), según el ajuste de abajo.
+Toca «Aprender» y pisa el pedal. Start lanza la canción (sin arreglo: la secuencia 1, en modo sesión); Stop para todo (canción, secuencia o patrón) y vuelve al principio. Un pedal de secuencia la toca en bucle; si ya suena algo, toma el relevo al final del compás (sincro), al final de la secuencia en curso, o al instante en legato (sigue en la misma posición, módulo su longitud), según el ajuste de abajo.
 Entradas MIDI escuchadas: 
 ninguna (conecta la pedalera / la interfaz)
 Último mensaje recibido: —
@@ -312,8 +327,8 @@ Teléfono
 + Nueva secuencia
 ♪ Audio
 Toca aquí para añadir un archivo de audio (WAV, MP3…) en este punto
-▶ en bucle
 en espera
+▶ en bucle
 %d pasos
 Duración 
 no hay pista de audio en este archivo

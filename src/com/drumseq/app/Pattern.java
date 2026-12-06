@@ -26,6 +26,21 @@ public class Pattern {
     public final int[] levels = new int[ROWS];
     /** Switch du footswitch qui lance cette séquence (mode morceau), ou null. Non copié par copy(). */
     public Trigger trigger;
+    /**
+     * Instruments du pattern (noms, notes, samples…), enregistrés avec lui.
+     * null pour une séquence de morceau (le morceau a son propre kit) ou un fichier d'avant cette version.
+     * Non copié par copy().
+     */
+    public Kit kit;
+
+    /**
+     * Enchaînement automatique (comme les « follow actions » d'Ableton), quand la séquence est lancée
+     * en mode session : repeat = 0 → en boucle sans fin ; sinon jouée repeat fois, puis follow
+     * (n° de la séquence suivante, ou FOLLOW_STOP = arrêt).
+     */
+    public static final int FOLLOW_STOP = -1, MAX_REPEAT = 99;
+    public int repeat;
+    public int follow = FOLLOW_STOP;
 
     /** Gain linéaire correspondant à un niveau en dB. */
     public static float gain(int db) { return (float) Math.pow(10, db / 20.0); }
@@ -43,6 +58,8 @@ public class Pattern {
         p.name = name;
         p.bpm = bpm;
         p.length = length;
+        p.repeat = repeat;
+        p.follow = follow;
         System.arraycopy(levels, 0, p.levels, 0, ROWS);
         for (int r = 0; r < ROWS; r++) System.arraycopy(cells[r], 0, p.cells[r], 0, MAX_STEPS);
         return p;
@@ -67,6 +84,11 @@ public class Pattern {
         }
         o.put("steps", rows);
         if (trigger != null) o.put("trigger", trigger.toJson());
+        if (repeat > 0) {
+            o.put("repeat", repeat);
+            o.put("follow", follow);
+        }
+        if (kit != null) o.put("kit", kit.toJson());
         return o;
     }
 
@@ -74,8 +96,12 @@ public class Pattern {
         Pattern p = new Pattern();
         p.name = o.optString("name", p.name);
         p.trigger = Trigger.fromJson(o.optJSONObject("trigger"));
+        JSONObject ko = o.optJSONObject("kit");
+        if (ko != null) p.kit = Kit.fromJson(ko);
         p.bpm = Kit.clamp(o.optInt("bpm", p.bpm), Sequencer.MIN_BPM, Sequencer.MAX_BPM);
         p.length = Kit.clamp(o.optInt("length", 16), 1, MAX_STEPS);
+        p.repeat = Kit.clamp(o.optInt("repeat", 0), 0, MAX_REPEAT);
+        p.follow = Math.max(FOLLOW_STOP, o.optInt("follow", FOLLOW_STOP));
         JSONArray db = o.optJSONArray("levelsDb");
         JSONArray pct = o.optJSONArray("levels"); // anciens fichiers : niveaux en %
         for (int i = 0; i < ROWS; i++) {
