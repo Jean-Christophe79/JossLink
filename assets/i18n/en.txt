@@ -90,17 +90,23 @@ This phone does not support MIDI.
 ◀ Retour\nau Song
 ◀ Back\nto Song
 
+Grille
+Grid
+
 Song · séq.
 Song · seq.
 
 MIDI : %s · canal %d
 MIDI: %s · channel %d
 
-MIDI : aucune interface
-MIDI: no interface
-
 MIDI non disponible
 MIDI not available
+
+MIDI : connexion…
+MIDI: connecting…
+
+MIDI : aucune interface
+MIDI: no interface
 
 Sons internes
 Internal sounds
@@ -252,6 +258,12 @@ edit the sequence
 Erreur de chargement : 
 Loading error: 
 
+Départ : début du morceau
+Start: beginning of the song
+
+Départ : mesure %d (%s) — touche à gauche de la règle pour revenir au début
+Start: bar %d (%s) — tap left of the ruler to go back to the beginning
+
 ajouter un bloc
 add a block
 
@@ -375,6 +387,9 @@ Setlists (live)…
 Importer un projet Ableton (.als)…
 Import an Ableton project (.als)…
 
+Gérer les fichiers (supprimer…)
+Manage files (delete…)
+
 Importer un fichier MIDI dans le pattern…
 Import a MIDI file into the pattern…
 
@@ -383,6 +398,120 @@ Load
 
 Le morceau a déjà %d séquences
 The song already has %d sequences
+
+Setlists (%d)
+Setlists (%d)
+
+Morceaux (%d)
+Songs (%d)
+
+Patterns (%d)
+Patterns (%d)
+
+Sons (%d)
+Sounds (%d)
+
+Gérer les fichiers
+Manage files
+
+Fermer
+Close
+
+Gérer les setlists
+Manage setlists
+
+Retour
+Back
+
+Aucune setlist.
+No setlist.
+
+Supprimer la setlist seulement (les morceaux restent)
+Delete the setlist only (songs are kept)
+
+Supprimer la setlist, ses morceaux et leurs sons…
+Delete the setlist, its songs and their sounds…
+
+Supprimer la setlist « %s » ? Ses morceaux restent dans Morceaux.
+Delete the setlist “%s”? Its songs stay in Songs.
+
+« %s » supprimée
+“%s” deleted
+
+Analyse des fichiers…
+Checking files…
+
+Supprimer définitivement la setlist « %s », %d morceau(x) et %d son(s) ?
+Permanently delete the setlist “%s”, %d song(s) and %d sound(s)?
+
+%d morceau(x) sont gardés : ils sont aussi dans une autre setlist.
+%d song(s) are kept: they are also in another setlist.
+
+Les sons encore utilisés par d'autres morceaux, patterns ou kits sont gardés.
+Sounds still used by other songs, patterns or kits are kept.
+
+Un fichier n'a pas pu être lu : aucun son n'est supprimé, par sécurité.
+A file could not be read: no sound is deleted, to be safe.
+
+Setlist supprimée : %d morceau(x) et %d son(s) effacés
+Setlist deleted: %d song(s) and %d sound(s) removed
+
+Gérer les morceaux
+Manage songs
+
+Gérer les patterns
+Manage patterns
+
+Supprimer ce dossier…
+Delete this folder…
+
+Aucun morceau.
+No song.
+
+Aucun pattern.
+No pattern.
+
+Supprimer définitivement le morceau « %s » ? Il sera aussi retiré des setlists.
+Permanently delete the song “%s”? It will also be removed from setlists.
+
+Supprimer définitivement le pattern « %s » ?
+Permanently delete the pattern “%s”?
+
+« %s » supprimé
+“%s” deleted
+
+Suppression impossible
+Could not delete
+
+Supprimer définitivement le dossier « %s » et ses %d morceau(x) ? Ils seront aussi retirés des setlists. Les sons restent (Sons → supprimer les sons inutilisés).
+Permanently delete the folder “%s” and its %d song(s)? They will also be removed from setlists. Sounds are kept (Sounds → delete unused sounds).
+
+Supprimer définitivement le dossier « %s » et ses %d pattern(s) ?
+Permanently delete the folder “%s” and its %d pattern(s)?
+
+%d fichier(s) supprimé(s)
+%d file(s) deleted
+
+inutilisé
+unused
+
+Aucun son.
+No sound.
+
+« %s » est utilisé par un morceau, un pattern ou un kit : il ne sera plus joué. Supprimer quand même ?
+“%s” is used by a song, a pattern or a kit: it will no longer play. Delete anyway?
+
+Supprimer définitivement « %s » ?
+Permanently delete “%s”?
+
+Supprimer les inutilisés (%d)…
+Delete unused (%d)…
+
+Supprimer définitivement %d son(s) que plus aucun morceau, pattern ou kit n'utilise ?
+Permanently delete %d sound(s) that no song, pattern or kit uses any more?
+
+%d son(s) supprimé(s)
+%d sound(s) deleted
 
 Charger un morceau
 Load a song
@@ -440,9 +569,6 @@ Setlist “%s”
 
 Ensuite : %s
 Next: %s
-
-Fermer
-Close
 
 Gérer…
 Manage…
@@ -834,14 +960,14 @@ Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
 Ableton (36 = C1, 60 = C3)
 
-Vélocités
-Velocities
+Vélocité
+Velocity
 
-Normale
-Normal
+Notes ajoutées (1–127)
+New notes (1–127)
 
-     Accent (appui long)
-     Accent (long press)
+Pour changer celle d'une note : appui long sur la case, puis glisse vers le haut ou le bas.
+To change a note's velocity: long press its cell, then slide up or down.
 
 Footswitch MIDI (réglages enregistrés dans le morceau)
 MIDI footswitch (settings saved in the song)

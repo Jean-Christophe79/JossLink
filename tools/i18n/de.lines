@@ -28,10 +28,12 @@ virtuell
 In der App (vom Telefon aus unsichtbar)
 Dieses Telefon unterstützt kein MIDI.
 ◀ Zurück\nzum Song
+Raster
 Song · Seq.
 MIDI: %s · Kanal %d
-MIDI: kein Interface
 MIDI nicht verfügbar
+MIDI: verbinde…
+MIDI: kein Interface
 Interne Sounds
  + interne Sounds
  + Samples
@@ -82,6 +84,8 @@ Sequenz %d
 neue Sequenz
 Sequenz ändern
 Ladefehler: 
+Start: Anfang des Songs
+Start: Takt %d (%s) — links vom Lineal tippen = zurück zum Anfang
 Block hinzufügen
 Block ersetzen
 Doppeltippen: Block löschen · lange drücken: verschieben (oder Menü)
@@ -123,9 +127,48 @@ Ein Pattern…
 MIDI-Dateien importieren (eine Sequenz pro Datei)…
 Setlists (live)…
 Ableton-Projekt importieren (.als)…
+Dateien verwalten (löschen…)
 MIDI-Datei ins Pattern importieren…
 Laden
 Der Song hat bereits %d Sequenzen
+Setlists (%d)
+Songs (%d)
+Patterns (%d)
+Sounds (%d)
+Dateien verwalten
+Schließen
+Setlists verwalten
+Zurück
+Keine Setlist.
+Nur die Setlist löschen (Songs bleiben)
+Setlist, ihre Songs und deren Sounds löschen…
+Setlist „%s“ löschen? Ihre Songs bleiben in Songs.
+„%s“ gelöscht
+Dateien werden geprüft…
+Setlist „%s“, %d Song(s) und %d Sound(s) endgültig löschen?
+%d Song(s) bleiben erhalten: sie sind auch in einer anderen Setlist.
+Sounds, die noch von anderen Songs, Patterns oder Kits benutzt werden, bleiben erhalten.
+Eine Datei konnte nicht gelesen werden: zur Sicherheit wird kein Sound gelöscht.
+Setlist gelöscht: %d Song(s) und %d Sound(s) entfernt
+Songs verwalten
+Patterns verwalten
+Diesen Ordner löschen…
+Kein Song.
+Kein Pattern.
+Song „%s“ endgültig löschen? Er wird auch aus den Setlists entfernt.
+Pattern „%s“ endgültig löschen?
+„%s“ gelöscht
+Löschen nicht möglich
+Ordner „%s“ und seine %d Song(s) endgültig löschen? Sie werden auch aus den Setlists entfernt. Die Sounds bleiben (Sounds → unbenutzte löschen).
+Ordner „%s“ und seine %d Pattern(s) endgültig löschen?
+%d Datei(en) gelöscht
+unbenutzt
+Kein Sound.
+„%s“ wird von einem Song, Pattern oder Kit benutzt: er wird nicht mehr gespielt. Trotzdem löschen?
+„%s“ endgültig löschen?
+Unbenutzte löschen (%d)…
+%d Sound(s), die kein Song, Pattern oder Kit mehr benutzt, endgültig löschen?
+%d Sound(s) gelöscht
 Song laden
 Pattern laden
 Neuer Song
@@ -145,7 +188,6 @@ Setlist %d/%d
 „%s“ nicht gefunden
 Setlist „%s“
 Danach: %s
-Schließen
 Verwalten…
 Setlist verlassen
 Tippen = nächster Song · lange drücken = sofort starten
@@ -276,9 +318,9 @@ vom Telefon gespielt
 Notennamen: 
 Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
-Velocities
-Normal
-     Akzent (lange drücken)
+Velocity
+Neue Noten (1–127)
+Velocity einer Note ändern: Feld lange drücken, dann nach oben oder unten wischen.
 MIDI-Fußschalter (Einstellungen im Song gespeichert)
 Fußschalter einstellen…
 Zuordnungs-Kits (Drumcomputer wechseln)

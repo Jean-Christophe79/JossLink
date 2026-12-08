@@ -18,7 +18,7 @@
 <h2 id="grid">Grid (pattern / sequence)</h2>
 <ul>
 <li><b>Tap</b> a cell: note on / off.</li>
-<li><b>Long press</b> a cell: <b>accent</b> (accent velocity, 127 by default; normal: 100).</li>
+<li><b>Long press</b> a cell, then slide up or down: the note's <b>velocity</b>, from 1 to 127 (the cell's colour rises with the velocity). A new note gets the velocity set in Config (100 by default).</li>
 <li><b>Drag</b> along a row or a column: paints (or erases) several cells at once.</li>
 <li><b>Fast swipe</b> left / right: previous / next page (steps 1–16, 17–32…).</li>
 <li>Page tabs at the bottom: tap one to show that page. <b>Long press</b> a tab: clear / copy / paste the page.</li>
@@ -38,6 +38,7 @@
 <h2 id="song">Song mode</h2>
 <p>A song holds up to 32 <b>sequences</b> (Intro, Verse, Chorus…) and an <b>arrangement</b>: the list of blocks to play. Beyond 6, swipe up / down to see the others. <b>Pinch with two fingers</b> to zoom: fingers side by side for time (zoom out to see the whole song), one above the other for rows (zoom out to see every sequence).</p>
 <ul>
+<li><b>Grid</b> (the Pattern / Song button when a song is loaded and stopped): opens the song's grid, with <b>its</b> instruments (the names given in AblejossLink). Instruments that play in the song come first, the others at the end, greyed while they have no notes (add a note and the name lights up); this only changes the display. During playback the button keeps the pattern (the song goes on behind). The free pattern: Load → A pattern…, or New.</li>
 <li><b>+ New sequence</b>: name, number of steps, starting content (empty grid, <b>MIDI file</b>, copy of the pattern, saved pattern).</li>
 <li><b>Tap a sequence name</b>: edit the grid, rename / change the number of steps, duplicate, delete.</li>
 <li><b>Long press the name, then drag</b> up or down: reorders the sequences (numbers and arrangement follow).</li>
@@ -46,7 +47,8 @@
 <li><b>Long press a block</b> then drag left / right: move it; released without moving: menu (duplicate, move, delete).</li>
 <li><b>↶</b> (top bar, Song mode): undoes the last change to the song (blocks, sequences added, deleted, renamed, moved), several times in a row if needed.</li>
 <li><b>♪ Audio track</b> (bottom, above the ruler): plays an audio file (WAV, MP3, AAC, FLAC, OGG…) alongside the sequences, e.g. a backing track or an intro. Tap an empty spot of the track: the sound starts there (to the beat). The file is copied into the “Sons” folder of the save folder. Tap = select, double-tap = delete, long press then drag = move (to the step), long press without moving = level, snap to start, replace, delete. The sound plays to its end, even after the last block (the song runs until the last sound has started); ■ Stop cuts it. It always comes out of the phone, whatever the output setting. Overlapping sounds stack up in the track (8 at once at most). Long press then swipe left / right on the “♪ Audio” cell to set the level of the whole track (−40 to +6 dB, live while playing, saved with the song). A stereo file stays a single sound, played in stereo; a mono file comes out on both channels.</li>
-<li><span class="k">▶</span> plays the whole song and stops at the end; <span class="k">■</span> goes back to the start.</li>
+<li><span class="k">▶</span> plays the whole song and stops at the end; <span class="k">■</span> goes back to the start point.</li>
+<li><b>Start point</b>: tap the <b>time ruler</b> (at the very bottom) to start playback there (snapped to the nearest bar, green marker; the small ticks at the bottom of the ruler mark the bars); audio-track sounds already under way resume at the right place. Tap left of the ruler (under the names) to go back to the start. Loading another song resets the start point.</li>
 <li><b>Session mode and follow actions</b> (like Ableton's): tap a sequence name → <b>▶ Launch</b> loops it (like a footswitch switch); <b>Follow action…</b> sets what it does next: <b>loop forever</b>, or <b>play N times then</b> another sequence (or Stop). The name shows “×4 → 3”; while playing, the counter “▶ 2/4”. Without an arrangement, <span class="k">▶</span> launches sequence 1 and the follow actions do the rest. A footswitch switch always takes priority. In the arrangement, blocks play as drawn (follow actions are ignored).</li>
 <li>While editing a sequence, the <span class="k">◀ Back to Song</span> button (or the phone's back key) returns to the list of sequences.</li>
 <li><b>Levels = mixer</b>: drag left/right on an instrument name in the grid. One setting for everything — patterns, songs, setlist — adjustable while playing. It is not saved in the songs.</li>
@@ -74,7 +76,7 @@
 <li><b>Sequence</b>: in Song mode, <b>+ New sequence</b> → starting content <b>Import a MIDI file (Ableton export…)</b>.</li>
 <li><b>Whole song</b>: in Song mode, <span class="k">Load</span> → <b>Import MIDI files (one sequence per file)…</b>: pick several files, each one becomes a sequence added to the arrangement (16 max).</li>
 <li>Then choose <b>where the file comes from</b>: the conversion table maps its notes to the 18 instruments. For Ableton (Drum Rack) choose <b>Ableton Drum Rack</b>. The choice is remembered.</li>
-<li>Notes are snapped to 16th notes; velocity ≥ 115 → <b>accent</b>. Length = clip length (64 steps max). The file's tempo is used.</li>
+<li>Notes are snapped to 16th notes, with their <b>velocity</b>. Length = clip length (64 steps max). The file's tempo is used.</li>
 <li>Notes with no matching instrument are listed at the end: try another table, or set your notes in Config and choose <b>Current kit notes (set in Config)</b>.</li>
 <li><b>My custom table</b>: if your Drum Rack doesn't follow the standard (e.g. swapped hi-hats), tap <b>Edit my table…</b> in the list of tables and enter, for each instrument, the note used in your file. It is saved and offered at the top of the list.</li>
 </ul>
@@ -89,7 +91,7 @@
 <li><b>Whole song — by parts</b>: the arrangement is cut at clip starts / ends; each part is reduced to its loop (16, 32, 48 or 64 steps) and the song chains these sequences as in Ableton, silences included. Parts are named after the clips.</li>
 <li><b>Whole song, optimized</b> (default): JossLink looks for the split that needs the fewest different sequences to replay the song exactly (blocks of 64 steps max, which may straddle two clips). Fewer sequences, longer blocks.</li>
 <li><b>Whole song, simplified</b>: same, but passages of at least 2 bars that differ by only one or two hits (variants of the same fill…) become a single sequence, the most frequent one. The import report says how many hits were changed.</li>
-<li>The project tempo is used, velocity ≥ 115 → accent. 32 sequences max. The imported song isn't saved: <span class="k">Save</span> to keep it.</li>
+<li>The project tempo is used, along with each note's velocity. 32 sequences max. The imported song isn't saved: <span class="k">Save</span> to keep it.</li>
 </ul>
 
 <h2 id="config">Config</h2>
@@ -102,7 +104,7 @@
 <li><b>Instruments</b>: name of each one, and its MIDI note picked from a menu (G#-1 to G3 + the machine's known notes), with the manufacturer's sound name in brackets. ▶ to test. Without a drum machine (internal sounds), each instrument plays the sound of its note: pick e.g. “Cowbell” or “Hi Agogo” and that's what you hear. Every TR-626 sound is imitated (synthesis).</li>
 <li><b>♪ Sample</b> (button at the end of each instrument): replaces an instrument's sound with an audio file of your own (WAV, MP3…), played by the phone. Choose: <b>always played by the phone</b> (even with the drum machine connected: it plays the other instruments, the phone plays the samples), or <b>MIDI drum machine if a MIDI output is connected, otherwise the sample</b>. ▶ plays the sample. Samples are saved with the kit; the files are copied into the “Sons” folder. Mixer levels apply to samples too.</li>
 <li><b>Get the samples from a kit…</b>: copies the samples of a saved kit (and their MIDI / phone choice) into the current kit, without touching names or notes. Instruments with no sample in that kit keep theirs. Handy to reuse a sample set from another project. Tip: a sampled instrument set to “MIDI drum machine if connected” but with no MIDI note (“—”) always plays its sample.</li>
-<li><b>Velocities</b>: normal and accent.</li>
+<li><b>Velocity</b> of notes added in the grid (each note then keeps its own).</li>
 <li><b>Kits</b>: save / reload your note assignments (long press a kit to delete it).</li>
 <li><b>Note names</b>: Roland (36 = C2, 60 = C4) or Ableton (36 = C1, 60 = C3). Only changes the display: note numbers stay the same.</li>
 </ul>
@@ -127,6 +129,7 @@
 <li><span class="k">New</span>: start from scratch — new empty song or new empty pattern (asks first if the current work is not saved).</li>
 <li><span class="k">Save</span>: saves the pattern or song under a name, in the <b>folder</b> (set) of your choice — “+ New folder…” to create one. The ● dot before the name = unsaved changes.</li>
 <li><span class="k">Load</span>: browse your folders (📁, “◀ ..” to go up) and open a pattern or a song, import a MIDI file, or manage your setlists. Long press a name to delete it (a folder only if it is empty).</li>
+<li><span class="k">Load</span> → <b>Manage files (delete…)</b>: to clean up. <b>Setlists</b>: delete the setlist alone, or the setlist with its songs and their sounds (songs in another setlist and sounds still used elsewhere are kept). <b>Songs</b> / <b>Patterns</b>: delete a file or a whole folder (a deleted song is also removed from setlists). <b>Sounds</b>: sounds nothing uses any more are marked “unused” and can be deleted at once. Every deletion is confirmed and permanent.</li>
 <li><b>Where are the files?</b> Config → <b>Save folder</b> → “Choose a folder on the phone…” (e.g. create <i>Documents/JossLink</i>). Everything is stored there in Morceaux/, Patterns/, Kits/ and Setlists/, visible and copyable from a computer. Your existing files are copied there. Without it, they stay in the app's internal memory (invisible, erased if you uninstall).</li>
 <li>Your current work is saved automatically (it comes back next time you open the app).</li>
 </ul>

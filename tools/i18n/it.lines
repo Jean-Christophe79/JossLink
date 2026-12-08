@@ -28,10 +28,12 @@ virtuale
 Interno all'app (invisibile dal telefono)
 Questo telefono non supporta il MIDI.
 ◀ Torna\nal Song
+Griglia
 Song · seq.
 MIDI: %s · canale %d
-MIDI: nessuna interfaccia
 MIDI non disponibile
+MIDI: connessione…
+MIDI: nessuna interfaccia
 Suoni interni
  + suoni interni
  + campioni
@@ -82,6 +84,8 @@ Sequenza %d
 nuova sequenza
 modificare la sequenza
 Errore di caricamento: 
+Partenza: inizio del brano
+Partenza: battuta %d (%s) — tocca a sinistra del righello per tornare all'inizio
 aggiungere un blocco
 sostituire un blocco
 Doppio tocco: elimina il blocco · pressione lunga: spostalo (o menu)
@@ -123,9 +127,48 @@ Un pattern…
 Importa file MIDI (una sequenza per file)…
 Setlist (live)…
 Importa un progetto Ableton (.als)…
+Gestisci file (elimina…)
 Importa un file MIDI nel pattern…
 Carica
 La canzone ha già %d sequenze
+Setlist (%d)
+Brani (%d)
+Pattern (%d)
+Suoni (%d)
+Gestisci file
+Chiudi
+Gestisci setlist
+Indietro
+Nessuna setlist.
+Elimina solo la setlist (i brani restano)
+Elimina la setlist, i suoi brani e i loro suoni…
+Eliminare la setlist «%s»? I brani restano in Brani.
+«%s» eliminata
+Analisi dei file…
+Eliminare definitivamente la setlist «%s», %d brano/i e %d suono/i?
+%d brano/i vengono tenuti: sono anche in un'altra setlist.
+I suoni ancora usati da altri brani, pattern o kit vengono tenuti.
+Un file non è stato letto: per sicurezza nessun suono viene eliminato.
+Setlist eliminata: %d brano/i e %d suono/i rimossi
+Gestisci brani
+Gestisci pattern
+Elimina questa cartella…
+Nessun brano.
+Nessun pattern.
+Eliminare definitivamente il brano «%s»? Verrà tolto anche dalle setlist.
+Eliminare definitivamente il pattern «%s»?
+«%s» eliminato
+Impossibile eliminare
+Eliminare definitivamente la cartella «%s» e i suoi %d brano/i? Verranno tolti anche dalle setlist. I suoni restano (Suoni → elimina quelli inutilizzati).
+Eliminare definitivamente la cartella «%s» e i suoi %d pattern?
+%d file eliminati
+inutilizzato
+Nessun suono.
+«%s» è usato da un brano, un pattern o un kit: non verrà più suonato. Eliminare comunque?
+Eliminare definitivamente «%s»?
+Elimina inutilizzati (%d)…
+Eliminare definitivamente %d suono/i che nessun brano, pattern o kit usa più?
+%d suono/i eliminati
 Carica una canzone
 Carica un pattern
 Nuova canzone
@@ -145,7 +188,6 @@ Setlist %d/%d
 «%s» non trovato
 Setlist «%s»
 Poi: %s
-Chiudi
 Gestisci…
 Esci dalla setlist
 Tocco = brano successivo · pressione lunga = avvia subito
@@ -277,8 +319,8 @@ Nomi delle note:
 Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
 Velocity
-Normale
-     Accento (pressione lunga)
+Note aggiunte (1–127)
+Per cambiare quella di una nota: pressione lunga sulla casella, poi scorri su o giù.
 Pedaliera MIDI (impostazioni salvate nella canzone)
 Imposta la pedaliera…
 Kit di assegnazione (cambiare drum machine)

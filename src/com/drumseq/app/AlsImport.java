@@ -18,8 +18,6 @@ import java.util.TreeMap;
  * Grille : double-croches (4 pas par temps), mesures en 4/4.
  */
 final class AlsImport {
-    static final int ACCENT_FROM = 115;
-
     static final class Result {
         final List<Pattern> sequences = new ArrayList<>();
         final List<Integer> arrangement = new ArrayList<>();
@@ -64,6 +62,13 @@ final class AlsImport {
         return m;
     }
 
+    /** Note → pad du Drum Rack (le premier pour une note donnée), avec son sample éventuel. */
+    static Map<Integer, AlsProject.Pad> pads(AlsProject.Track t) {
+        Map<Integer, AlsProject.Pad> m = new HashMap<>();
+        for (AlsProject.Pad p : t.pads) if (!m.containsKey(p.note)) m.put(p.note, p);
+        return m;
+    }
+
     /** Famille de son d'après un nom (« Kick 808 », « HH Open », « Low Tom »…), ou null. */
     static String family(String name) {
         if (name == null) return null;
@@ -74,6 +79,7 @@ final class AlsImport {
         if (n.contains("hat") || n.contains(" hh") || n.contains(" chh ") || n.contains(" ch ")) return "chat";
         if (n.contains("kick") || n.contains(" bd") || n.contains("bass drum") || n.contains(" kik")) return "kick";
         if (n.contains("clap") || n.contains(" cp ")) return "clap";
+        if (n.contains(" ride")) return "ride"; // « Ride Stick… » est une ride, pas un rim shot
         if (n.contains("rim") || n.contains("stick") || n.contains(" rs ")) return "rim";
         if (n.contains("snare") || n.contains(" sd") || n.contains(" sn ")) return "snare";
         if (n.contains("crash") || n.contains("splash") || n.contains("china") || n.contains(" cy ")
@@ -131,8 +137,9 @@ final class AlsImport {
 
     private static int step(double beats) { return (int) Math.round(beats * 4); }
 
+    /** Une note sur la case : sa vélocité d'Ableton (la plus forte si deux tombent sur la même case). */
     private static void hit(int[][] cells, int row, int s, double vel) {
-        int v = vel >= ACCENT_FROM ? 2 : 1;
+        int v = Pattern.vel((int) Math.round(vel));
         if (cells[row][s] < v) cells[row][s] = v;
     }
 

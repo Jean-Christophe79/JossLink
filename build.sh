@@ -13,8 +13,8 @@ fi
 export JAVA_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
-VERSION_CODE=23
-VERSION_NAME=3.1
+VERSION_CODE=24
+VERSION_NAME=3.2
 
 rm -rf build
 mkdir -p build/gen build/classes build/dex

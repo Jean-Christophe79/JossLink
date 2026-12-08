@@ -18,7 +18,7 @@
 <h2 id="grid">Gridski (patterno / sekuencia)</h2>
 <ul>
 <li><b>Tappu</b> una kaseta: nota on / off, voilà-nee.</li>
-<li><b>Lang-pressu</b>: <b>AKZENTO!!</b> (velocity 127 por défauto; normalski: 100).</li>
+<li><b>Lang-pressu</b> + glissando arriba/abajo: <b>velocity</b> de la nota, 1 a 127 (la couleur monta-ya kon la velocity). Nota nueva = velocity del Config (100 por défauto), logisch-desu.</li>
 <li><b>Schlepp</b> el dedo sur una linea o kolumna: pinta-pinta (o efface-efface) multi-kaseta en un coup.</li>
 <li><b>Swipe rapido-schnell</b> links / rechts: pagina antes / después (step 1–16, 17–32…).</li>
 <li>Pagina-tabbu en bas: tappa por montrar. <b>Lang-pressu</b>: efface / kopiera / paste la pagina. Inshallah.</li>
@@ -38,6 +38,7 @@
 <h2 id="song">Songu Modo</h2>
 <p>Un songu kontiene hasta 32 <b>sekuencias</b> (Intro, Kupleto, Refrän-ya…) y un <b>arrangemento</b>: la lista de blokku a jouer, ichi-ni-san-shi. Más de 6? Swipu arriba / abajo, sugoi. <b>Pinchu con dos dedos</b>: horizontal = el tiempo (todo el songu, sugoi), vertikal = las linias (todas las sekuencias, ichi-ni-san).</p>
 <ul>
+<li><b>Grillu-desu</b> (bouton Pattern / Song cuando un songu es cargado y parado): abre la grillu del songu, con <b>sus</b> instrumentos (nomos de AblejossLink). Instrumentos que juegan en el songu primero, los otros al final, en gris mientras no notas-desu (añade una nota: ¡el nombre brilla, ja!); solo el display changa. Durante la lectura el bouton guarda el pattern (el songu continua detras). Pattern libre: Load → Un pattern…, o New.</li>
 <li><b>+ Nueva sekuencia</b>: nomo, steps, kontenido de départ (grid vacío, <b>MIDI-fail</b>, kopia del patterno, patterno salvado).</li>
 <li><b>Tappu el nomo</b>: edita gridski, renomma / steps, duplika, kaputt-machen (supprimer).</li>
 <li><b>Lang-pressu el nomo y schlepp</b> arriba o abajo: reordena las sekuencias (numeros y arrangemento siguen, comme par magie-mahou).</li>
@@ -46,7 +47,8 @@
 <li><b>Lang-pressu un blokku</b> y swipu links / rechts: moovu; sin moovu: menu (duplika, bouge, kaputt).</li>
 <li><b>↶</b> (arriba, Songu Modo): annulu-nein la última bêtise, mehrmals si nécessaire, sugoi.</li>
 <li><b>Pista ♪ Audio-chan</b> (abajo): un WAV / MP3 kon las sekuencias, sugoi. Tappa un vacío: el sono komienza aquí. Doublu-tappa = kaputt, lang-pressu y swipu = moovu. Toka hasta el final, ■ Stop = nyet. Siempre por el telefono. Swipu sobre « ♪ Audio » por el volumu de toda la pista, sugoi. Stereo = un solo sono; mono = las dos orejas.</li>
-<li><span class="k">▶</span> joua todo el songu y stoppu al final; <span class="k">■</span> retour al komienzo. Fertig!</li>
+<li><span class="k">▶</span> joua todo el songu y stoppu al final; <span class="k">■</span> retour al punto-desu de départ. Fertig!</li>
+<li><b>Punto de départ</b>: tappu la <b>reglu de tiempos</b> (todo abajo) y el songu start-desu ahí (klik-klak a la mesura-desu más cercana, marka verde, ja! los traitos abajo de la reglu = mesuras); los sonidos audio ya startados continua al bon endroit. Tappu a la izquierda de la reglu (bajo los nombres): retour al komienzo. Otro songu = départ al komienzo, da!</li>
 <li><b>Modo sessionu y enchainus</b> (comme los follow actionu d'Ableton-san): tappa el nomo de una sekuencia → <b>▶ Lancaru</b> la joua en loopu (comme un switch); <b>Enchainu-chainu…</b>: <b>loopu-loopu sin fin</b>, o <b>jouar N fois-kai, puis</b> otra sekuencia (o Stoppu). El nomo muestra « ×4 → 3 »; en jouando, el kompteur « ▶ 2/4 ». Si nada arrangemento, <span class="k">▶</span> lancaru la sekuencia 1 y los enchainus hacen el resto, sugoi. El switch del pie-ashi es siempre prioritario. En el arrangemento, los blokus van comme dessinados.</li>
 <li>Editando una sekuencia, el knöpfu <span class="k">◀ Nazad-modoru al Songu</span> (o la tecla retour del telefonski) te ramène a la lista de sekuencias. Easy-desu.</li>
 <li><b>Nivelos = mixu-tablo</b>: glissa links/rechts sobre el nomo de un instrumento en el gridski. Un solo réglage por todo — patternos, songus, setlistu — cambiable en live, sugoi. No salvado en los songus.</li>
@@ -74,7 +76,7 @@
 <li><b>Sekuencia</b>: en Songu Modo, <b>+ Nueva sekuencia</b> → <b>Importa un MIDI-fail (export Ableton-san…)</b>.</li>
 <li><b>Songu komplett</b>: en Songu Modo, <span class="k">Load</span> → <b>Importa MIDI-fails (una sekuencia por fail)…</b>: chusa multi-fail, cada uno devient una sekuencia en el arrangemento (16 max, nicht mehr, basta).</li>
 <li>Después chusa <b>de dónde viene el fail</b>: la tabla de konversion traduce las notas a los 18 instrumentos. Por Ableton (Drum Rack): <b>Ableton Drum Rack</b>. Memorisado, arigato.</li>
-<li>Las notas sont kalé a la double-kroche; velocity ≥ 115 → <b>AKZENTO</b>. Longitudo = la del klippu (64 step max). Tempo del fail = tempo, logisch-desu.</li>
+<li>Las notas sont kalé a la double-kroche, kon su <b>velocity</b>. Longitudo = la del klippu (64 step max). Tempo del fail = tempo, logisch-desu.</li>
 <li>Notas sin instrumento = lista al final: proba otra tabla, o règle tus notas en Config y chusa <b>Notas del kitto aktual (réglé en Config)</b>.</li>
 <li><b>Mi tabla-perso</b>: si tu Drum Rack es un poco loco-chan (hi-hats invertidos, oops), tappa <b>Modifika mi tabla…</b> y escribe por cada instrumento la nota de tu fail. Salvada-shita y premier en la lista. Banzai!</li>
 </ul>
@@ -89,7 +91,7 @@
 <li><b>Songu kompleto — por partus</b>: el arrangemento es kortado a los débuts / fines de clipus; cada parte es reducida a su loopu (16, 32, 48 o 64 pasos) y el songu enchaîna todo como en Ableton, silencio-shizuka incluido. Las partes llevan el nomo de los clipus.</li>
 <li><b>Songu kompleto, optimizado</b> (por defekto): JossLink searchu el kutting con el minimum de sekuencias, ni una nota kaputt. Blokku más largos, sugoi.</li>
 <li><b>Songu kompleto, simplifikado</b>: idem, y las variantas casi-pareil (1 o 2 bumm) fusionnu-desu. El raporto dice kuántos.</li>
-<li>Tempo del projekto repriso, velocity ≥ 115 → akzento-ya. 32 sekuencias max, nicht mehr. El songu importado no es salvado: <span class="k">Save</span> por guardarlo!</li>
+<li>Tempo del projekto repriso, y velocity de kada nota-ya. 32 sekuencias max, nicht mehr. El songu importado no es salvado: <span class="k">Save</span> por guardarlo!</li>
 </ul>
 
 <h2 id="config">Konfig-sama</h2>
@@ -101,7 +103,7 @@
 <li><b>Boom-kasten</b>: preset de notas por cada maschinka. "—" / nota −1 = sono inexistente: nada envoyé, nichts, rien, nada, nani mo.</li>
 <li><b>Instrumentos</b>: nomo de cada uno y su nota MIDI chusada en un menu-chan (G#-1 a G3 + notas konocidas de la maschinka), con el nomo del sono del fabrikanto entre parentesis, sugoi. ▶ por testar. Sin boom-kasten (sonidos interno-chan), cada instrumento joua el sono de su nota: chusa « Cowbell » o « Hi Agogo » y voilà, eso escuchas-desu. Todos los sonos de la TR-626 imitados (synthesu, mahou).</li>
 <li><b>♪ Samplu</b>: tu propio sono por instrumento, tokado por el telefono-chan (siempre), o por la boxu MIDI si branchu. ▶ = escuchu. Guardado kon el kit, sugoi.</li>
-<li><b>Velocitas</b>: normalski y akzento.</li>
+<li><b>Velocitas</b> de las notas nuevas en la grilla (después kada nota garda la suya).</li>
 <li><b>Kitto</b>: salva / recarga tus affectationes (lang-pressu un kitto por kaputt).</li>
 <li><b>Nomo de las notas</b>: Roland-san (36 = C2) o Ableton-san (36 = C1). Solo el display cambia, los números restan los mismos. Peace & arigato.</li>
 </ul>
@@ -126,6 +128,7 @@
 <li><span class="k">New</span>: komienzo de zero-zero — nuevo songu o patterno vacío (pregunta si el trabajo no es salvado, abunai).</li>
 <li><span class="k">Save</span>: salva el patterno o el songu con un nomo, en el <b>dossieru</b> (set) que tu chusas — « + Nuevo dossieru… » por krear uno. El punto ● = no salvado, abunai.</li>
 <li><span class="k">Load</span>: naviga en tus dossierus (📁, « ◀ .. » por subir-nobori) y abre un patterno o songu, importa un MIDI-fail, o gestiona tus setlistu. Lang-pressu por kaputt (un dossieru solo si vacío-kara).</li>
+<li><span class="k">Load</span> → <b>Gestionar los fichieros (borrar…)-desu</b>: por el grand ménage. <b>Setlistu</b>: kaputt solo la setlistu, o la setlistu con sus songus y sus sonos (songus de otra setlistu y sonos usados ailleurs restan). <b>Songus</b> / <b>Patternos</b>: kaputt un fichiero o un dossieru entero (songu kaputt = retirado de las setlistus tambien). <b>Sonos</b>: los sonos que nadie usa son « inutilisado » y kaputt de un golpe. Cada kaputt es confirmado y para siempre-desu.</li>
 <li><b>Doko son los fails?</b> Config → <b>Dossieru de salvamento</b> → « Chusa un dossieru en el telefonski… » (krea <i>Documentos/JossLink</i>). Todo es en Morceaux/, Patterns/, Kits/ y Setlists/, visible desde un komputer-san. Tus fails existentes son kopiados. Sino, quedan en la memoria interna-chan (invisible, kaputt si desinstalas).</li>
 <li>El trabajo en kurso se salva auto-matiko (retorna al próximo lanzamento).</li>
 </ul>

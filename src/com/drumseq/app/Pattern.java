@@ -7,13 +7,19 @@ import org.json.JSONObject;
 /**
  * Pattern 6 instruments x 1 à 64 pas (16 / 32 / 64 en mode pattern, libre pour une séquence).
  * Les 64 pas sont toujours en mémoire : passer de 64 à 16 n'efface rien.
- * Valeur d'une case : 0 = vide, 1 = note, 2 = note accentuée.
- * Format fichier lisible : une chaîne par instrument, '.' / 'x' / 'X'.
+ * Valeur d'une case : 0 = vide, sinon la vélocité de la note (1 à 127).
+ * Format fichier lisible : une chaîne par instrument, '.' / 'x', plus « velocity » : pour chaque
+ * instrument, les vélocités de ses notes dans l'ordre (seulement si l'une d'elles n'est pas 100).
  */
 public class Pattern {
     public static final int PAGE = 16;
     public static final int MAX_STEPS = 64;
     public static final int ROWS = Kit.SIZE;
+    /** Vélocité par défaut d'une note (et des 'x' des anciens fichiers ; 'X' = accent → 127). */
+    public static final int DEFAULT_VEL = 100;
+
+    /** Vélocité valide (1 à 127). */
+    public static int vel(int v) { return Kit.clamp(v, 1, 127); }
 
     public String name = L.t("Sans titre");
     public volatile int bpm = 120;
@@ -76,13 +82,23 @@ public class Pattern {
         JSONArray rows = new JSONArray();
         for (int r = 0; r < ROWS; r++) {
             StringBuilder sb = new StringBuilder(MAX_STEPS);
-            for (int s = 0; s < MAX_STEPS; s++) {
-                int v = cells[r][s];
-                sb.append(v == 2 ? 'X' : v == 1 ? 'x' : '.');
-            }
+            for (int s = 0; s < MAX_STEPS; s++) sb.append(cells[r][s] > 0 ? 'x' : '.');
             rows.put(sb.toString());
         }
         o.put("steps", rows);
+        boolean custom = false;
+        for (int r = 0; r < ROWS && !custom; r++) for (int s = 0; s < MAX_STEPS; s++) {
+            if (cells[r][s] > 0 && cells[r][s] != DEFAULT_VEL) { custom = true; break; }
+        }
+        if (custom) {
+            JSONArray vel = new JSONArray();
+            for (int r = 0; r < ROWS; r++) {
+                JSONArray vr = new JSONArray();
+                for (int s = 0; s < MAX_STEPS; s++) if (cells[r][s] > 0) vr.put(cells[r][s]);
+                vel.put(vr);
+            }
+            o.put("velocity", vel);
+        }
         if (trigger != null) o.put("trigger", trigger.toJson());
         if (repeat > 0) {
             o.put("repeat", repeat);
@@ -115,12 +131,19 @@ public class Pattern {
             p.levels[i] = Kit.clamp(v, LEVEL_MIN_DB, LEVEL_MAX_DB);
         }
         JSONArray rows = o.optJSONArray("steps");
+        JSONArray vel = o.optJSONArray("velocity");
         if (rows != null) {
             for (int r = 0; r < ROWS && r < rows.length(); r++) {
                 String line = rows.optString(r, "");
+                JSONArray vr = vel != null ? vel.optJSONArray(r) : null;
+                int k = 0;
                 for (int s = 0; s < MAX_STEPS && s < line.length(); s++) {
                     char c = line.charAt(s);
-                    p.cells[r][s] = c == 'X' ? 2 : (c == 'x' ? 1 : 0);
+                    if (c != 'x' && c != 'X') continue;
+                    int v = c == 'X' ? 127 : DEFAULT_VEL;
+                    if (vr != null && k < vr.length()) v = vr.optInt(k, v);
+                    k++;
+                    p.cells[r][s] = vel(v);
                 }
             }
         }

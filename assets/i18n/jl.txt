@@ -90,17 +90,23 @@ Este telefonski no parla MIDI. Gomen-nasai.
 ◀ Retour\nau Song
 ◀ Nazad-modoru\nal Songu
 
+Grille
+Grillu-desu
+
 Song · séq.
 Songu · sek.
 
 MIDI : %s · canal %d
 MIDI: %s · kanalo %d
 
-MIDI : aucune interface
-MIDI: nada interfaz
-
 MIDI non disponible
 MIDI nyet disponible
+
+MIDI : connexion…
+MIDI: konnektando…
+
+MIDI : aucune interface
+MIDI: nada interfaz
 
 Sons internes
 Sonidos interno-chan
@@ -252,6 +258,12 @@ modifikatu la sekuensu
 Erreur de chargement : 
 Error de cargamento-shita: 
 
+Départ : début du morceau
+Départ: komienzo del songu-desu
+
+Départ : mesure %d (%s) — touche à gauche de la règle pour revenir au début
+Départ: mesura-desu %d (%s) — tappu a la izquierda de la reglu = retour al komienzo, ja!
+
 ajouter un bloc
 plus un bloku-desu
 
@@ -375,6 +387,9 @@ Setlistu (live-desu)…
 Importer un projet Ableton (.als)…
 Importa un projekto Ableton (.als)…
 
+Gérer les fichiers (supprimer…)
+Gestionar los fichieros (borrar…)-desu
+
 Importer un fichier MIDI dans le pattern…
 Importa un MIDI-fail en el patterno…
 
@@ -383,6 +398,120 @@ Cargo-load
 
 Le morceau a déjà %d séquences
 El songu tiene ya %d sekuencias, basta!
+
+Setlists (%d)
+Setlistos (%d)
+
+Morceaux (%d)
+Morcellos (%d)
+
+Patterns (%d)
+Patternos (%d)
+
+Sons (%d)
+Sonos (%d)
+
+Gérer les fichiers
+Gestionar los fichieros
+
+Fermer
+Fertig-owari
+
+Gérer les setlists
+Gestionar los setlistos
+
+Retour
+Retorno-desu
+
+Aucune setlist.
+Nada de setlisto.
+
+Supprimer la setlist seulement (les morceaux restent)
+Borrar solo el setlisto (los morcellos restan)
+
+Supprimer la setlist, ses morceaux et leurs sons…
+Borrar el setlisto, sus morcellos y sus sonos…
+
+Supprimer la setlist « %s » ? Ses morceaux restent dans Morceaux.
+¿Borrar el setlisto « %s »? Sus morcellos restan en Morcellos.
+
+« %s » supprimée
+« %s » borrado-desu
+
+Analyse des fichiers…
+Analysando los fichieros…
+
+Supprimer définitivement la setlist « %s », %d morceau(x) et %d son(s) ?
+¿Borrar para siempre el setlisto « %s », %d morcello(s) y %d sono(s)?
+
+%d morceau(x) sont gardés : ils sont aussi dans une autre setlist.
+%d morcello(s) restan: son tambien en otro setlisto.
+
+Les sons encore utilisés par d'autres morceaux, patterns ou kits sont gardés.
+Los sonos todavia usados por otros morcellos, patternos o kits restan.
+
+Un fichier n'a pas pu être lu : aucun son n'est supprimé, par sécurité.
+Un fichiero no se pudo leer: nada de sono borrado, por securidad-desu.
+
+Setlist supprimée : %d morceau(x) et %d son(s) effacés
+Setlisto borrado: %d morcello(s) y %d sono(s) effaçados
+
+Gérer les morceaux
+Gestionar los morcellos
+
+Gérer les patterns
+Gestionar los patternos
+
+Supprimer ce dossier…
+Borrar este dossiero…
+
+Aucun morceau.
+Nada de morcello.
+
+Aucun pattern.
+Nada de patterno.
+
+Supprimer définitivement le morceau « %s » ? Il sera aussi retiré des setlists.
+¿Borrar para siempre el morcello « %s »? Sera retirado de los setlistos tambien.
+
+Supprimer définitivement le pattern « %s » ?
+¿Borrar para siempre el patterno « %s »?
+
+« %s » supprimé
+« %s » borrado-desu
+
+Suppression impossible
+Borrar impossiblo
+
+Supprimer définitivement le dossier « %s » et ses %d morceau(x) ? Ils seront aussi retirés des setlists. Les sons restent (Sons → supprimer les sons inutilisés).
+¿Borrar para siempre el dossiero « %s » y sus %d morcello(s)? Seran retirados de los setlistos tambien. Los sonos restan (Sonos → borrar los inutilisados).
+
+Supprimer définitivement le dossier « %s » et ses %d pattern(s) ?
+¿Borrar para siempre el dossiero « %s » y sus %d patterno(s)?
+
+%d fichier(s) supprimé(s)
+%d fichiero(s) borrado(s)
+
+inutilisé
+inutilisado
+
+Aucun son.
+Nada de sono.
+
+« %s » est utilisé par un morceau, un pattern ou un kit : il ne sera plus joué. Supprimer quand même ?
+« %s » es usado por un morcello, un patterno o un kit: no sonara mas. ¿Borrar quand mismo?
+
+Supprimer définitivement « %s » ?
+¿Borrar para siempre « %s »?
+
+Supprimer les inutilisés (%d)…
+Borrar los inutilisados (%d)…
+
+Supprimer définitivement %d son(s) que plus aucun morceau, pattern ou kit n'utilise ?
+¿Borrar para siempre %d sono(s) que ningun morcello, patterno o kit usa mas?
+
+%d son(s) supprimé(s)
+%d sono(s) borrado(s)
 
 Charger un morceau
 Cargo un songu
@@ -440,9 +569,6 @@ Setlistu « %s »
 
 Ensuite : %s
 Después-ato: %s
-
-Fermer
-Fertig-owari
 
 Gérer…
 Gestiona…
@@ -834,14 +960,14 @@ Roland-san (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
 Ableton-san (36 = C1, 60 = C3)
 
-Vélocités
+Vélocité
 Velocitas
 
-Normale
-Normalski
+Notes ajoutées (1–127)
+Notas nuevas (1–127)
 
-     Accent (appui long)
-     Akzento!! (lang-pressu)
+Pour changer celle d'une note : appui long sur la case, puis glisse vers le haut ou le bas.
+Por changar la de una nota: lang-pressu en la kasa, puis glissando arriba o abajo-desu.
 
 Footswitch MIDI (réglages enregistrés dans le morceau)
 Piedoswitch MIDI (réglagos salvados en el songu)

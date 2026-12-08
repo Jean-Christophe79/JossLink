@@ -40,6 +40,13 @@ final class AlsProject {
     static final class Pad {
         String name = "";
         int note = -1;
+        /** Sample du pad (1er Simpler / Sampler) : fichier relatif au projet et chemin absolu, "" si aucun. */
+        String sampleFile = "", sampleAbs = "";
+        /** Portion jouée, en images (frames) du fichier ; -1 = tout. */
+        long sampleStart = -1, sampleEnd = -1;
+        double sampleRate, sampleVolume = 1;
+
+        boolean hasSample() { return !sampleFile.isEmpty() || !sampleAbs.isEmpty(); }
     }
 
     static final class Clip {
@@ -95,6 +102,9 @@ final class AlsProject {
         private int trackDepth = -1, drumDepth = -1, branchDepth = -1, clipDepth = -1;
         private boolean drumDone, tempoDone, clipArr, clipKeep;
         private Pad pad;
+        /** Profondeur de la 1re zone de sample (MultiSamplePart) du pad en cours, -1 = aucune / déjà lue. */
+        private int partDepth = -1;
+        private boolean partDone;
         private Clip clip;
         private int key = -1;
         /** Case en cours dans la liste des cases de Session de la piste. */
@@ -157,6 +167,24 @@ final class AlsProject {
             if (drumDepth > 0 && tag.equals("DrumBranch") && parent(1).equals("Branches") && depth == drumDepth + 2) {
                 pad = new Pad();
                 branchDepth = depth;
+                partDepth = -1;
+                partDone = false;
+            }
+            if (pad != null && !partDone && partDepth < 0 && tag.equals("MultiSamplePart")) partDepth = depth;
+            if (pad != null && partDepth > 0) {
+                if (depth == partDepth + 1) {
+                    switch (tag) {
+                        case "SampleStart": pad.sampleStart = (long) num(a, -1); break;
+                        case "SampleEnd": pad.sampleEnd = (long) num(a, -1); break;
+                        case "Volume": pad.sampleVolume = num(a, 1); break;
+                        default: break;
+                    }
+                } else if (depth == partDepth + 2 && parent(1).equals("SampleRef") && tag.equals("DefaultSampleRate")) {
+                    pad.sampleRate = num(a, 0);
+                } else if (depth == partDepth + 3 && parent(1).equals("FileRef") && parent(2).equals("SampleRef")) {
+                    if (tag.equals("RelativePath")) pad.sampleFile = val(a);
+                    else if (tag.equals("Path")) pad.sampleAbs = val(a);
+                }
             }
             if (pad != null && depth == branchDepth + 2) {
                 if (tag.equals("EffectiveName") && parent(1).equals("Name")) pad.name = val(a);
@@ -252,6 +280,9 @@ final class AlsProject {
                 }
                 keyNotes.clear();
                 key = -1;
+            } else if (depth == partDepth) {
+                partDepth = -1;
+                partDone = true;
             } else if (depth == branchDepth) {
                 if (pad.note >= 0 && pad.note <= 127) track.pads.add(pad);
                 pad = null;

@@ -113,6 +113,11 @@ public class Sequencer {
     /** Pris en compte au prochain start(). */
     public void setSongMode(boolean on) { songMode = on; }
 
+    /** Mode morceau : la lecture démarre à ce pas (0 = début du morceau). */
+    private volatile int songFrom;
+
+    public void setSongFrom(int step) { songFrom = Math.max(0, step); }
+
     public boolean isSongMode() { return songMode; }
 
     public void setKit(Kit k) {
@@ -154,7 +159,7 @@ public class Sequencer {
 
     public synchronized void start() {
         if (thread != null) stop();
-        synchronized (rT) { rCount = 0; }
+        synchronized (rT) { rCount = 0; rHead = 0; }
         final Run r = new Run();
         run = r;
         final boolean sm = songMode;
@@ -173,7 +178,7 @@ public class Sequencer {
         thread = null;
         t.interrupt();
         try { t.join(300); } catch (InterruptedException ignored) { }
-        synchronized (rT) { rCount = 0; }
+        synchronized (rT) { rCount = 0; rHead = 0; }
         pending = null;
         liveIdx = -1;
         playingSong = false;
@@ -291,6 +296,19 @@ public class Sequencer {
         long endT = -1;
         Song s = song;
         playingSong = sm;
+        int from = sm && s != null ? Math.min(songFrom, songEnd(s)) : 0;
+        if (from > 0) { // départ en cours de morceau : le bon bloc, le bon pas, et les sons déjà commencés
+            int g = 0;
+            entry = s.arrangement.size();
+            for (int e = 0; e < s.arrangement.size(); e++) {
+                int len = s.entryLength(e);
+                if (g + len > from) { entry = e; step = from - g; break; }
+                g += len;
+            }
+            global = from;
+            count = from;
+            startClipsFrom(s, from, next);
+        }
         while (r.alive) {
             long now = System.nanoTime();
             long la = lookahead(sm);
@@ -411,6 +429,20 @@ public class Sequencer {
         }
     }
 
+    /** Départ en cours de morceau : les sons de la piste audio déjà commencés reprennent au bon endroit. */
+    private void startClipsFrom(Song s, int from, long t) {
+        SoundSource src = sounds;
+        if (src == null) return;
+        for (Song.AudioClip c : s.clips) {
+            if (c.start >= from) continue;
+            Sound snd = src.sound(c.file);
+            if (snd == null) continue;
+            double sec = (from - c.start) * 15.0 / Math.max(1, bpm);
+            int offset = (int) (sec * snd.sr);
+            if (offset < snd.frames) audio.playClip(snd, Pattern.gain(c.gainDb), t, offset);
+        }
+    }
+
     /** La séquence à jouer pour (bloc, pas), ou null si ce pas n'existe pas. */
     private static Pattern songPattern(Song s, int entry, int step) {
         try {
@@ -433,7 +465,7 @@ public class Sequencer {
             int v = p.cells[r][step];
             if (v == 0) continue;
             float g = Pattern.gain(levels[r]);
-            int vel = v == 2 ? k.accentVelocity : k.velocity;
+            int vel = Pattern.vel(v); // la vélocité de la case
             if (toMidi[r] && k.notes[r] >= 0) {
                 midi.noteOn(k.channel, k.notes[r], midiVelocity(vel, g), t);
                 midi.noteOff(k.channel, k.notes[r], off);

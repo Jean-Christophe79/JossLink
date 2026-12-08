@@ -37,7 +37,7 @@ public class MidiIn {
 
     private final MidiManager.DeviceCallback callback = new MidiManager.DeviceCallback() {
         @Override
-        public void onDeviceAdded(MidiDeviceInfo info) { open(info); }
+        public void onDeviceAdded(MidiDeviceInfo info) { openSoon(info, 0); }
 
         @Override
         public void onDeviceRemoved(MidiDeviceInfo info) { close(info.getId()); }
@@ -51,8 +51,23 @@ public class MidiIn {
     @SuppressWarnings("deprecation")
     public void start() {
         if (manager == null) return;
-        for (MidiDeviceInfo info : manager.getDevices()) open(info);
+        for (MidiDeviceInfo info : manager.getDevices()) openSoon(info, 0);
         manager.registerDeviceCallback(callback, ui);
+    }
+
+    /**
+     * L'écoute (footswitch) s'ouvre un peu après la sortie MIDI : ouvrir le même appareil deux fois
+     * en même temps ralentit ou fait échouer la connexion sur certaines tablettes. Réessaie si besoin.
+     */
+    private static final int DELAY_MS = 1200, RETRIES = 6;
+
+    private void openSoon(final MidiDeviceInfo info, final int tries) {
+        ui.postDelayed(() -> open(info, tries), DELAY_MS);
+    }
+
+    private boolean present(MidiDeviceInfo info) {
+        for (MidiDeviceInfo i : manager.getDevices()) if (i.getId() == info.getId()) return true;
+        return false;
     }
 
     /** Noms des périphériques écoutés (pour l'écran Footswitch). */
@@ -60,8 +75,8 @@ public class MidiIn {
         return new ArrayList<>(names.values());
     }
 
-    private void open(final MidiDeviceInfo info) {
-        if (manager == null || info.getOutputPortCount() == 0) return;
+    private void open(final MidiDeviceInfo info, final int tries) {
+        if (manager == null || info.getOutputPortCount() == 0 || !present(info)) return;
         synchronized (this) {
             if (devices.containsKey(info.getId())) return;
             devices.put(info.getId(), null); // ouverture en cours
@@ -69,6 +84,7 @@ public class MidiIn {
         manager.openDevice(info, d -> {
             if (d == null) {
                 synchronized (MidiIn.this) { devices.remove(info.getId()); }
+                if (tries < RETRIES) openSoon(info, tries + 1);
                 return;
             }
             synchronized (MidiIn.this) {

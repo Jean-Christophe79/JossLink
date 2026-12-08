@@ -111,10 +111,10 @@ public final class MidiFile {
     }
 
     /**
-     * Quantifie en doubles-croches. Vélocité ≥ accentFrom → accent.
+     * Quantifie en doubles-croches, en gardant la vélocité de chaque note (la plus forte si deux tombent sur la même case).
      * Longueur = fin du clip (ou dernière note), arrondie au temps, 64 pas max.
      */
-    public Result toPattern(Map<Integer, Integer> map, int accentFrom) {
+    public Result toPattern(Map<Integer, Integer> map) {
         Result r = new Result();
         Pattern p = new Pattern();
         double stepTicks = division / 4.0;
@@ -133,7 +133,7 @@ public final class MidiFile {
                 r.truncated = true;
                 continue;
             }
-            int v = e[2] >= accentFrom ? 2 : 1;
+            int v = Pattern.vel(e[2]);
             if (p.cells[row][step] < v) p.cells[row][step] = v;
             last = Math.max(last, step);
             r.imported++;

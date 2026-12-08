@@ -55,10 +55,18 @@ public class MidiOut {
     private volatile MidiInputPort port;
     private String connectedKey;
     private boolean connecting;
+    /**
+     * Juste après le branchement, Android met souvent une à trois secondes à préparer l'interface USB :
+     * une ouverture trop tôt échoue. On réessaie alors toutes les RETRY_MS, RETRIES fois au plus.
+     */
+    private static final int RETRIES = 12, RETRY_MS = 500;
+    private int tries;
+    private Runnable retry;
 
     private final MidiManager.DeviceCallback callback = new MidiManager.DeviceCallback() {
         @Override
         public void onDeviceAdded(MidiDeviceInfo info) {
+            tries = 0; // nouvel appareil : nouvelle série d'essais
             listener.onMidiDevicesChanged();
         }
 
@@ -83,6 +91,9 @@ public class MidiOut {
     public boolean isConnected() { return port != null; }
 
     public String connectedKey() { return port != null ? connectedKey : null; }
+
+    /** Connexion en cours (ou essai suivant prévu). */
+    public boolean isConnecting() { return port == null && (connecting || retry != null); }
 
     /** Liste tous les ports dans lesquels on peut envoyer du MIDI. */
     public List<Port> listPorts() {
@@ -125,6 +136,7 @@ public class MidiOut {
 
     public void connect(final Port p) {
         if (manager == null) return;
+        cancelRetry();
         close();
         connecting = true;
         manager.openDevice(p.info, new MidiManager.OnDeviceOpenedListener() {
@@ -132,21 +144,44 @@ public class MidiOut {
             public void onDeviceOpened(MidiDevice d) {
                 connecting = false;
                 if (d == null) {
+                    retryLater(p);
                     listener.onMidiStatusChanged();
                     return;
                 }
                 MidiInputPort ip = d.openInputPort(p.index);
                 if (ip == null) {
                     try { d.close(); } catch (IOException ignored) { }
+                    retryLater(p);
                     listener.onMidiStatusChanged();
                     return;
                 }
                 device = d;
                 connectedKey = p.key();
                 port = ip;
+                tries = 0;
                 listener.onMidiStatusChanged();
             }
         }, main);
+    }
+
+    /** L'ouverture a échoué : nouvel essai un peu plus tard, tant que l'appareil est branché. */
+    private void retryLater(final Port p) {
+        if (tries >= RETRIES) return;
+        tries++;
+        retry = () -> {
+            retry = null;
+            if (port != null || connecting) return;
+            for (Port q : listPorts()) {
+                if (q.info.getId() == p.info.getId() && q.index == p.index) { connect(q); return; }
+            }
+            listener.onMidiStatusChanged(); // débranché entre-temps
+        };
+        main.postDelayed(retry, RETRY_MS);
+    }
+
+    private void cancelRetry() {
+        if (retry != null) main.removeCallbacks(retry);
+        retry = null;
     }
 
     public void close() {
@@ -163,6 +198,7 @@ public class MidiOut {
     }
 
     public void release() {
+        cancelRetry();
         synchronized (queue) {
             queue.clear();
             if (sender != null) sender.interrupt();

@@ -28,10 +28,12 @@ virtual
 Interno ao app (invisível pelo telefone)
 Este telefone não suporta MIDI.
 ◀ Voltar\nao Song
+Grelha
 Song · seq.
 MIDI: %s · canal %d
-MIDI: nenhuma interface
 MIDI indisponível
+MIDI: a ligar…
+MIDI: nenhuma interface
 Sons internos
  + sons internos
  + samples
@@ -82,6 +84,8 @@ Sequência %d
 nova sequência
 alterar a sequência
 Erro ao carregar: 
+Início: começo da música
+Início: compasso %d (%s) — toca à esquerda da régua para voltar ao começo
 adicionar um bloco
 substituir um bloco
 Toque duplo: apagar o bloco · toque longo: movê-lo (ou menu)
@@ -123,9 +127,48 @@ Um padrão…
 Importar arquivos MIDI (uma sequência por arquivo)…
 Setlists (ao vivo)…
 Importar um projeto do Ableton (.als)…
+Gerir ficheiros (apagar…)
 Importar um arquivo MIDI no padrão…
 Carregar
 A música já tem %d sequências
+Setlists (%d)
+Músicas (%d)
+Padrões (%d)
+Sons (%d)
+Gerir ficheiros
+Fechar
+Gerir setlists
+Voltar
+Nenhuma setlist.
+Apagar só a setlist (as músicas ficam)
+Apagar a setlist, as músicas e os sons…
+Apagar a setlist «%s»? As músicas ficam em Músicas.
+«%s» apagada
+A analisar ficheiros…
+Apagar definitivamente a setlist «%s», %d música(s) e %d som(ns)?
+%d música(s) ficam: também estão noutra setlist.
+Os sons ainda usados por outras músicas, padrões ou kits ficam.
+Não foi possível ler um ficheiro: por segurança, nenhum som é apagado.
+Setlist apagada: %d música(s) e %d som(ns) removidos
+Gerir músicas
+Gerir padrões
+Apagar esta pasta…
+Nenhuma música.
+Nenhum padrão.
+Apagar definitivamente a música «%s»? Também será retirada das setlists.
+Apagar definitivamente o padrão «%s»?
+«%s» apagado
+Não foi possível apagar
+Apagar definitivamente a pasta «%s» e as suas %d música(s)? Também serão retiradas das setlists. Os sons ficam (Sons → apagar os não usados).
+Apagar definitivamente a pasta «%s» e os seus %d padrão(ões)?
+%d ficheiro(s) apagado(s)
+não usado
+Nenhum som.
+«%s» é usado por uma música, um padrão ou um kit: deixará de tocar. Apagar mesmo assim?
+Apagar definitivamente «%s»?
+Apagar não usados (%d)…
+Apagar definitivamente %d som(ns) que nenhuma música, padrão ou kit usa?
+%d som(ns) apagado(s)
 Carregar uma música
 Carregar um padrão
 Nova música
@@ -145,7 +188,6 @@ Setlist %d/%d
 “%s” não encontrado
 Setlist “%s”
 Depois: %s
-Fechar
 Gerenciar…
 Sair da setlist
 Toque = música seguinte · toque longo = tocar agora
@@ -276,9 +318,9 @@ tocado pelo telefone
 Nomes das notas: 
 Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
-Velocities
-Normal
-     Acento (toque longo)
+Velocity
+Notas adicionadas (1–127)
+Para mudar a de uma nota: toque longo na casa e deslize para cima ou para baixo.
 Pedaleira MIDI (ajustes salvos na música)
 Ajustar a pedaleira…
 Kits de atribuição (trocar de bateria eletrônica)

@@ -364,7 +364,10 @@ public class MainActivity extends Activity
         songBtn = makeButton("Song", C_SONG);
         songBtn.setOnClickListener(v -> {
             if (mode == MODE_PATTERN) setMode(MODE_SONG);
-            else if (mode == MODE_SONG) setMode(MODE_PATTERN);
+            else if (mode == MODE_SONG && songGrid()) { // un morceau est chargé : sa grille, avec ses instruments
+                editSeq = firstSequence();
+                setMode(MODE_SEQ);
+            } else if (mode == MODE_SONG) setMode(MODE_PATTERN);
             else setMode(MODE_SONG);
         });
         songBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
@@ -457,6 +460,51 @@ public class MainActivity extends Activity
         return mode == MODE_PATTERN && seq.isRunning() && seq.isSongMode();
     }
 
+    /**
+     * Le bouton Pattern / Song ouvre la grille du morceau (et non le pattern libre) quand un morceau
+     * est chargé et à l'arrêt. Pendant la lecture, il garde le pattern : le morceau continue derrière.
+     */
+    private boolean songGrid() { return !song.isEmpty() && !seq.isRunning(); }
+
+    /**
+     * La séquence à ouvrir : la dernière éditée, sinon le 1er bloc de l'arrangement qui a des notes
+     * (pas un silence d'intro), sinon la 1re séquence qui a des notes, sinon la 1re.
+     */
+    private int firstSequence() {
+        if (editSeq >= 0 && editSeq < song.sequences.size()) return editSeq;
+        for (int s : song.arrangement) if (s >= 0 && s < song.sequences.size() && hasNotes(song.sequences.get(s))) return s;
+        for (int s = 0; s < song.sequences.size(); s++) if (hasNotes(song.sequences.get(s))) return s;
+        return 0;
+    }
+
+    private static boolean hasNotes(Pattern q) {
+        for (int[] row : q.cells) for (int v : row) if (v != 0) return true;
+        return false;
+    }
+
+    /** Grille d'un morceau : les instruments qui jouent dans le morceau d'abord, les autres à la fin, grisés. */
+    private void songRowOrder() {
+        boolean[] used = new boolean[Pattern.ROWS];
+        for (Pattern q : song.sequences) {
+            for (int r = 0; r < Pattern.ROWS; r++) {
+                if (used[r]) continue;
+                for (int st = 0; st < q.length && st < q.cells[r].length; st++) {
+                    if (q.cells[r][st] != 0) { used[r] = true; break; }
+                }
+            }
+        }
+        int[] order = new int[Pattern.ROWS];
+        boolean[] faded = new boolean[Pattern.ROWS];
+        int k = 0;
+        for (int r = 0; r < Pattern.ROWS; r++) if (used[r]) order[k++] = r;
+        if (k == 0) { // morceau sans notes : ordre normal
+            grid.setRowOrder(null, null);
+            return;
+        }
+        for (int r = 0; r < Pattern.ROWS; r++) if (!used[r]) { order[k++] = r; faded[r] = true; }
+        grid.setRowOrder(order, faded);
+    }
+
     private void setMode(int m) {
         if (m == MODE_SEQ && (editSeq < 0 || editSeq >= song.sequences.size())) m = MODE_SONG;
         // le morceau qui joue continue en passant de Song à Pattern (et retour) : on règle les niveaux en live
@@ -465,6 +513,8 @@ public class MainActivity extends Activity
         // un morceau tout neuf reprend le tempo du pattern
         if (m == MODE_SONG && song.isEmpty() && !songDirty) song.bpm = pattern.bpm;
         mode = m;
+        if (m == MODE_SEQ) songRowOrder();
+        else grid.setRowOrder(null, null);
         grid.setVisibility(m == MODE_SONG ? View.GONE : View.VISIBLE);
         songView.setVisibility(m == MODE_SONG ? View.VISIBLE : View.GONE);
         if (m != MODE_SONG) grid.setPattern(current());
@@ -483,6 +533,7 @@ public class MainActivity extends Activity
     private void refreshAll() {
         syncKit();
         grid.setLabels(kit.names);
+        grid.setDefaultVelocity(kit.velocity);
         bpmText.setText(bpmLabel(currentBpm()));
         lenBtn.setVisibility(mode == MODE_SONG ? View.GONE : View.VISIBLE);
         refreshUndo();
@@ -498,7 +549,7 @@ public class MainActivity extends Activity
     /** « Pattern » au-dessus de « Song » : le mode actif en blanc, l'autre grisé. */
     private CharSequence modeLabel() {
         if (mode == MODE_SEQ) return t("◀ Retour\nau Song"); // édition d'une séquence : bouton retour
-        String top = "Pattern", bottom = mode == MODE_SEQ ? t("Song · séq.") : "Song";
+        String top = mode == MODE_SONG && songGrid() ? t("Grille") : "Pattern", bottom = mode == MODE_SEQ ? t("Song · séq.") : "Song";
         android.text.SpannableString sp = new android.text.SpannableString(top + "\n" + bottom);
         int dim = 0x66FFFFFF;
         boolean pat = mode == MODE_PATTERN;
@@ -553,7 +604,8 @@ public class MainActivity extends Activity
             s = f("MIDI : %s · canal %d", midi.connectedKey(), kit.channel);
         } else if (toMidi) {
             midiText.setTextColor(0xFFD9A04A);
-            s = midi.isSupported() ? t("MIDI : aucune interface") : t("MIDI non disponible");
+            s = !midi.isSupported() ? t("MIDI non disponible")
+                    : midi.isConnecting() ? t("MIDI : connexion…") : t("MIDI : aucune interface");
         } else {
             midiText.setTextColor(0xFF86A7B5);
             s = t("Sons internes");
@@ -580,6 +632,7 @@ public class MainActivity extends Activity
 
     private void refreshPlay() {
         setButtonColor(playBtn, seq.isRunning() ? C_PLAY_ON : C_PLAY);
+        if (songBtn != null) songBtn.setText(modeLabel()); // « Grille » à l'arrêt, « Pattern » pendant la lecture
         boolean behind = songBehind();
         grid.setDimmed(behind ? f("♫ « %s » joue (mode Song) · appui long sur un instrument puis glisse pour régler son niveau", song.name) : null);
         if (bpmText != null) bpmText.setText(bpmLabel(currentBpm()));
@@ -648,6 +701,7 @@ public class MainActivity extends Activity
         if (outputMode == 1 && !midi.isConnected()) toast(t("Aucune sortie MIDI connectée"));
         audio.start();
         seq.setSongMode(mode == MODE_SONG);
+        seq.setSongFrom(mode == MODE_SONG ? songView.startStep() : 0);
         if (mode != MODE_SONG) seq.setPattern(current());
         seq.start();
         songPlayback = mode == MODE_SONG;
@@ -1004,6 +1058,13 @@ public class MainActivity extends Activity
                 })
                 .setNegativeButton(t("Annuler"), null)
                 .show();
+    }
+
+    @Override
+    public void onStartChanged(int step) {
+        toast(step <= 0 ? t("Départ : début du morceau")
+                : f("Départ : mesure %d (%s) — touche à gauche de la règle pour revenir au début",
+                        step / SongView.BAR + 1, Song.time(song.seconds(step))));
     }
 
     @Override
@@ -1373,13 +1434,15 @@ public class MainActivity extends Activity
         String[] items = songFirst
                 ? new String[]{t("Un morceau…"), t("Un pattern…"),
                 t("Importer des fichiers MIDI (une séquence par fichier)…"), t("Setlists (live)…"),
-                t("Importer un projet Ableton (.als)…")}
+                t("Importer un projet Ableton (.als)…"), t("Gérer les fichiers (supprimer…)")}
                 : new String[]{t("Un pattern…"), t("Un morceau…"), t("Importer un fichier MIDI dans le pattern…"),
-                t("Setlists (live)…"), t("Importer un projet Ableton (.als)…")};
+                t("Setlists (live)…"), t("Importer un projet Ableton (.als)…"), t("Gérer les fichiers (supprimer…)")};
         new AlertDialog.Builder(this)
                 .setTitle(t("Charger"))
                 .setItems(items, (d, which) -> {
-                    if (which == 4) {
+                    if (which == 5) {
+                        showFiles();
+                    } else if (which == 4) {
                         pickMidi(REQ_ALS, false);
                     } else if (which == 3) {
                         showSetlists();
@@ -1395,6 +1458,335 @@ public class MainActivity extends Activity
                 })
                 .setNegativeButton(t("Annuler"), null)
                 .show();
+    }
+
+    // ------------------------------------------------------------------ gestionnaire de fichiers
+
+    /** Gestionnaire de fichiers : setlists, morceaux, patterns et sons. Toute suppression est confirmée. */
+    private void showFiles() {
+        String[] items = {
+                f("Setlists (%d)", storage.listSetlists().size()),
+                f("Morceaux (%d)", storage.listSongs().size()),
+                f("Patterns (%d)", storage.listPatterns().size()),
+                f("Sons (%d)", storage.listSounds().size())};
+        new AlertDialog.Builder(this)
+                .setTitle(t("Gérer les fichiers"))
+                .setItems(items, (d, w) -> {
+                    if (w == 0) manageSetlists();
+                    else if (w == 3) manageSounds();
+                    else manageFolder(w == 1 ? Storage.SONGS : Storage.PATTERNS, "");
+                })
+                .setNegativeButton(t("Fermer"), null)
+                .show();
+    }
+
+    /** Travail sur les fichiers en arrière-plan (le dossier du téléphone peut être lent), puis suite à l'écran. */
+    private interface Work<T> { T run() throws Exception; }
+
+    private interface Then<T> { void on(T r); }
+
+    private <T> void inBackground(final Work<T> work, final Then<T> then) {
+        new Thread(() -> {
+            try {
+                final T r = work.run();
+                ui.post(() -> then.on(r));
+            } catch (final Exception e) {
+                ui.post(() -> toast(t("Erreur : ") + e.getMessage()));
+            }
+        }, "files").start();
+    }
+
+    private static void soundsOf(Kit k, java.util.Set<String> out) {
+        if (k != null) for (int i = 0; i < Kit.SIZE; i++) if (k.hasSample(i)) out.add(k.samples[i]);
+    }
+
+    private static void soundsOf(Song s, java.util.Set<String> out) {
+        soundsOf(s.kit, out);
+        for (Song.AudioClip c : s.clips) if (c.file != null) out.add(c.file);
+        for (Pattern q : s.sequences) soundsOf(q.kit, out);
+    }
+
+    /** Sons utilisés par ce qui reste : morceaux (sauf ceux de skip), patterns, kits, et ce qui est à l'écran. */
+    private static final class Usage {
+        final java.util.Set<String> used = new java.util.HashSet<>();
+        /** Un fichier n'a pas pu être lu : on ne sait pas quels sons il utilise, on n'en supprime aucun. */
+        boolean unsure;
+    }
+
+    private Usage soundUsage(java.util.Set<String> skipSongs, Kit k0, Song s0, String s0rel, Pattern p0) {
+        Usage u = new Usage();
+        for (String r : storage.listSongs()) {
+            if (skipSongs.contains(r)) continue;
+            try { soundsOf(storage.loadSong(r), u.used); } catch (Exception e) { u.unsure = true; }
+        }
+        for (String r : storage.listPatterns()) {
+            try { soundsOf(storage.loadPattern(r).kit, u.used); } catch (Exception e) { u.unsure = true; }
+        }
+        for (String n : storage.listKits()) {
+            try { soundsOf(storage.loadKit(n), u.used); } catch (Exception e) { u.unsure = true; }
+        }
+        soundsOf(k0, u.used);
+        if (p0 != null) soundsOf(p0.kit, u.used);
+        if (s0 != null && !skipSongs.contains(s0rel)) soundsOf(s0, u.used);
+        return u;
+    }
+
+    /** Retire ces morceaux de toutes les setlists. Renvoie le nombre de setlists modifiées. */
+    private int removeFromSetlists(java.util.Set<String> rels) throws Exception {
+        int n = 0;
+        for (String name : storage.listSetlists()) {
+            Setlist sl = storage.loadSetlist(name);
+            if (sl.songs.removeAll(rels)) {
+                storage.saveSetlist(sl);
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** Après des changements de fichiers : la setlist active est relue (ou quittée si elle n'existe plus). */
+    private void refreshActiveSetlist() {
+        if (setlist == null) return;
+        try {
+            if (!storage.listSetlists().contains(setlist.name)) throw new Exception();
+            setlist = storage.loadSetlist(setlist.name);
+            if (setlist.songs.isEmpty()) throw new Exception();
+            if (slIdx >= setlist.songs.size()) slIdx = setlist.songs.size() - 1;
+            slNext = -1;
+        } catch (Exception e) {
+            setlist = null;
+            storage.setActiveSetlist(null);
+        }
+        armNext();
+        refreshMidi();
+    }
+
+    private void manageSetlists() {
+        final List<String> names = storage.listSetlists();
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle(t("Gérer les setlists"))
+                .setNegativeButton(t("Retour"), (d, w) -> showFiles());
+        if (names.isEmpty()) b.setMessage(t("Aucune setlist."));
+        else b.setItems(names.toArray(new String[0]), (d, i) -> setlistActions(names.get(i)));
+        b.show();
+    }
+
+    private void setlistActions(final String name) {
+        String[] items = {t("Supprimer la setlist seulement (les morceaux restent)"),
+                t("Supprimer la setlist, ses morceaux et leurs sons…")};
+        new AlertDialog.Builder(this)
+                .setTitle(name)
+                .setItems(items, (d, w) -> {
+                    if (w == 0) {
+                        new AlertDialog.Builder(this)
+                                .setMessage(f("Supprimer la setlist « %s » ? Ses morceaux restent dans Morceaux.", name))
+                                .setPositiveButton(t("Supprimer"), (d2, w2) -> {
+                                    storage.deleteSetlist(name);
+                                    refreshActiveSetlist();
+                                    toast(f("« %s » supprimée", name));
+                                    manageSetlists();
+                                })
+                                .setNegativeButton(t("Annuler"), null)
+                                .show();
+                    } else {
+                        purgeSetlist(name);
+                    }
+                })
+                .setNegativeButton(t("Retour"), (d, w) -> manageSetlists())
+                .show();
+    }
+
+    /**
+     * Supprime une setlist avec ses morceaux et leurs sons : seulement les morceaux qu'aucune autre setlist
+     * n'utilise, et seulement les sons que plus rien n'utilise (autres morceaux, patterns, kits, écran).
+     */
+    private void purgeSetlist(final String name) {
+        final Kit k0 = kit;
+        final Song s0 = song;
+        final String s0rel = Storage.rel(songFolder, song.name);
+        final Pattern p0 = pattern;
+        toast(t("Analyse des fichiers…"));
+        inBackground(() -> {
+            Setlist sl = storage.loadSetlist(name);
+            java.util.Set<String> other = new java.util.HashSet<>();
+            for (String n : storage.listSetlists()) {
+                if (n.equals(name)) continue;
+                try { other.addAll(storage.loadSetlist(n).songs); } catch (Exception ignored) { }
+            }
+            java.util.Set<String> del = new java.util.LinkedHashSet<>();
+            int kept = 0;
+            for (String r : sl.songs) {
+                if (other.contains(r)) kept++;
+                else if (storage.songExists(r)) del.add(r);
+            }
+            java.util.Set<String> theirs = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+            for (String r : del) {
+                try { soundsOf(storage.loadSong(r), theirs); } catch (Exception ignored) { }
+            }
+            Usage u = soundUsage(del, k0, s0, s0rel, p0);
+            List<String> snd = new ArrayList<>();
+            if (!u.unsure) for (String s : theirs) if (!u.used.contains(s) && storage.soundExists(s)) snd.add(s);
+            return new Object[]{del, kept, snd, u.unsure};
+        }, r -> {
+            @SuppressWarnings("unchecked") final java.util.Set<String> del = (java.util.Set<String>) r[0];
+            final int kept = (Integer) r[1];
+            @SuppressWarnings("unchecked") final List<String> snd = (List<String>) r[2];
+            boolean unsure = (Boolean) r[3];
+            String msg = f("Supprimer définitivement la setlist « %s », %d morceau(x) et %d son(s) ?", name, del.size(), snd.size());
+            if (kept > 0) msg += "\n\n" + f("%d morceau(x) sont gardés : ils sont aussi dans une autre setlist.", kept);
+            msg += "\n\n" + t("Les sons encore utilisés par d'autres morceaux, patterns ou kits sont gardés.");
+            if (unsure) msg += "\n\n" + t("Un fichier n'a pas pu être lu : aucun son n'est supprimé, par sécurité.");
+            new AlertDialog.Builder(this)
+                    .setTitle(t("Supprimer"))
+                    .setMessage(msg)
+                    .setPositiveButton(t("Supprimer"), (d, w) -> inBackground(() -> {
+                        int n = 0, m = 0;
+                        java.util.Set<String> dirs = new java.util.TreeSet<>(java.util.Collections.reverseOrder());
+                        for (String s : del) {
+                            if (storage.deleteSong(s)) n++;
+                            for (String dd = Storage.folderOf(s); !dd.isEmpty(); dd = Storage.folderOf(dd)) dirs.add(dd);
+                        }
+                        for (String dd : dirs) storage.deleteDir(Storage.SONGS, dd); // dossiers devenus vides
+                        for (String s : snd) if (storage.deleteSound(s)) m++;
+                        storage.deleteSetlist(name);
+                        return new int[]{n, m};
+                    }, c -> {
+                        refreshActiveSetlist();
+                        toast(f("Setlist supprimée : %d morceau(x) et %d son(s) effacés", c[0], c[1]));
+                        manageSetlists();
+                    }))
+                    .setNegativeButton(t("Annuler"), null)
+                    .show();
+        });
+    }
+
+    /** Morceaux ou patterns : dossiers puis fichiers. Tap sur un dossier = l'ouvrir, sur un fichier = le supprimer. */
+    private void manageFolder(final String kind, final String folder) {
+        final boolean songs = kind.equals(Storage.SONGS);
+        final List<String> labels = new ArrayList<>();
+        final List<String[]> acts = new ArrayList<>(); // {type, chemin}
+        if (!folder.isEmpty()) {
+            labels.add("◀  ..");
+            acts.add(new String[]{"up", Storage.folderOf(folder)});
+        }
+        for (String d : storage.listDirs(kind, folder)) {
+            labels.add("📁  " + d);
+            acts.add(new String[]{"dir", folder.isEmpty() ? d : folder + "/" + d});
+        }
+        for (String n : storage.listNames(kind, folder)) {
+            labels.add("🗑  " + n);
+            acts.add(new String[]{"file", folder.isEmpty() ? n : folder + "/" + n});
+        }
+        String title = (songs ? t("Gérer les morceaux") : t("Gérer les patterns"))
+                + (folder.isEmpty() ? "" : "  › " + folder.replace("/", " › "));
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setNegativeButton(t("Retour"), (d, w) -> {
+                    if (folder.isEmpty()) showFiles();
+                    else manageFolder(kind, Storage.folderOf(folder));
+                });
+        if (!folder.isEmpty()) b.setNeutralButton(t("Supprimer ce dossier…"), (d, w) -> deleteFolder(kind, folder));
+        if (labels.isEmpty()) b.setMessage(songs ? t("Aucun morceau.") : t("Aucun pattern."));
+        else b.setItems(labels.toArray(new String[0]), (d, i) -> {
+            final String[] a = acts.get(i);
+            if (!a[0].equals("file")) {
+                manageFolder(kind, a[1]);
+                return;
+            }
+            new AlertDialog.Builder(this)
+                    .setMessage(songs ? f("Supprimer définitivement le morceau « %s » ? Il sera aussi retiré des setlists.", a[1])
+                            : f("Supprimer définitivement le pattern « %s » ?", a[1]))
+                    .setPositiveButton(t("Supprimer"), (d2, w2) -> inBackground(() -> {
+                        boolean ok = storage.delete(kind, a[1]);
+                        if (ok && songs) removeFromSetlists(java.util.Collections.singleton(a[1]));
+                        return ok;
+                    }, ok -> {
+                        if (songs) refreshActiveSetlist();
+                        toast(ok ? f("« %s » supprimé", Setlist.title(a[1])) : t("Suppression impossible"));
+                        manageFolder(kind, folder);
+                    }))
+                    .setNegativeButton(t("Annuler"), (d2, w2) -> manageFolder(kind, folder))
+                    .show();
+        });
+        b.show();
+    }
+
+    private void deleteFolder(final String kind, final String folder) {
+        final boolean songs = kind.equals(Storage.SONGS);
+        int n = 0;
+        java.util.ArrayDeque<String> q = new java.util.ArrayDeque<>();
+        q.add(folder);
+        while (!q.isEmpty()) {
+            String d = q.poll();
+            n += storage.listNames(kind, d).size();
+            for (String s : storage.listDirs(kind, d)) q.add(d + "/" + s);
+        }
+        new AlertDialog.Builder(this)
+                .setMessage(songs ? f("Supprimer définitivement le dossier « %s » et ses %d morceau(x) ? Ils seront aussi retirés des setlists. Les sons restent (Sons → supprimer les sons inutilisés).", folder, n)
+                        : f("Supprimer définitivement le dossier « %s » et ses %d pattern(s) ?", folder, n))
+                .setPositiveButton(t("Supprimer"), (d, w) -> inBackground(() -> {
+                    List<String> gone = storage.deleteTree(kind, folder);
+                    if (songs && !gone.isEmpty()) removeFromSetlists(new java.util.HashSet<>(gone));
+                    return gone.size();
+                }, c -> {
+                    if (songs) refreshActiveSetlist();
+                    toast(f("%d fichier(s) supprimé(s)", c));
+                    manageFolder(kind, Storage.folderOf(folder));
+                }))
+                .setNegativeButton(t("Annuler"), (d, w) -> manageFolder(kind, folder))
+                .show();
+    }
+
+    /** Sons : ceux que plus rien n'utilise sont signalés, et peuvent être supprimés d'un coup. */
+    private void manageSounds() {
+        final Kit k0 = kit;
+        final Song s0 = song;
+        final String s0rel = Storage.rel(songFolder, song.name);
+        final Pattern p0 = pattern;
+        toast(t("Analyse des fichiers…"));
+        inBackground(() -> new Object[]{storage.listSounds(),
+                soundUsage(java.util.Collections.<String>emptySet(), k0, s0, s0rel, p0)}, r -> {
+            @SuppressWarnings("unchecked") final List<String> all = (List<String>) r[0];
+            final Usage u = (Usage) r[1];
+            final List<String> unused = new ArrayList<>();
+            String[] items = new String[all.size()];
+            for (int i = 0; i < all.size(); i++) {
+                boolean free = !u.unsure && !u.used.contains(all.get(i));
+                if (free) unused.add(all.get(i));
+                items[i] = all.get(i) + (free ? "   · " + t("inutilisé") : "");
+            }
+            AlertDialog.Builder b = new AlertDialog.Builder(this)
+                    .setTitle(f("Sons (%d)", all.size()))
+                    .setNegativeButton(t("Retour"), (d, w) -> showFiles());
+            if (all.isEmpty()) b.setMessage(t("Aucun son."));
+            else b.setItems(items, (d, i) -> {
+                final String s = all.get(i);
+                boolean used = u.unsure || u.used.contains(s);
+                new AlertDialog.Builder(this)
+                        .setMessage(used ? f("« %s » est utilisé par un morceau, un pattern ou un kit : il ne sera plus joué. Supprimer quand même ?", s)
+                                : f("Supprimer définitivement « %s » ?", s))
+                        .setPositiveButton(t("Supprimer"), (d2, w2) -> inBackground(() -> storage.deleteSound(s), ok -> {
+                            toast(ok ? f("« %s » supprimé", s) : t("Suppression impossible"));
+                            manageSounds();
+                        }))
+                        .setNegativeButton(t("Annuler"), (d2, w2) -> manageSounds())
+                        .show();
+            });
+            if (!unused.isEmpty()) b.setNeutralButton(f("Supprimer les inutilisés (%d)…", unused.size()), (d, w) ->
+                    new AlertDialog.Builder(this)
+                            .setMessage(f("Supprimer définitivement %d son(s) que plus aucun morceau, pattern ou kit n'utilise ?", unused.size()))
+                            .setPositiveButton(t("Supprimer"), (d2, w2) -> inBackground(() -> {
+                                int n = 0;
+                                for (String s : unused) if (storage.deleteSound(s)) n++;
+                                return n;
+                            }, n -> {
+                                toast(f("%d son(s) supprimé(s)", n));
+                                manageSounds();
+                            }))
+                            .setNegativeButton(t("Annuler"), (d2, w2) -> manageSounds())
+                            .show());
+            b.show();
+        });
     }
 
     /** Navigateur : dossiers (sets) puis fichiers. Tap = ouvrir, appui long = supprimer. */
@@ -1887,8 +2279,6 @@ public class MainActivity extends Activity
     // ------------------------------------------------------------------ Import MIDI
 
     private static final int REQ_IMPORT_PATTERN = 11, REQ_IMPORT_SEQ = 12, REQ_IMPORT_SONG = 13;
-    /** Vélocité à partir de laquelle une note importée devient un accent. */
-    private static final int IMPORT_ACCENT_FROM = 115;
     private String importSeqName = "";
 
     private void pickMidi(int req, boolean multiple) {
@@ -2453,7 +2843,7 @@ public class MainActivity extends Activity
                 } catch (RuntimeException e) {
                     throw new java.io.IOException(t("fichier MIDI illisible"));
                 }
-                r = mf.toPattern(table, IMPORT_ACCENT_FROM);
+                r = mf.toPattern(table);
                 if (firstBpm == 0) firstBpm = mf.bpm;
             } catch (Exception e) {
                 errors.append("« ").append(name).append(" » : ").append(e.getMessage()).append("\n");
@@ -3055,21 +3445,19 @@ public class MainActivity extends Activity
         nnRow.addView(nnSp);
         box.addView(nnRow);
 
-        // --- vélocités
-        box.addView(sectionTitle(t("Vélocités")));
+        // --- vélocité des nouvelles notes (chaque note a ensuite la sienne : appui long + glisser)
+        box.addView(sectionTitle(t("Vélocité")));
         LinearLayout velRow = new LinearLayout(this);
         velRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView vl = new TextView(this);
-        vl.setText(t("Normale"));
+        vl.setText(t("Notes ajoutées (1–127)"));
         velRow.addView(vl);
         final EditText velEd = numberField(0);
         velRow.addView(velEd, new LinearLayout.LayoutParams(dp(70), LinearLayout.LayoutParams.WRAP_CONTENT));
-        TextView al = new TextView(this);
-        al.setText(t("     Accent (appui long)"));
-        velRow.addView(al);
-        final EditText accEd = numberField(0);
-        velRow.addView(accEd, new LinearLayout.LayoutParams(dp(70), LinearLayout.LayoutParams.WRAP_CONTENT));
+        TextView vh = new TextView(this);
+        vh.setText(t("Pour changer celle d'une note : appui long sur la case, puis glisse vers le haut ou le bas."));
         box.addView(velRow);
+        box.addView(vh);
 
         // --- kits
         box.addView(sectionTitle(t("Footswitch MIDI (réglages enregistrés dans le morceau)")));
@@ -3092,7 +3480,6 @@ public class MainActivity extends Activity
                 setNoteChoices(noteSp[i], k.name, k.notes[i]);
             }
             velEd.setText(String.valueOf(k.velocity));
-            accEd.setText(String.valueOf(k.accentVelocity));
             kitName.setText(k.name);
             refillSamples[0].run();
         };
@@ -3105,7 +3492,6 @@ public class MainActivity extends Activity
                 k.notes[i] = noteOf(noteSp[i], k.notes[i]);
             }
             k.velocity = parse(velEd, k.velocity, 1, 127);
-            k.accentVelocity = parse(accEd, k.accentVelocity, 1, 127);
             String kn = Storage.cleanName(kitName.getText().toString());
             if (!kn.isEmpty()) k.name = kn;
         };
@@ -3142,7 +3528,6 @@ public class MainActivity extends Activity
                             k.name = loaded.name;
                             k.channel = loaded.channel;
                             k.velocity = loaded.velocity;
-                            k.accentVelocity = loaded.accentVelocity;
                             k.names = loaded.names;
                             k.notes = loaded.notes;
                             fill.run();

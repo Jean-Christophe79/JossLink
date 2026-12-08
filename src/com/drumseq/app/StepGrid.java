@@ -19,7 +19,7 @@ import java.util.Map;
 /**
  * Grille 6 x 16 (une page de 16 pas), dessinée à la main.
  *  - tap : allume / éteint un pas ; glisser lentement : peint plusieurs pas
- *  - appui long : accent
+ *  - appui long puis glisser vers le haut / le bas : vélocité de la note (1 à 127)
  *  - glissement rapide horizontal : page de 16 pas suivante / précédente
  *  - onglets en bas : accès direct à une page
  *  - nom d'instrument : tap = écoute, glisser gauche/droite = niveau
@@ -48,6 +48,28 @@ public class StepGrid extends View {
     /** Lignes visibles à la fois : 3 pages d'instruments (1–6, 7–12, 13–18). */
     static final int VIS = 6;
     private int rowBase;
+    /** Ordre d'affichage : ligne affichée n° d → instrument order[d] (les instruments qui jouent d'abord). */
+    private int[] order = identity();
+    /** Instruments qui ne jouent pas dans le morceau : nom grisé. */
+    private boolean[] faded = new boolean[Pattern.ROWS];
+
+    private static int[] identity() {
+        int[] o = new int[Pattern.ROWS];
+        for (int i = 0; i < o.length; i++) o[i] = i;
+        return o;
+    }
+
+    /**
+     * Ordre des instruments à l'écran (null = ordre normal) et ceux à griser (null = aucun).
+     * Ne change que l'affichage : chaque instrument garde ses notes, sa note MIDI et son son.
+     */
+    public void setRowOrder(int[] o, boolean[] f) {
+        int[] n = o != null && o.length == Pattern.ROWS ? o : identity();
+        if (!java.util.Arrays.equals(n, order)) rowBase = 0; // nouvel ordre : on repart de la 1re page
+        order = n;
+        faded = f != null && f.length == Pattern.ROWS ? f : new boolean[Pattern.ROWS];
+        invalidate();
+    }
 
     private Pattern pattern;
     private String[] labels = new String[0];
@@ -86,6 +108,11 @@ public class StepGrid extends View {
     private int downRow = -1, downStep = -1, lastRow = -1, lastStep = -1;
     private int paintValue;
     private boolean longFired;
+    /** Vélocité des notes ajoutées (réglage « Vélocité » du kit). */
+    private int defaultVel = Pattern.DEFAULT_VEL;
+    /** Réglage de la vélocité d'une case en cours (après un appui long) : case, vélocité au départ. */
+    private int velRow = -1, velStep = -1, velStart;
+    private float velY;
     /** Valeurs d'origine des cases modifiées pendant le geste (pour annuler si c'était un swipe). */
     private final Map<Integer, Integer> changes = new LinkedHashMap<>();
     private int labelRow = -1, startLevel;
@@ -111,8 +138,15 @@ public class StepGrid extends View {
         @Override
         public void run() {
             if (touch != T_CELLS || downRow < 0 || pattern == null) return;
+            // le tap avait peut-être éteint la case : on la rallume avec sa vélocité d'avant
+            Integer before = changes.get(downRow * Pattern.MAX_STEPS + downStep);
             record(downRow, downStep);
-            pattern.cells[downRow][downStep] = 2;
+            int v = before != null && before > 0 ? before : defaultVel;
+            pattern.cells[downRow][downStep] = Pattern.vel(v);
+            velRow = downRow;
+            velStep = downStep;
+            velStart = pattern.cells[downRow][downStep];
+            velY = downY;
             longFired = true;
             performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
             invalidate();
@@ -146,6 +180,8 @@ public class StepGrid extends View {
     }
 
     private int[] lv() { return levels != null ? levels : pattern.levels; }
+
+    public void setDefaultVelocity(int v) { defaultVel = Pattern.vel(v); }
 
     public void setLabels(String[] l) {
         labels = l;
@@ -218,7 +254,7 @@ public class StepGrid extends View {
         c.drawColor(BG);
         if (pattern == null) return;
 
-        for (int r = rowBase; r < rowBase + VIS; r++) drawLabel(c, r);
+        for (int d = rowBase; d < rowBase + VIS; d++) drawLabel(c, d);
 
         c.save();
         c.clipRect(labelW, 0, getWidth(), getHeight() - tabH);
@@ -247,8 +283,9 @@ public class StepGrid extends View {
         drawTabs(c);
     }
 
-    private void drawLabel(Canvas c, int r) {
-        float y = (r - rowBase) * cellH;
+    private void drawLabel(Canvas c, int d) {
+        int r = order[d];
+        float y = (d - rowBase) * cellH;
         int color = ROW_COLORS[r % ROW_COLORS.length];
         int level = lv()[r];
         rect.set(0, y + gap / 2, labelW - gap, y + cellH - gap / 2);
@@ -274,7 +311,10 @@ public class StepGrid extends View {
         String pct = (level > 0 ? "+" : "") + level + " dB";
         float pctW = showPct ? small.measureText(pct) + 6 * density : 0;
         String label = r < labels.length ? labels[r] : "";
+        int tc = text.getColor();
+        if (faded[r] && !hasNotes(r)) text.setColor(0xFF6E6A63); // ne joue pas dans ce morceau (dégrisé dès une note)
         c.drawText(fitText(label, rect.width() - 14 * density - pctW), 10 * density, ty, text);
+        text.setColor(tc);
         if (showPct) {
             c.drawText(pct, rect.right - 6 * density - small.measureText(pct), ty, small);
         }
@@ -282,8 +322,9 @@ public class StepGrid extends View {
 
     private void drawPage(Canvas c, int pg, float dx) {
         if (pg < 0 || pg >= pattern.pages()) return;
-        for (int r = rowBase; r < rowBase + VIS; r++) {
-            float y = (r - rowBase) * cellH;
+        for (int d = rowBase; d < rowBase + VIS; d++) {
+            int r = order[d];
+            float y = (d - rowBase) * cellH;
             int rowColor = ROW_COLORS[r % ROW_COLORS.length];
             for (int s = 0; s < Pattern.PAGE; s++) {
                 int step = pg * Pattern.PAGE + s;
@@ -298,22 +339,35 @@ public class StepGrid extends View {
                 boolean head = step == playStep;
                 int color;
                 if (v > 0) {
-                    color = v == 1 ? darken(rowColor) : rowColor;
-                    if (head) color = Color.WHITE;
-                } else {
-                    color = head ? PLAYHEAD : ((s / 4) % 2 == 0 ? OFF_A : OFF_B);
+                    // la note : fond foncé, et la couleur monte du bas selon la vélocité
+                    fill.setColor(head ? 0xFFBDBDBD : darken(darken(rowColor)));
+                    c.drawRoundRect(rect, radius, radius, fill);
+                    float top = rect.bottom - rect.height() * Pattern.vel(v) / 127f;
+                    c.save();
+                    c.clipRect(rect.left, top, rect.right, rect.bottom);
+                    fill.setColor(head ? Color.WHITE : rowColor);
+                    c.drawRoundRect(rect, radius, radius, fill);
+                    c.restore();
+                    if (r == velRow && step == velStep) { // réglage en cours : la valeur
+                        Paint.FontMetrics fm = text.getFontMetrics();
+                        fill.setColor(0xCC000000);
+                        float w = text.measureText("127") + 8 * density;
+                        float h = fm.descent - fm.ascent + 4 * density;
+                        c.drawRoundRect(rect.centerX() - w / 2, rect.centerY() - h / 2,
+                                rect.centerX() + w / 2, rect.centerY() + h / 2, radius, radius, fill);
+                        int old = text.getColor();
+                        Paint.Align al = text.getTextAlign();
+                        text.setColor(Color.WHITE);
+                        text.setTextAlign(Paint.Align.CENTER);
+                        c.drawText(String.valueOf(v), rect.centerX(), rect.centerY() - (fm.ascent + fm.descent) / 2, text);
+                        text.setColor(old);
+                        text.setTextAlign(al);
+                    }
+                    continue;
                 }
+                color = head ? PLAYHEAD : ((s / 4) % 2 == 0 ? OFF_A : OFF_B);
                 fill.setColor(color);
                 c.drawRoundRect(rect, radius, radius, fill);
-                if (v == 2) {
-                    fill.setColor(head ? 0xFF000000 : Color.WHITE);
-                    float cx = rect.centerX(), cy = rect.centerY();
-                    float d = Math.min(rect.width(), rect.height()) * 0.18f;
-                    c.save();
-                    c.rotate(45, cx, cy);
-                    c.drawRect(cx - d, cy - d, cx + d, cy + d, fill);
-                    c.restore();
-                }
             }
         }
     }
@@ -358,10 +412,16 @@ public class StepGrid extends View {
     }
 
     private boolean otherBankHasNotes() {
-        for (int r = 0; r < Pattern.ROWS; r++) {
-            if (r >= rowBase && r < rowBase + VIS) continue;
+        for (int d = 0; d < Pattern.ROWS; d++) {
+            if (d >= rowBase && d < rowBase + VIS) continue;
+            int r = order[d];
             for (int st = 0; st < pattern.length; st++) if (pattern.cells[r][st] != 0) return true;
         }
+        return false;
+    }
+
+    private boolean hasNotes(int r) {
+        for (int st = 0; st < pattern.length && st < pattern.cells[r].length; st++) if (pattern.cells[r][st] != 0) return true;
         return false;
     }
 
@@ -403,7 +463,8 @@ public class StepGrid extends View {
         if (pattern == null) return false;
         float x = e.getX(), y = e.getY();
         int vr = (int) Math.floor(y / cellH);
-        int row = rowBase + vr;
+        int disp = rowBase + vr;
+        int row = disp >= 0 && disp < Pattern.ROWS ? order[disp] : disp;
         int col = x < labelW ? -1 : (int) ((x - labelW) / cellW);
         boolean inGrid = y < getHeight() - tabH && vr >= 0 && vr < VIS
                 && col >= 0 && col < Pattern.PAGE;
@@ -448,7 +509,7 @@ public class StepGrid extends View {
                 downRow = lastRow = row;
                 downStep = lastStep = step;
                 longFired = false;
-                paintValue = pattern.cells[row][step] == 0 ? 1 : 0;
+                paintValue = pattern.cells[row][step] == 0 ? defaultVel : 0;
                 record(row, step);
                 pattern.cells[row][step] = paintValue;
                 postDelayed(longPress, 450);
@@ -479,6 +540,16 @@ public class StepGrid extends View {
                     }
                     return true;
                 }
+                if (touch == T_CELLS && velRow >= 0) {
+                    // vers le haut = plus fort : 127 crans sur ~3 hauteurs de case
+                    int nv = Pattern.vel(Math.round(velStart + (velY - y) / (3 * cellH) * 127));
+                    if (nv != pattern.cells[velRow][velStep]) {
+                        pattern.cells[velRow][velStep] = nv;
+                        invalidate();
+                        if (listener != null) listener.onPatternEdited();
+                    }
+                    return true;
+                }
                 if (touch != T_CELLS || longFired || !inGrid) return true;
                 int step = page * Pattern.PAGE + col;
                 if (step >= pattern.length) return true;
@@ -489,7 +560,7 @@ public class StepGrid extends View {
                     int cur = pattern.cells[row][step];
                     record(row, step);
                     if (paintValue == 0) pattern.cells[row][step] = 0;
-                    else if (cur == 0) pattern.cells[row][step] = 1;
+                    else if (cur == 0) pattern.cells[row][step] = paintValue;
                     invalidate();
                     if (listener != null) listener.onPatternEdited();
                 }
@@ -522,6 +593,7 @@ public class StepGrid extends View {
                 }
                 touch = T_NONE;
                 labelRow = -1;
+                velRow = velStep = -1;
                 downRow = downStep = lastRow = lastStep = -1;
                 changes.clear();
                 invalidate();

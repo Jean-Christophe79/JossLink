@@ -28,10 +28,12 @@ virtual
 Inside the app (not visible from the phone)
 This phone does not support MIDI.
 ◀ Back\nto Song
+Grid
 Song · seq.
 MIDI: %s · channel %d
-MIDI: no interface
 MIDI not available
+MIDI: connecting…
+MIDI: no interface
 Internal sounds
  + internal sounds
  + samples
@@ -82,6 +84,8 @@ Sequence %d
 new sequence
 edit the sequence
 Loading error: 
+Start: beginning of the song
+Start: bar %d (%s) — tap left of the ruler to go back to the beginning
 add a block
 replace a block
 Double-tap: delete the block · long press: move it (or menu)
@@ -123,9 +127,48 @@ A pattern…
 Import MIDI files (one sequence per file)…
 Setlists (live)…
 Import an Ableton project (.als)…
+Manage files (delete…)
 Import a MIDI file into the pattern…
 Load
 The song already has %d sequences
+Setlists (%d)
+Songs (%d)
+Patterns (%d)
+Sounds (%d)
+Manage files
+Close
+Manage setlists
+Back
+No setlist.
+Delete the setlist only (songs are kept)
+Delete the setlist, its songs and their sounds…
+Delete the setlist “%s”? Its songs stay in Songs.
+“%s” deleted
+Checking files…
+Permanently delete the setlist “%s”, %d song(s) and %d sound(s)?
+%d song(s) are kept: they are also in another setlist.
+Sounds still used by other songs, patterns or kits are kept.
+A file could not be read: no sound is deleted, to be safe.
+Setlist deleted: %d song(s) and %d sound(s) removed
+Manage songs
+Manage patterns
+Delete this folder…
+No song.
+No pattern.
+Permanently delete the song “%s”? It will also be removed from setlists.
+Permanently delete the pattern “%s”?
+“%s” deleted
+Could not delete
+Permanently delete the folder “%s” and its %d song(s)? They will also be removed from setlists. Sounds are kept (Sounds → delete unused sounds).
+Permanently delete the folder “%s” and its %d pattern(s)?
+%d file(s) deleted
+unused
+No sound.
+“%s” is used by a song, a pattern or a kit: it will no longer play. Delete anyway?
+Permanently delete “%s”?
+Delete unused (%d)…
+Permanently delete %d sound(s) that no song, pattern or kit uses any more?
+%d sound(s) deleted
 Load a song
 Load a pattern
 New song
@@ -145,7 +188,6 @@ Setlist %d/%d
 “%s” not found
 Setlist “%s”
 Next: %s
-Close
 Manage…
 Leave setlist
 Tap = next song · long press = start now
@@ -276,9 +318,9 @@ played by the phone
 Note names: 
 Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
-Velocities
-Normal
-     Accent (long press)
+Velocity
+New notes (1–127)
+To change a note's velocity: long press its cell, then slide up or down.
 MIDI footswitch (settings saved in the song)
 Set up the footswitch…
 Assignment kits (switch drum machine)

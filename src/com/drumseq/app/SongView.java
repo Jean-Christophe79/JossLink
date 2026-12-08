@@ -32,6 +32,8 @@ public class SongView extends View {
         void onSequenceLabelTap(int row);
         /** entry = n° du bloc touché, ou -1 si on a touché après la fin. */
         void onTimelineTap(int row, int entry);
+        /** Tap sur la règle des temps : nouveau point de départ de la lecture (en pas, 0 = début). */
+        void onStartChanged(int step);
         /** Simple tap sur un bloc (sélection, aucune modification). */
         void onBlockTap(int entry);
         void onBlockDoubleTap(int entry);
@@ -63,6 +65,12 @@ public class SongView extends View {
             0xFF6C86A3, 0xFF6F9A8C, 0xFFD9772E, 0xFF9C8AA8, 0xFF9AA36B, 0xFFB5644E
     };
     static final int VISIBLE = 6;
+
+    /** Couleur du point de départ choisi sur la règle. */
+    static final int START_COLOR = 0xFF8DB05A;
+
+    /** Une mesure en 4/4 : 16 pas (doubles croches). */
+    static final int BAR = 16;
 
     static int seqColor(int i) { return PALETTE[i % PALETTE.length]; }
 
@@ -250,6 +258,7 @@ public class SongView extends View {
     public void setListener(Listener l) { listener = l; }
 
     public void setSong(Song s) {
+        if (s != song) startStep = 0; // autre morceau : départ au début
         song = s;
         scrollX = 0;
         scrollY = 0;
@@ -278,9 +287,19 @@ public class SongView extends View {
         }
     }
 
-    /** Revient au début du morceau (affichage). */
+    /** Point de départ de la lecture (en pas depuis le début), choisi en touchant la règle des temps. */
+    private int startStep;
+
+    public int startStep() { return startStep; }
+
+    public void setStartStep(int s) {
+        startStep = Math.max(0, s);
+        invalidate();
+    }
+
+    /** Revient au point de départ (le début, ou le repère posé sur la règle). */
     public void rewind() {
-        scrollX = 0;
+        scrollX = startStep > 0 && gridW > 0 ? clampScroll(startStep * pps - gridW * 0.2f) : 0;
         invalidate();
     }
 
@@ -460,6 +479,12 @@ public class SongView extends View {
         for (int r = 0; r < n; r++) {
             float ty = r * rowH + rowH / 2 - (sfm.ascent + sfm.descent) / 2;
             c.drawText("+", x + 10 * density, ty, small);
+        }
+        // point de départ choisi sur la règle (à l'arrêt)
+        if (playGlobal < 0 && startStep > 0) {
+            float px = labelW + (float) (startStep * pps) - scrollX;
+            fill.setColor(START_COLOR);
+            c.drawRect(px - density, scrollY, px + density, scrollY + seqBottom(), fill);
         }
         // tête de lecture
         if (playGlobal >= 0) {
@@ -700,6 +725,29 @@ public class SongView extends View {
             if (x < labelW - 60 * density || x > w) continue;
             c.drawRect(x, top + gap, x + density, top + rulerH * 0.4f, fill);
             c.drawText(Song.time(s), x + 4 * density, ty + rulerH * 0.12f, small);
+        }
+        // repères de mesure (4/4 : 16 pas), en bas de la règle ; toutes les 4 mesures si trop serrés
+        float barPx = (float) (BAR * pps);
+        int every4 = barPx >= 6 * density ? 1 : 4;
+        fill.setColor(0xFF4A4740);
+        int lastBar = (int) ((scrollX + gridW) / barPx) + 1;
+        for (int b = Math.max(0, (int) (scrollX / barPx) - 1); b <= lastBar; b++) {
+            if (b % every4 != 0) continue;
+            float x = labelW + b * barPx - scrollX;
+            float hh = b % (4 * every4) == 0 ? rulerH * 0.3f : rulerH * 0.18f;
+            c.drawRect(x, h - hh, x + density, h, fill);
+        }
+        // point de départ : triangle vert sur la règle
+        if (startStep > 0) {
+            float sx = labelW + (float) (startStep * pps) - scrollX;
+            fill.setColor(START_COLOR);
+            android.graphics.Path tri = new android.graphics.Path();
+            tri.moveTo(sx - 7 * density, top + gap);
+            tri.lineTo(sx + 7 * density, top + gap);
+            tri.lineTo(sx, top + gap + 11 * density);
+            tri.close();
+            c.drawPath(tri, fill);
+            c.drawRect(sx - density, top + gap, sx + density, h, fill);
         }
         // fin du morceau
         float ex = labelW + (float) (song.totalSteps() * pps) - scrollX;
@@ -959,6 +1007,16 @@ public class SongView extends View {
                         }
                     }
                     invalidate();
+                    return true;
+                }
+                if (downY >= seqBottom() + laneH) { // règle des temps : point de départ (calé sur la mesure)
+                    int end = Sequencer.songEnd(song);
+                    int st = downX < labelW ? 0
+                            : Math.max(0, Math.round((downX - labelW + scrollX) / pps / BAR) * BAR);
+                    if (st >= end) st = 0;
+                    startStep = st;
+                    invalidate();
+                    listener.onStartChanged(st);
                     return true;
                 }
                 if (downY >= seqBottom()) return true;

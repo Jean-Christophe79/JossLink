@@ -28,10 +28,12 @@ virtualski
 Interno-chan del app (invisible-nyet desde el telefonski)
 Este telefonski no parla MIDI. Gomen-nasai.
 ◀ Nazad-modoru\nal Songu
+Grillu-desu
 Songu · sek.
 MIDI: %s · kanalo %d
-MIDI: nada interfaz
 MIDI nyet disponible
+MIDI: konnektando…
+MIDI: nada interfaz
 Sonidos interno-chan
  + sonidos interno-chan
  + samplu
@@ -82,6 +84,8 @@ Sekuencia %d
 nuevo sekuensu-chan
 modifikatu la sekuensu
 Error de cargamento-shita: 
+Départ: komienzo del songu-desu
+Départ: mesura-desu %d (%s) — tappu a la izquierda de la reglu = retour al komienzo, ja!
 plus un bloku-desu
 kambiatu un bloku
 Doublu-tapu: kaputto bloku · lang-pressu: moovu (o menu), sugoi
@@ -123,9 +127,48 @@ Un patterno…
 Importa MIDI-fails (una sekuencia por fail)…
 Setlistu (live-desu)…
 Importa un projekto Ableton (.als)…
+Gestionar los fichieros (borrar…)-desu
 Importa un MIDI-fail en el patterno…
 Cargo-load
 El songu tiene ya %d sekuencias, basta!
+Setlistos (%d)
+Morcellos (%d)
+Patternos (%d)
+Sonos (%d)
+Gestionar los fichieros
+Fertig-owari
+Gestionar los setlistos
+Retorno-desu
+Nada de setlisto.
+Borrar solo el setlisto (los morcellos restan)
+Borrar el setlisto, sus morcellos y sus sonos…
+¿Borrar el setlisto « %s »? Sus morcellos restan en Morcellos.
+« %s » borrado-desu
+Analysando los fichieros…
+¿Borrar para siempre el setlisto « %s », %d morcello(s) y %d sono(s)?
+%d morcello(s) restan: son tambien en otro setlisto.
+Los sonos todavia usados por otros morcellos, patternos o kits restan.
+Un fichiero no se pudo leer: nada de sono borrado, por securidad-desu.
+Setlisto borrado: %d morcello(s) y %d sono(s) effaçados
+Gestionar los morcellos
+Gestionar los patternos
+Borrar este dossiero…
+Nada de morcello.
+Nada de patterno.
+¿Borrar para siempre el morcello « %s »? Sera retirado de los setlistos tambien.
+¿Borrar para siempre el patterno « %s »?
+« %s » borrado-desu
+Borrar impossiblo
+¿Borrar para siempre el dossiero « %s » y sus %d morcello(s)? Seran retirados de los setlistos tambien. Los sonos restan (Sonos → borrar los inutilisados).
+¿Borrar para siempre el dossiero « %s » y sus %d patterno(s)?
+%d fichiero(s) borrado(s)
+inutilisado
+Nada de sono.
+« %s » es usado por un morcello, un patterno o un kit: no sonara mas. ¿Borrar quand mismo?
+¿Borrar para siempre « %s »?
+Borrar los inutilisados (%d)…
+¿Borrar para siempre %d sono(s) que ningun morcello, patterno o kit usa mas?
+%d sono(s) borrado(s)
 Cargo un songu
 Cargo un patterno
 Nuevo songu
@@ -145,7 +188,6 @@ Setlistu %d/%d
 « %s » nyet trovado
 Setlistu « %s »
 Después-ato: %s
-Fertig-owari
 Gestiona…
 Sortir de la setlistu
 Tappa = songu siguiente · lang-pressu = lanza ima!
@@ -277,8 +319,8 @@ Nomo de las notas-desu:
 Roland-san (36 = C2, 60 = C4)
 Ableton-san (36 = C1, 60 = C3)
 Velocitas
-Normalski
-     Akzento!! (lang-pressu)
+Notas nuevas (1–127)
+Por changar la de una nota: lang-pressu en la kasa, puis glissando arriba o abajo-desu.
 Piedoswitch MIDI (réglagos salvados en el songu)
 Règle el piedoswitch…
 Kitto de affectation (cambiar de boom-kasten)

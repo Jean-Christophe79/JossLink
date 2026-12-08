@@ -296,6 +296,23 @@ public class Storage {
         return store.deleteDir(d);
     }
 
+    /**
+     * Supprime un dossier et tout ce qu'il contient (sous-dossiers compris).
+     * Renvoie les fichiers supprimés (chemins relatifs à kind, sans « .json »).
+     */
+    public List<String> deleteTree(String kind, String folder) {
+        List<String> out = new java.util.ArrayList<>();
+        for (String d : listDirs(kind, folder)) out.addAll(deleteTree(kind, folder + "/" + d));
+        for (String n : listNames(kind, folder)) {
+            String r = rel(folder, n);
+            if (delete(kind, r)) out.add(r);
+        }
+        deleteDir(kind, folder);
+        return out;
+    }
+
+    public boolean deleteSound(String name) { return store.delete(SOUNDS + "/" + name); }
+
     // ---- morceaux ----
 
     public List<String> listSongs() { return listAll(SONGS); }

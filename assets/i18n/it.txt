@@ -90,17 +90,23 @@ Questo telefono non supporta il MIDI.
 ◀ Retour\nau Song
 ◀ Torna\nal Song
 
+Grille
+Griglia
+
 Song · séq.
 Song · seq.
 
 MIDI : %s · canal %d
 MIDI: %s · canale %d
 
-MIDI : aucune interface
-MIDI: nessuna interfaccia
-
 MIDI non disponible
 MIDI non disponibile
+
+MIDI : connexion…
+MIDI: connessione…
+
+MIDI : aucune interface
+MIDI: nessuna interfaccia
 
 Sons internes
 Suoni interni
@@ -252,6 +258,12 @@ modificare la sequenza
 Erreur de chargement : 
 Errore di caricamento: 
 
+Départ : début du morceau
+Partenza: inizio del brano
+
+Départ : mesure %d (%s) — touche à gauche de la règle pour revenir au début
+Partenza: battuta %d (%s) — tocca a sinistra del righello per tornare all'inizio
+
 ajouter un bloc
 aggiungere un blocco
 
@@ -375,6 +387,9 @@ Setlist (live)…
 Importer un projet Ableton (.als)…
 Importa un progetto Ableton (.als)…
 
+Gérer les fichiers (supprimer…)
+Gestisci file (elimina…)
+
 Importer un fichier MIDI dans le pattern…
 Importa un file MIDI nel pattern…
 
@@ -383,6 +398,120 @@ Carica
 
 Le morceau a déjà %d séquences
 La canzone ha già %d sequenze
+
+Setlists (%d)
+Setlist (%d)
+
+Morceaux (%d)
+Brani (%d)
+
+Patterns (%d)
+Pattern (%d)
+
+Sons (%d)
+Suoni (%d)
+
+Gérer les fichiers
+Gestisci file
+
+Fermer
+Chiudi
+
+Gérer les setlists
+Gestisci setlist
+
+Retour
+Indietro
+
+Aucune setlist.
+Nessuna setlist.
+
+Supprimer la setlist seulement (les morceaux restent)
+Elimina solo la setlist (i brani restano)
+
+Supprimer la setlist, ses morceaux et leurs sons…
+Elimina la setlist, i suoi brani e i loro suoni…
+
+Supprimer la setlist « %s » ? Ses morceaux restent dans Morceaux.
+Eliminare la setlist «%s»? I brani restano in Brani.
+
+« %s » supprimée
+«%s» eliminata
+
+Analyse des fichiers…
+Analisi dei file…
+
+Supprimer définitivement la setlist « %s », %d morceau(x) et %d son(s) ?
+Eliminare definitivamente la setlist «%s», %d brano/i e %d suono/i?
+
+%d morceau(x) sont gardés : ils sont aussi dans une autre setlist.
+%d brano/i vengono tenuti: sono anche in un'altra setlist.
+
+Les sons encore utilisés par d'autres morceaux, patterns ou kits sont gardés.
+I suoni ancora usati da altri brani, pattern o kit vengono tenuti.
+
+Un fichier n'a pas pu être lu : aucun son n'est supprimé, par sécurité.
+Un file non è stato letto: per sicurezza nessun suono viene eliminato.
+
+Setlist supprimée : %d morceau(x) et %d son(s) effacés
+Setlist eliminata: %d brano/i e %d suono/i rimossi
+
+Gérer les morceaux
+Gestisci brani
+
+Gérer les patterns
+Gestisci pattern
+
+Supprimer ce dossier…
+Elimina questa cartella…
+
+Aucun morceau.
+Nessun brano.
+
+Aucun pattern.
+Nessun pattern.
+
+Supprimer définitivement le morceau « %s » ? Il sera aussi retiré des setlists.
+Eliminare definitivamente il brano «%s»? Verrà tolto anche dalle setlist.
+
+Supprimer définitivement le pattern « %s » ?
+Eliminare definitivamente il pattern «%s»?
+
+« %s » supprimé
+«%s» eliminato
+
+Suppression impossible
+Impossibile eliminare
+
+Supprimer définitivement le dossier « %s » et ses %d morceau(x) ? Ils seront aussi retirés des setlists. Les sons restent (Sons → supprimer les sons inutilisés).
+Eliminare definitivamente la cartella «%s» e i suoi %d brano/i? Verranno tolti anche dalle setlist. I suoni restano (Suoni → elimina quelli inutilizzati).
+
+Supprimer définitivement le dossier « %s » et ses %d pattern(s) ?
+Eliminare definitivamente la cartella «%s» e i suoi %d pattern?
+
+%d fichier(s) supprimé(s)
+%d file eliminati
+
+inutilisé
+inutilizzato
+
+Aucun son.
+Nessun suono.
+
+« %s » est utilisé par un morceau, un pattern ou un kit : il ne sera plus joué. Supprimer quand même ?
+«%s» è usato da un brano, un pattern o un kit: non verrà più suonato. Eliminare comunque?
+
+Supprimer définitivement « %s » ?
+Eliminare definitivamente «%s»?
+
+Supprimer les inutilisés (%d)…
+Elimina inutilizzati (%d)…
+
+Supprimer définitivement %d son(s) que plus aucun morceau, pattern ou kit n'utilise ?
+Eliminare definitivamente %d suono/i che nessun brano, pattern o kit usa più?
+
+%d son(s) supprimé(s)
+%d suono/i eliminati
 
 Charger un morceau
 Carica una canzone
@@ -440,9 +569,6 @@ Setlist «%s»
 
 Ensuite : %s
 Poi: %s
-
-Fermer
-Chiudi
 
 Gérer…
 Gestisci…
@@ -834,14 +960,14 @@ Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
 Ableton (36 = C1, 60 = C3)
 
-Vélocités
+Vélocité
 Velocity
 
-Normale
-Normale
+Notes ajoutées (1–127)
+Note aggiunte (1–127)
 
-     Accent (appui long)
-     Accento (pressione lunga)
+Pour changer celle d'une note : appui long sur la case, puis glisse vers le haut ou le bas.
+Per cambiare quella di una nota: pressione lunga sulla casella, poi scorri su o giù.
 
 Footswitch MIDI (réglages enregistrés dans le morceau)
 Pedaliera MIDI (impostazioni salvate nella canzone)

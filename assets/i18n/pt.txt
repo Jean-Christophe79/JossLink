@@ -90,17 +90,23 @@ Este telefone não suporta MIDI.
 ◀ Retour\nau Song
 ◀ Voltar\nao Song
 
+Grille
+Grelha
+
 Song · séq.
 Song · seq.
 
 MIDI : %s · canal %d
 MIDI: %s · canal %d
 
-MIDI : aucune interface
-MIDI: nenhuma interface
-
 MIDI non disponible
 MIDI indisponível
+
+MIDI : connexion…
+MIDI: a ligar…
+
+MIDI : aucune interface
+MIDI: nenhuma interface
 
 Sons internes
 Sons internos
@@ -252,6 +258,12 @@ alterar a sequência
 Erreur de chargement : 
 Erro ao carregar: 
 
+Départ : début du morceau
+Início: começo da música
+
+Départ : mesure %d (%s) — touche à gauche de la règle pour revenir au début
+Início: compasso %d (%s) — toca à esquerda da régua para voltar ao começo
+
 ajouter un bloc
 adicionar um bloco
 
@@ -375,6 +387,9 @@ Setlists (ao vivo)…
 Importer un projet Ableton (.als)…
 Importar um projeto do Ableton (.als)…
 
+Gérer les fichiers (supprimer…)
+Gerir ficheiros (apagar…)
+
 Importer un fichier MIDI dans le pattern…
 Importar um arquivo MIDI no padrão…
 
@@ -383,6 +398,120 @@ Carregar
 
 Le morceau a déjà %d séquences
 A música já tem %d sequências
+
+Setlists (%d)
+Setlists (%d)
+
+Morceaux (%d)
+Músicas (%d)
+
+Patterns (%d)
+Padrões (%d)
+
+Sons (%d)
+Sons (%d)
+
+Gérer les fichiers
+Gerir ficheiros
+
+Fermer
+Fechar
+
+Gérer les setlists
+Gerir setlists
+
+Retour
+Voltar
+
+Aucune setlist.
+Nenhuma setlist.
+
+Supprimer la setlist seulement (les morceaux restent)
+Apagar só a setlist (as músicas ficam)
+
+Supprimer la setlist, ses morceaux et leurs sons…
+Apagar a setlist, as músicas e os sons…
+
+Supprimer la setlist « %s » ? Ses morceaux restent dans Morceaux.
+Apagar a setlist «%s»? As músicas ficam em Músicas.
+
+« %s » supprimée
+«%s» apagada
+
+Analyse des fichiers…
+A analisar ficheiros…
+
+Supprimer définitivement la setlist « %s », %d morceau(x) et %d son(s) ?
+Apagar definitivamente a setlist «%s», %d música(s) e %d som(ns)?
+
+%d morceau(x) sont gardés : ils sont aussi dans une autre setlist.
+%d música(s) ficam: também estão noutra setlist.
+
+Les sons encore utilisés par d'autres morceaux, patterns ou kits sont gardés.
+Os sons ainda usados por outras músicas, padrões ou kits ficam.
+
+Un fichier n'a pas pu être lu : aucun son n'est supprimé, par sécurité.
+Não foi possível ler um ficheiro: por segurança, nenhum som é apagado.
+
+Setlist supprimée : %d morceau(x) et %d son(s) effacés
+Setlist apagada: %d música(s) e %d som(ns) removidos
+
+Gérer les morceaux
+Gerir músicas
+
+Gérer les patterns
+Gerir padrões
+
+Supprimer ce dossier…
+Apagar esta pasta…
+
+Aucun morceau.
+Nenhuma música.
+
+Aucun pattern.
+Nenhum padrão.
+
+Supprimer définitivement le morceau « %s » ? Il sera aussi retiré des setlists.
+Apagar definitivamente a música «%s»? Também será retirada das setlists.
+
+Supprimer définitivement le pattern « %s » ?
+Apagar definitivamente o padrão «%s»?
+
+« %s » supprimé
+«%s» apagado
+
+Suppression impossible
+Não foi possível apagar
+
+Supprimer définitivement le dossier « %s » et ses %d morceau(x) ? Ils seront aussi retirés des setlists. Les sons restent (Sons → supprimer les sons inutilisés).
+Apagar definitivamente a pasta «%s» e as suas %d música(s)? Também serão retiradas das setlists. Os sons ficam (Sons → apagar os não usados).
+
+Supprimer définitivement le dossier « %s » et ses %d pattern(s) ?
+Apagar definitivamente a pasta «%s» e os seus %d padrão(ões)?
+
+%d fichier(s) supprimé(s)
+%d ficheiro(s) apagado(s)
+
+inutilisé
+não usado
+
+Aucun son.
+Nenhum som.
+
+« %s » est utilisé par un morceau, un pattern ou un kit : il ne sera plus joué. Supprimer quand même ?
+«%s» é usado por uma música, um padrão ou um kit: deixará de tocar. Apagar mesmo assim?
+
+Supprimer définitivement « %s » ?
+Apagar definitivamente «%s»?
+
+Supprimer les inutilisés (%d)…
+Apagar não usados (%d)…
+
+Supprimer définitivement %d son(s) que plus aucun morceau, pattern ou kit n'utilise ?
+Apagar definitivamente %d som(ns) que nenhuma música, padrão ou kit usa?
+
+%d son(s) supprimé(s)
+%d som(ns) apagado(s)
 
 Charger un morceau
 Carregar uma música
@@ -440,9 +569,6 @@ Setlist “%s”
 
 Ensuite : %s
 Depois: %s
-
-Fermer
-Fechar
 
 Gérer…
 Gerenciar…
@@ -834,14 +960,14 @@ Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
 Ableton (36 = C1, 60 = C3)
 
-Vélocités
-Velocities
+Vélocité
+Velocity
 
-Normale
-Normal
+Notes ajoutées (1–127)
+Notas adicionadas (1–127)
 
-     Accent (appui long)
-     Acento (toque longo)
+Pour changer celle d'une note : appui long sur la case, puis glisse vers le haut ou le bas.
+Para mudar a de uma nota: toque longo na casa e deslize para cima ou para baixo.
 
 Footswitch MIDI (réglages enregistrés dans le morceau)
 Pedaleira MIDI (ajustes salvos na música)

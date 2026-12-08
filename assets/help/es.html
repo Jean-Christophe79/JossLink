@@ -18,7 +18,7 @@
 <h2 id="grid">Cuadrícula (patrón / secuencia)</h2>
 <ul>
 <li><b>Toque</b> en una casilla: nota sí / no.</li>
-<li><b>Pulsación larga</b> en una casilla: <b>acento</b> (velocidad de acento, 127 por defecto; normal: 100).</li>
+<li><b>Pulsación larga</b> en una casilla y desliza arriba o abajo: <b>velocidad</b> de la nota, de 1 a 127 (el color de la casilla sube con la velocidad). Una nota nueva toma la velocidad ajustada en Config (100 por defecto).</li>
 <li><b>Deslizar</b> el dedo por una fila o columna: pinta (o borra) varias casillas a la vez.</li>
 <li><b>Deslizar rápido</b> a izquierda / derecha: página anterior / siguiente (pasos 1–16, 17–32…).</li>
 <li>Pestañas de página abajo: toca una para mostrarla. <b>Pulsación larga</b> en una pestaña: borrar / copiar / pegar la página.</li>
@@ -38,6 +38,7 @@
 <h2 id="song">Modo Song (canción)</h2>
 <p>Una canción contiene hasta 32 <b>secuencias</b> (Intro, Estrofa, Estribillo…) y un <b>arreglo</b>: la lista de bloques que se tocan. A partir de 6, desliza arriba / abajo para ver las demás. <b>Pellizca con dos dedos</b> para hacer zoom: dedos lado a lado para el tiempo (aleja para ver toda la canción), uno encima del otro para las filas (aleja para ver todas las secuencias).</p>
 <ul>
+<li><b>Rejilla</b> (el botón Pattern / Song cuando hay una canción cargada y parada): abre la rejilla de la canción, con <b>sus</b> instrumentos (los nombres puestos en AblejossLink). Los instrumentos que suenan en la canción van primero, los demás al final, en gris mientras no tengan notas (añade una nota y el nombre se aclara); solo cambia la vista. Durante la reproducción el botón mantiene el pattern (la canción sigue detrás). El pattern libre: Load → Un pattern…, o New.</li>
 <li><b>+ Nueva secuencia</b>: nombre, número de pasos, contenido inicial (cuadrícula vacía, <b>archivo MIDI</b>, copia del patrón, patrón guardado).</li>
 <li><b>Toque en el nombre</b> de una secuencia: editar la cuadrícula, renombrar / cambiar los pasos, duplicar, borrar.</li>
 <li><b>Pulsación larga en el nombre y deslizar</b> arriba o abajo: reordena las secuencias (los números y el arreglo se actualizan).</li>
@@ -46,7 +47,8 @@
 <li><b>Pulsación larga en un bloque</b> y deslizar a izquierda / derecha: moverlo; soltado sin mover: menú (duplicar, mover, borrar).</li>
 <li><b>↶</b> (arriba, modo Song): deshace el último cambio de la canción (bloques, secuencias añadidas, borradas, renombradas, movidas), varias veces seguidas si hace falta.</li>
 <li><b>Pista ♪ Audio</b> (abajo, encima de la regla): reproduce un archivo de audio (WAV, MP3, AAC, FLAC, OGG…) en paralelo con las secuencias, p. ej. una pista de acompañamiento o una intro. Toca un hueco de la pista: el sonido empieza ahí (al tiempo). El archivo se copia en la carpeta «Sons» de la carpeta de guardado. Toque = seleccionar, doble toque = borrar, pulsación larga y deslizar = mover (al paso), pulsación larga sin mover = nivel, al principio, reemplazar, borrar. El sonido suena hasta el final, incluso tras el último bloque; ■ Stop lo corta. Siempre sale por el teléfono. Los sonidos que se solapan se apilan (8 a la vez como máximo). Pulsación larga y desliza a izquierda / derecha sobre la casilla «♪ Audio» para ajustar el nivel de toda la pista (de −40 a +6 dB, en directo, guardado con la canción). Un archivo estéreo es un solo sonido, en estéreo; uno mono sale por las dos vías.</li>
-<li><span class="k">▶</span> toca toda la canción y se para al final; <span class="k">■</span> vuelve al principio.</li>
+<li><span class="k">▶</span> toca toda la canción y se para al final; <span class="k">■</span> vuelve al punto de inicio.</li>
+<li><b>Punto de inicio</b>: toca la <b>regla de tiempos</b> (abajo del todo) para que la reproducción empiece ahí (ajustado al compás más cercano, marca verde; las rayitas abajo de la regla marcan los compases); los sonidos de la pista de audio ya empezados siguen en el lugar correcto. Toca a la izquierda de la regla (bajo los nombres) para volver al principio. Cargar otra canción devuelve el inicio al principio.</li>
 <li><b>Modo sesión y encadenamientos</b> (como las follow actions de Ableton): toca el nombre de una secuencia → <b>▶ Lanzar</b> la toca en bucle (como un pedal); <b>Encadenamiento…</b> define qué hace después: <b>en bucle sin fin</b>, o <b>tocar N veces y luego</b> otra secuencia (o Stop). El nombre muestra «×4 → 3»; durante la reproducción, el contador «▶ 2/4». Sin arreglo, <span class="k">▶</span> lanza la secuencia 1 y los encadenamientos hacen el resto. Un pedal siempre tiene prioridad. En el arreglo, los bloques suenan como están dibujados (los encadenamientos se ignoran).</li>
 <li>Mientras editas una secuencia, el botón <span class="k">◀ Volver al Song</span> (o la tecla atrás del teléfono) vuelve a la lista de secuencias.</li>
 <li><b>Niveles = mesa de mezclas</b>: desliza a izquierda/derecha sobre el nombre de un instrumento en la cuadrícula. Un solo ajuste para todo — patrones, canciones, setlist — modificable durante la reproducción. No se guarda en las canciones.</li>
@@ -74,7 +76,7 @@
 <li><b>Secuencia</b>: en modo Song, <b>+ Nueva secuencia</b> → contenido inicial <b>Importar un archivo MIDI (exportado de Ableton…)</b>.</li>
 <li><b>Canción entera</b>: en modo Song, <span class="k">Load</span> → <b>Importar archivos MIDI (una secuencia por archivo)…</b>: elige varios archivos, cada uno se convierte en una secuencia añadida al arreglo (16 máx.).</li>
 <li>Después elige <b>de dónde viene el archivo</b>: la tabla de conversión traduce sus notas a los 18 instrumentos. Para Ableton (Drum Rack) elige <b>Ableton Drum Rack</b>. La elección se recuerda.</li>
-<li>Las notas se cuantizan a semicorcheas; velocidad ≥ 115 → <b>acento</b>. Longitud = la del clip (64 pasos máx.). Se usa el tempo del archivo.</li>
+<li>Las notas se cuantizan a semicorcheas, con su <b>velocidad</b>. Longitud = la del clip (64 pasos máx.). Se usa el tempo del archivo.</li>
 <li>Las notas sin instrumento se listan al final: prueba otra tabla, o ajusta tus notas en Config y elige <b>Notas del kit actual (ajustadas en Config)</b>.</li>
 <li><b>Mi tabla personal</b>: si tu Drum Rack no sigue el estándar (p. ej. hi-hats invertidos), toca <b>Editar mi tabla…</b> en la lista de tablas e indica, para cada instrumento, la nota usada en tu archivo. Se guarda y aparece al principio de la lista.</li>
 </ul>
@@ -89,7 +91,7 @@
 <li><b>Canción completa — por partes</b>: el arreglo se corta en los inicios / finales de clips; cada parte se reduce a su bucle (16, 32, 48 o 64 pasos) y la canción encadena esas secuencias como en Ableton, silencios incluidos. Las partes toman el nombre de los clips.</li>
 <li><b>Canción completa, optimizada</b> (por defecto): JossLink busca la división que necesita menos secuencias distintas para reproducir exactamente la canción (bloques de 64 pasos máx., que pueden abarcar dos clips). Menos secuencias, bloques más largos.</li>
 <li><b>Canción completa, simplificada</b>: igual, pero los pasajes de al menos 2 compases que solo difieren en uno o dos golpes (variantes de un mismo break…) se convierten en una sola secuencia, la más frecuente. El informe indica cuántos golpes se cambiaron.</li>
-<li>Se usa el tempo del proyecto, velocidad ≥ 115 → acento. 32 secuencias como máximo. La canción importada no está guardada: <span class="k">Save</span> para conservarla.</li>
+<li>Se usa el tempo del proyecto, y la velocidad de cada nota. 32 secuencias como máximo. La canción importada no está guardada: <span class="k">Save</span> para conservarla.</li>
 </ul>
 
 <h2 id="config">Config</h2>
@@ -102,7 +104,7 @@
 <li><b>Instrumentos</b>: nombre de cada uno y su nota MIDI elegida en un menú (G#-1 a G3 + notas conocidas de la máquina), con el nombre del sonido del fabricante entre paréntesis. ▶ para probar. Sin caja de ritmos (sonidos internos), cada instrumento toca el sonido de su nota: elige p. ej. «Cowbell» o «Hi Agogo» y es lo que oyes. Todos los sonidos de la TR-626 están imitados (síntesis).</li>
 <li><b>♪ Sample</b> (botón al final de cada instrumento): sustituye el sonido de un instrumento por un archivo de audio tuyo (WAV, MP3…), tocado por el teléfono. A elegir: <b>siempre tocado por el teléfono</b> (aunque la caja de ritmos esté conectada: ella toca los demás instrumentos y el teléfono los samples), o <b>caja de ritmos MIDI si hay una salida MIDI conectada, si no el sample</b>. ▶ lo hace sonar. Los samples se guardan con el kit; los archivos se copian en la carpeta «Sons». Los niveles del mezclador también se aplican.</li>
 <li><b>Recuperar los samples de un kit…</b>: copia los samples de un kit guardado (y su elección MIDI / teléfono) en el kit actual, sin tocar nombres ni notas. Los instrumentos sin sample en ese kit conservan el suyo. Útil para reutilizar un juego de samples de otro proyecto. Truco: un instrumento con sample en «caja de ritmos MIDI si está conectada» pero sin nota MIDI («—») siempre toca su sample.</li>
-<li><b>Velocidades</b>: normal y acento.</li>
+<li><b>Velocidad</b> de las notas añadidas en la cuadrícula (luego cada nota conserva la suya).</li>
 <li><b>Kits</b>: guarda / recarga tus asignaciones (pulsación larga en un kit para borrarlo).</li>
 <li><b>Nombres de las notas</b>: Roland (36 = C2, 60 = C4) o Ableton (36 = C1, 60 = C3). Solo cambia la visualización: los números de nota no cambian.</li>
 </ul>
@@ -127,6 +129,7 @@
 <li><span class="k">New</span>: empezar de cero — nueva canción vacía o nuevo patrón vacío (pide confirmación si el trabajo actual no está guardado).</li>
 <li><span class="k">Save</span>: guarda el patrón o la canción con un nombre, en la <b>carpeta</b> (set) que elijas — «+ Nueva carpeta…» para crear una. El punto ● delante del nombre = cambios sin guardar.</li>
 <li><span class="k">Load</span>: recorre tus carpetas (📁, «◀ ..» para subir) y abre un patrón o una canción, importa un archivo MIDI o gestiona tus setlists. Pulsación larga sobre un nombre para borrarlo (una carpeta solo si está vacía).</li>
+<li><span class="k">Load</span> → <b>Gestionar archivos (borrar…)</b>: para hacer limpieza. <b>Setlists</b>: borrar solo la setlist, o la setlist con sus canciones y sus sonidos (las canciones de otra setlist y los sonidos usados en otro sitio se guardan). <b>Canciones</b> / <b>Patrones</b>: borrar un archivo o una carpeta entera (una canción borrada también se quita de las setlists). <b>Sonidos</b>: los que ya nada usa aparecen como «sin usar» y se pueden borrar de una vez. Cada borrado se confirma y es definitivo.</li>
 <li><b>¿Dónde están los archivos?</b> Config → <b>Carpeta de guardado</b> → «Elegir una carpeta del teléfono…» (crea p. ej. <i>Documentos/JossLink</i>). Todo se guarda en Morceaux/, Patterns/, Kits/ y Setlists/, visible y copiable desde un ordenador. Tus archivos existentes se copian allí. Si no, se quedan en la memoria interna de la app (invisible, se borra al desinstalar).</li>
 <li>El trabajo en curso se guarda automáticamente (se recupera en el siguiente arranque).</li>
 </ul>

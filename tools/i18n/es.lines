@@ -28,10 +28,12 @@ virtual
 Interno de la app (invisible desde el teléfono)
 Este teléfono no es compatible con MIDI.
 ◀ Volver\nal Song
+Rejilla
 Song · sec.
 MIDI: %s · canal %d
-MIDI: ninguna interfaz
 MIDI no disponible
+MIDI: conectando…
+MIDI: ninguna interfaz
 Sonidos internos
  + sonidos internos
  + samples
@@ -82,6 +84,8 @@ Secuencia %d
 nueva secuencia
 modificar la secuencia
 Error de carga: 
+Inicio: principio de la canción
+Inicio: compás %d (%s) — toca a la izquierda de la regla para volver al principio
 añadir un bloque
 reemplazar un bloque
 Doble toque: borrar el bloque · pulsación larga: moverlo (o menú)
@@ -123,9 +127,48 @@ Un patrón…
 Importar archivos MIDI (una secuencia por archivo)…
 Setlists (directo)…
 Importar un proyecto de Ableton (.als)…
+Gestionar archivos (borrar…)
 Importar un archivo MIDI en el patrón…
 Cargar
 La canción ya tiene %d secuencias
+Setlists (%d)
+Canciones (%d)
+Patrones (%d)
+Sonidos (%d)
+Gestionar archivos
+Cerrar
+Gestionar setlists
+Volver
+Ninguna setlist.
+Borrar solo la setlist (las canciones se quedan)
+Borrar la setlist, sus canciones y sus sonidos…
+¿Borrar la setlist «%s»? Sus canciones se quedan en Canciones.
+«%s» borrada
+Analizando archivos…
+¿Borrar definitivamente la setlist «%s», %d canción(es) y %d sonido(s)?
+Se guardan %d canción(es): también están en otra setlist.
+Los sonidos que aún usan otras canciones, patrones o kits se guardan.
+No se pudo leer un archivo: por seguridad, no se borra ningún sonido.
+Setlist borrada: %d canción(es) y %d sonido(s) eliminados
+Gestionar canciones
+Gestionar patrones
+Borrar esta carpeta…
+Ninguna canción.
+Ningún patrón.
+¿Borrar definitivamente la canción «%s»? También se quitará de las setlists.
+¿Borrar definitivamente el patrón «%s»?
+«%s» borrado
+No se pudo borrar
+¿Borrar definitivamente la carpeta «%s» y sus %d canción(es)? También se quitarán de las setlists. Los sonidos se quedan (Sonidos → borrar los no usados).
+¿Borrar definitivamente la carpeta «%s» y sus %d patrón(es)?
+%d archivo(s) borrado(s)
+sin usar
+Ningún sonido.
+«%s» lo usa una canción, un patrón o un kit: ya no sonará. ¿Borrar de todos modos?
+¿Borrar definitivamente «%s»?
+Borrar los no usados (%d)…
+¿Borrar definitivamente %d sonido(s) que ya no usa ninguna canción, patrón ni kit?
+%d sonido(s) borrado(s)
 Cargar una canción
 Cargar un patrón
 Nueva canción
@@ -145,7 +188,6 @@ Setlist %d/%d
 «%s» no encontrado
 Setlist «%s»
 Después: %s
-Cerrar
 Gestionar…
 Salir de la setlist
 Toque = canción siguiente · pulsación larga = lanzar ya
@@ -276,9 +318,9 @@ tocado por el teléfono
 Nombres de las notas: 
 Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
-Velocidades
-Normal
-     Acento (pulsación larga)
+Velocidad
+Notas añadidas (1–127)
+Para cambiar la de una nota: pulsación larga en la casilla y desliza arriba o abajo.
 Pedalera MIDI (ajustes guardados en la canción)
 Ajustar la pedalera…
 Kits de asignación (cambiar de caja de ritmos)

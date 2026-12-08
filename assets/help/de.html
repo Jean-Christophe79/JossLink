@@ -18,7 +18,7 @@
 <h2 id="grid">Raster (Pattern / Sequenz)</h2>
 <ul>
 <li><b>Tippen</b> auf ein Feld: Note an / aus.</li>
-<li><b>Lange drücken</b>: <b>Akzent</b> (Akzent-Velocity, standardmäßig 127; normal: 100).</li>
+<li><b>Lange drücken</b> und nach oben oder unten wischen: <b>Velocity</b> der Note, von 1 bis 127 (die Farbe des Felds steigt mit der Velocity). Eine neue Note bekommt die in Config eingestellte Velocity (standardmäßig 100).</li>
 <li>Mit dem Finger über eine Zeile oder Spalte <b>ziehen</b>: setzt (oder löscht) mehrere Felder auf einmal.</li>
 <li><b>Schnell wischen</b> nach links / rechts: vorherige / nächste Seite (Steps 1–16, 17–32…).</li>
 <li>Seiten-Reiter unten: antippen zeigt die Seite. <b>Lange drücken</b>: Seite löschen / kopieren / einfügen.</li>
@@ -38,6 +38,7 @@
 <h2 id="song">Song-Modus</h2>
 <p>Ein Song enthält bis zu 32 <b>Sequenzen</b> (Intro, Strophe, Refrain…) und ein <b>Arrangement</b>: die Abfolge der Blöcke. Ab 6 Sequenzen nach oben / unten wischen, um die anderen zu sehen. <b>Mit zwei Fingern zoomen</b>: Finger nebeneinander für die Zeit (herauszoomen = ganzer Song), übereinander für die Zeilen (herauszoomen = alle Sequenzen).</p>
 <ul>
+<li><b>Raster</b> (die Taste Pattern / Song, wenn ein Song geladen und gestoppt ist): öffnet das Raster des Songs mit <b>seinen</b> Instrumenten (die Namen aus AblejossLink). Instrumente, die im Song spielen, stehen zuerst, die anderen am Ende, ausgegraut, solange sie keine Noten haben (eine Note hinzufügen, und der Name wird wieder hell); nur die Anzeige ändert sich. Während der Wiedergabe bleibt die Taste beim Pattern (der Song läuft weiter). Das freie Pattern: Load → Ein Pattern…, oder New.</li>
 <li><b>+ Neue Sequenz</b>: Name, Anzahl Steps, Startinhalt (leeres Raster, <b>MIDI-Datei</b>, Kopie des Patterns, gespeichertes Pattern).</li>
 <li><b>Namen einer Sequenz antippen</b>: Raster bearbeiten, umbenennen / Steps ändern, duplizieren, löschen.</li>
 <li><b>Namen lange drücken und ziehen</b> nach oben oder unten: Sequenzen umsortieren (Nummern und Arrangement passen sich an).</li>
@@ -46,7 +47,8 @@
 <li><b>Block lange drücken</b> und nach links / rechts ziehen: verschieben; ohne Bewegung loslassen: Menü (duplizieren, verschieben, löschen).</li>
 <li><b>↶</b> (oben, Song-Modus): macht die letzte Änderung am Song rückgängig (Blöcke, Sequenzen hinzugefügt, gelöscht, umbenannt, verschoben), bei Bedarf mehrmals hintereinander.</li>
 <li><b>♪ Audio-Spur</b> (unten, über dem Lineal): spielt eine Audiodatei (WAV, MP3, AAC, FLAC, OGG…) parallel zu den Sequenzen, z. B. ein Playback oder ein Intro. Tippe auf eine freie Stelle der Spur: der Sound startet dort (auf den Schlag). Die Datei wird in den Ordner „Sons“ des Speicherordners kopiert. Tippen = auswählen, Doppeltippen = löschen, lange drücken und ziehen = verschieben (auf den Step), lange drücken ohne Bewegung = Pegel, an den Anfang, ersetzen, löschen. Der Sound spielt bis zu seinem Ende, auch nach dem letzten Block; ■ Stop schneidet ihn ab. Er kommt immer aus dem Telefon. Überlappende Sounds werden gestapelt (höchstens 8 gleichzeitig). Auf dem Feld „♪ Audio“ lange drücken und dann nach links / rechts wischen stellt den Pegel der ganzen Spur ein (−40 bis +6 dB, live beim Abspielen, mit dem Song gespeichert). Eine Stereodatei bleibt ein Sound in Stereo; eine Monodatei kommt auf beiden Kanälen.</li>
-<li><span class="k">▶</span> spielt den ganzen Song und stoppt am Ende; <span class="k">■</span> geht zum Anfang zurück.</li>
+<li><span class="k">▶</span> spielt den ganzen Song und stoppt am Ende; <span class="k">■</span> geht zum Startpunkt zurück.</li>
+<li><b>Startpunkt</b>: tippe auf das <b>Zeitlineal</b> (ganz unten), damit die Wiedergabe dort beginnt (auf den nächsten Takt eingerastet, grüne Markierung; die kleinen Striche unten am Lineal zeigen die Takte); bereits laufende Sounds der Audiospur setzen an der richtigen Stelle ein. Links vom Lineal (unter den Namen) tippen: zurück zum Anfang. Ein anderer Song setzt den Startpunkt zurück.</li>
 <li><b>Session-Modus und Folgeaktionen</b> (wie Abletons Follow Actions): Tippe auf einen Sequenznamen → <b>▶ Starten</b> spielt sie in Schleife (wie ein Fußschalter); <b>Folgeaktion…</b> legt fest, was danach passiert: <b>endlos in Schleife</b> oder <b>N-mal spielen, dann</b> eine andere Sequenz (oder Stop). Der Name zeigt „×4 → 3“, beim Spielen den Zähler „▶ 2/4“. Ohne Arrangement startet <span class="k">▶</span> Sequenz 1 und die Folgeaktionen erledigen den Rest. Ein Fußschalter hat immer Vorrang. Im Arrangement laufen die Blöcke wie gezeichnet (Folgeaktionen werden ignoriert).</li>
 <li>Beim Bearbeiten einer Sequenz führt die Taste <span class="k">◀ Zurück zum Song</span> (oder die Zurück-Taste des Telefons) zur Liste der Sequenzen zurück.</li>
 <li><b>Pegel = Mischpult</b>: im Raster auf einem Instrumentnamen nach links/rechts wischen. Eine Einstellung für alles — Patterns, Songs, Setlist — während der Wiedergabe änderbar. Sie wird nicht in den Songs gespeichert.</li>
@@ -74,7 +76,7 @@
 <li><b>Sequenz</b>: im Song-Modus <b>+ Neue Sequenz</b> → Startinhalt <b>MIDI-Datei importieren (Ableton-Export…)</b>.</li>
 <li><b>Ganzer Song</b>: im Song-Modus <span class="k">Load</span> → <b>MIDI-Dateien importieren (eine Sequenz pro Datei)…</b>: mehrere Dateien wählen, jede wird eine Sequenz und kommt ins Arrangement (max. 16).</li>
 <li>Dann wählen, <b>woher die Datei stammt</b>: die Umrechnungstabelle ordnet ihre Noten den 12 Instrumenten zu. Für Ableton (Drum Rack) <b>Ableton Drum Rack</b> wählen. Die Wahl wird gemerkt.</li>
-<li>Noten werden auf Sechzehntel quantisiert; Velocity ≥ 115 → <b>Akzent</b>. Länge = Cliplänge (max. 64 Steps). Das Tempo der Datei wird übernommen.</li>
+<li>Noten werden auf Sechzehntel quantisiert, mit ihrer <b>Velocity</b>. Länge = Cliplänge (max. 64 Steps). Das Tempo der Datei wird übernommen.</li>
 <li>Noten ohne passendes Instrument werden am Ende aufgelistet: andere Tabelle probieren oder die Noten in Config einstellen und <b>Noten des aktuellen Kits (in Config eingestellt)</b> wählen.</li>
 <li><b>Eigene Tabelle</b>: folgt dein Drum Rack nicht dem Standard (z. B. vertauschte Hi-Hats), tippe in der Tabellenliste auf <b>Meine Tabelle bearbeiten…</b> und gib für jedes Instrument die Note aus deiner Datei an. Sie wird gespeichert und oben in der Liste angeboten.</li>
 </ul>
@@ -89,7 +91,7 @@
 <li><b>Ganzer Song — nach Teilen</b>: Das Arrangement wird an Clip-Anfängen / -Enden geschnitten; jeder Teil wird auf seine Schleife (16, 32, 48 oder 64 Steps) reduziert und der Song reiht diese Sequenzen wie in Ableton aneinander, Pausen inklusive. Die Teile tragen die Namen der Clips.</li>
 <li><b>Ganzer Song, optimiert</b> (Standard): JossLink sucht die Aufteilung, die am wenigsten verschiedene Sequenzen braucht, um den Song exakt wiederzugeben (Blöcke bis 64 Steps, auch über zwei Clips hinweg). Weniger Sequenzen, längere Blöcke.</li>
 <li><b>Ganzer Song, vereinfacht</b>: ebenso, aber Passagen von mindestens 2 Takten, die sich nur um ein oder zwei Schläge unterscheiden (Varianten desselben Fills…), werden zu einer Sequenz, der häufigsten. Der Bericht nennt die Zahl der geänderten Schläge.</li>
-<li>Das Projekttempo wird übernommen, Velocity ≥ 115 → Akzent. Höchstens 32 Sequenzen. Der importierte Song ist nicht gespeichert: <span class="k">Save</span>, um ihn zu behalten.</li>
+<li>Das Projekttempo wird übernommen, ebenso die Velocity jeder Note. Höchstens 32 Sequenzen. Der importierte Song ist nicht gespeichert: <span class="k">Save</span>, um ihn zu behalten.</li>
 </ul>
 
 <h2 id="config">Config</h2>
@@ -102,7 +104,7 @@
 <li><b>Instrumente</b>: Name jedes Instruments und seine MIDI-Note aus einem Menü (G#-1 bis G3 + bekannte Noten des Geräts), mit dem Soundnamen des Herstellers in Klammern. ▶ zum Testen. Ohne Drumcomputer (interne Sounds) spielt jedes Instrument den Sound seiner Note: wähle z. B. „Cowbell“ oder „Hi Agogo“ und genau das hörst du. Alle Sounds der TR-626 sind nachgebildet (Synthese).</li>
 <li><b>♪ Sample</b> (Taste am Ende jedes Instruments): ersetzt den Klang eines Instruments durch eine eigene Audiodatei (WAV, MP3…), die das Telefon spielt. Wahlweise: <b>immer vom Telefon gespielt</b> (auch wenn der Drumcomputer angeschlossen ist: er spielt die anderen Instrumente, das Telefon die Samples) oder <b>MIDI-Drumcomputer, wenn ein MIDI-Ausgang angeschlossen ist, sonst das Sample</b>. ▶ spielt das Sample. Samples werden mit dem Kit gespeichert; die Dateien landen im Ordner „Sons“. Die Mixer-Pegel gelten auch für Samples.</li>
 <li><b>Samples aus einem Kit übernehmen…</b>: kopiert die Samples eines gespeicherten Kits (und ihre Wahl MIDI / Telefon) ins aktuelle Kit, ohne Namen oder Noten zu ändern. Instrumente ohne Sample in diesem Kit behalten ihres. Praktisch, um ein Sample-Set aus einem anderen Projekt wiederzuverwenden. Tipp: ein gesampeltes Instrument auf „MIDI-Drumcomputer, wenn verbunden“ ohne MIDI-Note („—“) spielt immer sein Sample.</li>
-<li><b>Velocities</b>: normal und Akzent.</li>
+<li><b>Velocity</b> der im Raster hinzugefügten Noten (danach behält jede Note ihre eigene).</li>
 <li><b>Kits</b>: Zuordnungen speichern / laden (Kit lange drücken zum Löschen).</li>
 <li><b>Notennamen</b>: Roland (36 = C2, 60 = C4) oder Ableton (36 = C1, 60 = C3). Ändert nur die Anzeige: die Notennummern bleiben gleich.</li>
 </ul>
@@ -127,6 +129,7 @@
 <li><span class="k">New</span>: von vorn beginnen — neuer leerer Song oder neues leeres Pattern (mit Rückfrage, wenn die aktuelle Arbeit nicht gespeichert ist).</li>
 <li><span class="k">Save</span>: speichert das Pattern oder den Song unter einem Namen, im <b>Ordner</b> (Set) deiner Wahl — „+ Neuer Ordner…“ legt einen an. Der Punkt ● vor dem Namen = ungespeicherte Änderungen.</li>
 <li><span class="k">Load</span>: durchsuche deine Ordner (📁, „◀ ..“ eine Ebene höher) und öffne ein Pattern oder einen Song, importiere eine MIDI-Datei oder verwalte deine Setlists. Lange auf einen Namen drücken zum Löschen (einen Ordner nur, wenn er leer ist).</li>
+<li><span class="k">Load</span> → <b>Dateien verwalten (löschen…)</b>: zum Aufräumen. <b>Setlists</b>: nur die Setlist löschen, oder die Setlist mit ihren Songs und deren Sounds (Songs aus einer anderen Setlist und anderswo benutzte Sounds bleiben). <b>Songs</b> / <b>Patterns</b>: eine Datei oder einen ganzen Ordner löschen (ein gelöschter Song wird auch aus den Setlists entfernt). <b>Sounds</b>: Sounds, die nichts mehr benutzt, sind als „unbenutzt“ markiert und lassen sich auf einmal löschen. Jedes Löschen wird bestätigt und ist endgültig.</li>
 <li><b>Wo liegen die Dateien?</b> Config → <b>Speicherordner</b> → „Ordner auf dem Telefon wählen…“ (z. B. <i>Dokumente/JossLink</i> anlegen). Alles liegt dort in Morceaux/, Patterns/, Kits/ und Setlists/, am Computer sichtbar und kopierbar. Vorhandene Dateien werden dorthin kopiert. Ohne diese Wahl bleiben sie im internen Speicher der App (unsichtbar, beim Deinstallieren gelöscht).</li>
 <li>Die laufende Arbeit wird automatisch gesichert (beim nächsten Start ist sie wieder da).</li>
 </ul>

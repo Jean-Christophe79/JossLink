@@ -90,17 +90,23 @@ Este teléfono no es compatible con MIDI.
 ◀ Retour\nau Song
 ◀ Volver\nal Song
 
+Grille
+Rejilla
+
 Song · séq.
 Song · sec.
 
 MIDI : %s · canal %d
 MIDI: %s · canal %d
 
-MIDI : aucune interface
-MIDI: ninguna interfaz
-
 MIDI non disponible
 MIDI no disponible
+
+MIDI : connexion…
+MIDI: conectando…
+
+MIDI : aucune interface
+MIDI: ninguna interfaz
 
 Sons internes
 Sonidos internos
@@ -252,6 +258,12 @@ modificar la secuencia
 Erreur de chargement : 
 Error de carga: 
 
+Départ : début du morceau
+Inicio: principio de la canción
+
+Départ : mesure %d (%s) — touche à gauche de la règle pour revenir au début
+Inicio: compás %d (%s) — toca a la izquierda de la regla para volver al principio
+
 ajouter un bloc
 añadir un bloque
 
@@ -375,6 +387,9 @@ Setlists (directo)…
 Importer un projet Ableton (.als)…
 Importar un proyecto de Ableton (.als)…
 
+Gérer les fichiers (supprimer…)
+Gestionar archivos (borrar…)
+
 Importer un fichier MIDI dans le pattern…
 Importar un archivo MIDI en el patrón…
 
@@ -383,6 +398,120 @@ Cargar
 
 Le morceau a déjà %d séquences
 La canción ya tiene %d secuencias
+
+Setlists (%d)
+Setlists (%d)
+
+Morceaux (%d)
+Canciones (%d)
+
+Patterns (%d)
+Patrones (%d)
+
+Sons (%d)
+Sonidos (%d)
+
+Gérer les fichiers
+Gestionar archivos
+
+Fermer
+Cerrar
+
+Gérer les setlists
+Gestionar setlists
+
+Retour
+Volver
+
+Aucune setlist.
+Ninguna setlist.
+
+Supprimer la setlist seulement (les morceaux restent)
+Borrar solo la setlist (las canciones se quedan)
+
+Supprimer la setlist, ses morceaux et leurs sons…
+Borrar la setlist, sus canciones y sus sonidos…
+
+Supprimer la setlist « %s » ? Ses morceaux restent dans Morceaux.
+¿Borrar la setlist «%s»? Sus canciones se quedan en Canciones.
+
+« %s » supprimée
+«%s» borrada
+
+Analyse des fichiers…
+Analizando archivos…
+
+Supprimer définitivement la setlist « %s », %d morceau(x) et %d son(s) ?
+¿Borrar definitivamente la setlist «%s», %d canción(es) y %d sonido(s)?
+
+%d morceau(x) sont gardés : ils sont aussi dans une autre setlist.
+Se guardan %d canción(es): también están en otra setlist.
+
+Les sons encore utilisés par d'autres morceaux, patterns ou kits sont gardés.
+Los sonidos que aún usan otras canciones, patrones o kits se guardan.
+
+Un fichier n'a pas pu être lu : aucun son n'est supprimé, par sécurité.
+No se pudo leer un archivo: por seguridad, no se borra ningún sonido.
+
+Setlist supprimée : %d morceau(x) et %d son(s) effacés
+Setlist borrada: %d canción(es) y %d sonido(s) eliminados
+
+Gérer les morceaux
+Gestionar canciones
+
+Gérer les patterns
+Gestionar patrones
+
+Supprimer ce dossier…
+Borrar esta carpeta…
+
+Aucun morceau.
+Ninguna canción.
+
+Aucun pattern.
+Ningún patrón.
+
+Supprimer définitivement le morceau « %s » ? Il sera aussi retiré des setlists.
+¿Borrar definitivamente la canción «%s»? También se quitará de las setlists.
+
+Supprimer définitivement le pattern « %s » ?
+¿Borrar definitivamente el patrón «%s»?
+
+« %s » supprimé
+«%s» borrado
+
+Suppression impossible
+No se pudo borrar
+
+Supprimer définitivement le dossier « %s » et ses %d morceau(x) ? Ils seront aussi retirés des setlists. Les sons restent (Sons → supprimer les sons inutilisés).
+¿Borrar definitivamente la carpeta «%s» y sus %d canción(es)? También se quitarán de las setlists. Los sonidos se quedan (Sonidos → borrar los no usados).
+
+Supprimer définitivement le dossier « %s » et ses %d pattern(s) ?
+¿Borrar definitivamente la carpeta «%s» y sus %d patrón(es)?
+
+%d fichier(s) supprimé(s)
+%d archivo(s) borrado(s)
+
+inutilisé
+sin usar
+
+Aucun son.
+Ningún sonido.
+
+« %s » est utilisé par un morceau, un pattern ou un kit : il ne sera plus joué. Supprimer quand même ?
+«%s» lo usa una canción, un patrón o un kit: ya no sonará. ¿Borrar de todos modos?
+
+Supprimer définitivement « %s » ?
+¿Borrar definitivamente «%s»?
+
+Supprimer les inutilisés (%d)…
+Borrar los no usados (%d)…
+
+Supprimer définitivement %d son(s) que plus aucun morceau, pattern ou kit n'utilise ?
+¿Borrar definitivamente %d sonido(s) que ya no usa ninguna canción, patrón ni kit?
+
+%d son(s) supprimé(s)
+%d sonido(s) borrado(s)
 
 Charger un morceau
 Cargar una canción
@@ -440,9 +569,6 @@ Setlist «%s»
 
 Ensuite : %s
 Después: %s
-
-Fermer
-Cerrar
 
 Gérer…
 Gestionar…
@@ -834,14 +960,14 @@ Roland (36 = C2, 60 = C4)
 Ableton (36 = C1, 60 = C3)
 Ableton (36 = C1, 60 = C3)
 
-Vélocités
-Velocidades
+Vélocité
+Velocidad
 
-Normale
-Normal
+Notes ajoutées (1–127)
+Notas añadidas (1–127)
 
-     Accent (appui long)
-     Acento (pulsación larga)
+Pour changer celle d'une note : appui long sur la case, puis glisse vers le haut ou le bas.
+Para cambiar la de una nota: pulsación larga en la casilla y desliza arriba o abajo.
 
 Footswitch MIDI (réglages enregistrés dans le morceau)
 Pedalera MIDI (ajustes guardados en la canción)

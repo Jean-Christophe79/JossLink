@@ -18,7 +18,7 @@
 <h2 id="grid">Griglia (pattern / sequenza)</h2>
 <ul>
 <li><b>Tocco</b> su una casella: nota sì / no.</li>
-<li><b>Pressione lunga</b>: <b>accento</b> (velocity d'accento, 127 di default; normale: 100).</li>
+<li><b>Pressione lunga</b> su una casella, poi scorri su o giù: <b>velocity</b> della nota, da 1 a 127 (il colore della casella sale con la velocity). Una nota nuova prende la velocity impostata in Config (100 di default).</li>
 <li><b>Trascinare</b> il dito su una riga o colonna: dipinge (o cancella) più caselle insieme.</li>
 <li><b>Scorrere veloce</b> a sinistra / destra: pagina precedente / successiva (passi 1–16, 17–32…).</li>
 <li>Schede di pagina in basso: toccane una per mostrarla. <b>Pressione lunga</b>: cancella / copia / incolla la pagina.</li>
@@ -38,6 +38,7 @@
 <h2 id="song">Modo Song (canzone)</h2>
 <p>Una canzone contiene fino a 32 <b>sequenze</b> (Intro, Strofa, Ritornello…) e un <b>arrangiamento</b>: la successione dei blocchi. Oltre 6, scorri su / giù per vedere le altre. <b>Pizzica con due dita</b> per lo zoom: dita affiancate per il tempo (allontana per vedere tutto il brano), una sopra l'altra per le righe (allontana per vedere tutte le sequenze).</p>
 <ul>
+<li><b>Griglia</b> (il tasto Pattern / Song quando un brano è caricato e fermo): apre la griglia del brano, con i <b>suoi</b> strumenti (i nomi dati in AblejossLink). Gli strumenti che suonano nel brano vengono prima, gli altri in fondo, in grigio finché non hanno note (aggiungi una nota e il nome si riaccende); cambia solo la visualizzazione. Durante la riproduzione il tasto resta sul pattern (il brano continua dietro). Il pattern libero: Load → Un pattern…, o New.</li>
 <li><b>+ Nuova sequenza</b>: nome, numero di passi, contenuto iniziale (griglia vuota, <b>file MIDI</b>, copia del pattern, pattern salvato).</li>
 <li><b>Tocco sul nome</b> di una sequenza: modifica griglia, rinomina / cambia passi, duplica, elimina.</li>
 <li><b>Pressione lunga sul nome poi trascina</b> su o giù: riordina le sequenze (numeri e arrangiamento seguono).</li>
@@ -46,7 +47,8 @@
 <li><b>Pressione lunga su un blocco</b> poi trascina a sinistra / destra: spostalo; rilasciato senza muovere: menu (duplica, sposta, elimina).</li>
 <li><b>↶</b> (in alto, modo Song): annulla l'ultima modifica del brano (blocchi, sequenze aggiunte, eliminate, rinominate, spostate), più volte di seguito se serve.</li>
 <li><b>Traccia ♪ Audio</b> (in basso, sopra il righello): suona un file audio (WAV, MP3, AAC, FLAC, OGG…) in parallelo alle sequenze, ad es. una base o un intro. Tocca un punto vuoto della traccia: il suono parte lì (sul movimento). Il file viene copiato nella cartella «Sons» della cartella di salvataggio. Tocco = seleziona, doppio tocco = elimina, pressione lunga e trascina = sposta (al passo), pressione lunga senza muovere = livello, all'inizio, sostituisci, elimina. Il suono va fino alla fine, anche dopo l'ultimo blocco; ■ Stop lo interrompe. Esce sempre dal telefono. I suoni sovrapposti si impilano (al massimo 8 insieme). Pressione lunga poi scorri a sinistra / destra sulla casella «♪ Audio» per regolare il livello di tutta la traccia (da −40 a +6 dB, dal vivo, salvato con il brano). Un file stereo resta un solo suono, in stereo; un file mono esce su entrambi i canali.</li>
-<li><span class="k">▶</span> suona tutta la canzone e si ferma alla fine; <span class="k">■</span> torna all'inizio.</li>
+<li><span class="k">▶</span> suona tutta la canzone e si ferma alla fine; <span class="k">■</span> torna al punto di partenza.</li>
+<li><b>Punto di partenza</b>: tocca il <b>righello dei tempi</b> (in fondo) per far partire la riproduzione da lì (agganciato alla battuta più vicina, segno verde; i trattini in fondo al righello segnano le battute); i suoni della traccia audio già iniziati riprendono al punto giusto. Tocca a sinistra del righello (sotto i nomi) per tornare all'inizio. Caricare un altro brano riporta la partenza all'inizio.</li>
 <li><b>Modalità session e concatenazioni</b> (come le follow action di Ableton): tocca il nome di una sequenza → <b>▶ Avvia</b> la suona in loop (come un pedale); <b>Concatenazione…</b> stabilisce cosa fa dopo: <b>in loop all'infinito</b>, oppure <b>suonata N volte poi</b> un'altra sequenza (o Stop). Il nome mostra «×4 → 3»; durante la riproduzione, il contatore «▶ 2/4». Senza arrangiamento, <span class="k">▶</span> avvia la sequenza 1 e le concatenazioni fanno il resto. Un pedale ha sempre la priorità. Nell'arrangiamento, i blocchi suonano come disegnati (le concatenazioni sono ignorate).</li>
 <li>Durante la modifica di una sequenza, il tasto <span class="k">◀ Torna al Song</span> (o il tasto indietro del telefono) riporta all'elenco delle sequenze.</li>
 <li><b>Livelli = mixer</b>: trascina a sinistra/destra sul nome di uno strumento nella griglia. Un'unica impostazione per tutto — pattern, brani, setlist — regolabile durante la riproduzione. Non viene salvata nei brani.</li>
@@ -74,7 +76,7 @@
 <li><b>Sequenza</b>: in modo Song, <b>+ Nuova sequenza</b> → contenuto iniziale <b>Importa un file MIDI (export Ableton…)</b>.</li>
 <li><b>Canzone intera</b>: in modo Song, <span class="k">Load</span> → <b>Importa file MIDI (una sequenza per file)…</b>: scegli più file, ognuno diventa una sequenza aggiunta all'arrangiamento (max 16).</li>
 <li>Poi scegli <b>da dove viene il file</b>: la tabella di conversione traduce le sue note nei 12 strumenti. Per Ableton (Drum Rack) scegli <b>Ableton Drum Rack</b>. La scelta viene ricordata.</li>
-<li>Le note sono quantizzate a sedicesimi; velocity ≥ 115 → <b>accento</b>. Lunghezza = quella della clip (max 64 passi). Viene ripreso il tempo del file.</li>
+<li>Le note sono quantizzate a sedicesimi, con la loro <b>velocity</b>. Lunghezza = quella della clip (max 64 passi). Viene ripreso il tempo del file.</li>
 <li>Le note senza strumento sono elencate alla fine: prova un'altra tabella, oppure imposta le note in Config e scegli <b>Note del kit attuale (impostate in Config)</b>.</li>
 <li><b>La mia tabella</b>: se il tuo Drum Rack non segue lo standard (es. hi-hat invertiti), tocca <b>Modifica la mia tabella…</b> nell'elenco delle tabelle e indica, per ogni strumento, la nota usata nel file. Viene salvata e proposta in cima all'elenco.</li>
 </ul>
@@ -89,7 +91,7 @@
 <li><b>Brano completo — per parti</b>: l'arrangiamento viene tagliato agli inizi / fini delle clip; ogni parte è ridotta al suo loop (16, 32, 48 o 64 passi) e il brano concatena queste sequenze come in Ableton, silenzi compresi. Le parti prendono il nome delle clip.</li>
 <li><b>Brano completo, ottimizzato</b> (predefinito): JossLink cerca la suddivisione che richiede meno sequenze diverse per riprodurre esattamente il brano (blocchi di max 64 passi, anche a cavallo di due clip). Meno sequenze, blocchi più lunghi.</li>
 <li><b>Brano completo, semplificato</b>: idem, ma i passaggi di almeno 2 battute che differiscono solo di uno o due colpi (varianti dello stesso fill…) diventano una sola sequenza, la più frequente. Il resoconto indica quanti colpi sono stati cambiati.</li>
-<li>Viene ripreso il tempo del progetto, velocity ≥ 115 → accento. Massimo 32 sequenze. Il brano importato non è salvato: <span class="k">Save</span> per tenerlo.</li>
+<li>Viene ripreso il tempo del progetto, e la velocity di ogni nota. Massimo 32 sequenze. Il brano importato non è salvato: <span class="k">Save</span> per tenerlo.</li>
 </ul>
 
 <h2 id="config">Config</h2>
@@ -101,7 +103,7 @@
 <li><b>Drum machine</b>: preset di note per ogni macchina. "—" / nota −1 = suono assente: non viene inviato nulla.</li>
 <li><b>Strumenti</b>: nome di ciascuno e la sua nota MIDI scelta da un menu (da G#-1 a G3 + note conosciute della macchina), con il nome del suono del produttore tra parentesi. ▶ per provare. Senza drum machine (suoni interni), ogni strumento suona il suono della sua nota: scegli ad es. «Cowbell» o «Hi Agogo» ed è quello che senti. Tutti i suoni della TR-626 sono imitati (sintesi).</li>
 <li><b>♪ Campione</b> (pulsante in fondo a ogni strumento): sostituisce il suono di uno strumento con un tuo file audio (WAV, MP3…), suonato dal telefono. A scelta: <b>sempre suonato dal telefono</b> (anche con la drum machine collegata: lei suona gli altri strumenti, il telefono i campioni), oppure <b>drum machine MIDI se c'è un'uscita MIDI collegata, altrimenti il campione</b>. ▶ lo fa ascoltare. I campioni sono salvati con il kit; i file vengono copiati nella cartella «Sons». I livelli del mixer valgono anche per i campioni.</li>
-<li><b>Velocity</b>: normale e accento.</li>
+<li><b>Velocity</b> delle note aggiunte nella griglia (poi ogni nota tiene la sua).</li>
 <li><b>Kit</b>: salva / ricarica le tue assegnazioni (pressione lunga su un kit per eliminarlo).</li>
 <li><b>Nomi delle note</b>: Roland (36 = C2, 60 = C4) o Ableton (36 = C1, 60 = C3). Cambia solo la visualizzazione: i numeri di nota restano gli stessi.</li>
 </ul>
@@ -126,6 +128,7 @@
 <li><span class="k">New</span>: ripartire da zero — nuovo brano vuoto o nuovo pattern vuoto (chiede conferma se il lavoro in corso non è salvato).</li>
 <li><span class="k">Save</span>: salva il pattern o il brano con un nome, nella <b>cartella</b> (set) che vuoi — «+ Nuova cartella…» per crearne una. Il punto ● davanti al nome = modifiche non salvate.</li>
 <li><span class="k">Load</span>: sfoglia le tue cartelle (📁, «◀ ..» per risalire) e apri un pattern o un brano, importa un file MIDI o gestisci le tue setlist. Pressione lunga su un nome per eliminarlo (una cartella solo se è vuota).</li>
+<li><span class="k">Load</span> → <b>Gestisci file (elimina…)</b>: per fare pulizia. <b>Setlist</b>: elimina solo la setlist, o la setlist con i suoi brani e i loro suoni (i brani di un'altra setlist e i suoni usati altrove restano). <b>Brani</b> / <b>Pattern</b>: elimina un file o un'intera cartella (un brano eliminato viene tolto anche dalle setlist). <b>Suoni</b>: quelli che nulla usa più sono segnati «inutilizzato» e si possono eliminare in una volta. Ogni eliminazione è confermata e definitiva.</li>
 <li><b>Dove sono i file?</b> Config → <b>Cartella di salvataggio</b> → «Scegli una cartella sul telefono…» (crea per es. <i>Documenti/JossLink</i>). Tutto è salvato in Morceaux/, Patterns/, Kits/ e Setlists/, visibile e copiabile da un computer. I file esistenti vengono copiati lì. Senza questa scelta restano nella memoria interna dell'app (invisibile, cancellata se disinstalli).</li>
 <li>Il lavoro in corso è salvato automaticamente (lo ritrovi al prossimo avvio).</li>
 </ul>

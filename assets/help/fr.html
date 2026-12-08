@@ -18,7 +18,7 @@
 <h2 id="grille">Grille (pattern / séquence)</h2>
 <ul>
 <li><b>Tap</b> sur une case : note on / off.</li>
-<li><b>Appui long</b> sur une case : <b>accent</b> (vélocité d'accent, 127 par défaut ; normale : 100).</li>
+<li><b>Appui long</b> sur une case, puis glisse vers le haut ou le bas : <b>vélocité</b> de la note, de 1 à 127 (la couleur de la case monte avec la vélocité). Une note ajoutée prend la vélocité réglée dans Config (100 par défaut).</li>
 <li><b>Glisser</b> le doigt sur une ligne ou une colonne : peint (ou efface) plusieurs cases d'un coup.</li>
 <li><b>Glisser vite</b> à gauche / à droite : page précédente / suivante (pas 1–16, 17–32…).</li>
 <li>Onglets de pages en bas : touche une page pour l'afficher. <b>Appui long</b> sur un onglet : effacer / copier / coller la page.</li>
@@ -38,6 +38,7 @@
 <h2 id="song">Mode Song (morceau)</h2>
 <p>Un morceau contient jusqu'à 32 <b>séquences</b> (Intro, Couplet, Refrain…) et un <b>arrangement</b> : la suite des blocs à jouer. Au-delà de 6, glisse haut / bas pour voir les autres. <b>Pince à deux doigts</b> pour zoomer : doigts côte à côte pour le temps (dézoome pour voir tout le morceau), l'un au-dessus de l'autre pour les lignes (dézoome pour voir toutes les séquences).</p>
 <ul>
+<li><b>Grille</b> (le bouton Pattern / Song quand un morceau est chargé et à l'arrêt) : ouvre la grille du morceau, avec <b>ses</b> instruments (les noms donnés dans AblejossLink). Les instruments qui jouent dans le morceau sont en premier, les autres à la fin, grisés tant qu'ils n'ont aucune note (ajoute une note : le nom se dégrise) ; ça ne change que l'affichage. Pendant la lecture, le bouton garde le pattern (le morceau continue derrière). Le pattern libre : Load → Un pattern…, ou New.</li>
 <li><b>+ Nouvelle séquence</b> : nom, nombre de pas, contenu de départ (grille vide, <b>fichier MIDI</b>, copie du pattern, pattern enregistré).</li>
 <li><b>Tap sur le nom</b> d'une séquence : éditer la grille, renommer / changer le nombre de pas, dupliquer, supprimer.</li>
 <li><b>Appui long sur le nom puis glisser</b> vers le haut ou le bas : réordonne les séquences (les numéros et l'arrangement suivent).</li>
@@ -46,7 +47,8 @@
 <li><b>Appui long sur un bloc</b> puis glisser à gauche / droite : le déplacer ; relâché sans bouger : menu (dupliquer, déplacer, supprimer).</li>
 <li><b>↶</b> (en haut, mode Song) : annule la dernière modification du morceau (blocs, séquences ajoutées, supprimées, renommées, déplacées), plusieurs fois de suite si besoin.</li>
 <li><b>Piste ♪ Audio</b> (en bas, au-dessus de la règle) : pour jouer un fichier audio (WAV, MP3, AAC, FLAC, OGG…) en parallèle des séquences, par ex. une piste d'accompagnement ou une intro. Touche un endroit vide de la piste : le son démarre là (au temps près). Le fichier est copié dans le dossier « Sons » du dossier d'enregistrement. Tap = sélection, double-tap = supprimer, appui long puis glisser = déplacer (au pas près), appui long sans bouger = niveau, caler au début, remplacer, supprimer. Le son joue jusqu'à sa fin, même après le dernier bloc (le morceau continue jusqu'au départ du dernier son) ; ■ Stop le coupe. Il sort toujours par le téléphone, quel que soit le réglage de sortie. Les sons qui se chevauchent s'empilent dans la piste (8 en même temps au maximum). Appui long puis glisse à gauche / à droite sur la case « ♪ Audio » pour régler le niveau de toute la piste (de −40 à +6 dB, en direct pendant la lecture, enregistré avec le morceau). Un fichier stéréo reste un seul son, joué en stéréo ; un fichier mono sort sur les deux voies.</li>
-<li><span class="k">▶</span> joue tout le morceau puis s'arrête à la fin ; <span class="k">■</span> revient au début.</li>
+<li><span class="k">▶</span> joue tout le morceau puis s'arrête à la fin ; <span class="k">■</span> revient au point de départ.</li>
+<li><b>Point de départ</b> : touche la <b>règle des temps</b> (tout en bas) pour faire démarrer la lecture à cet endroit (calé sur la mesure la plus proche, repère vert ; les petits traits en bas de la règle marquent les mesures) ; les sons de la piste audio déjà commencés reprennent au bon endroit. Touche à gauche de la règle (sous les noms) pour revenir au début. Changer de morceau remet le départ au début.</li>
 <li><b>Mode session et enchaînements</b> (comme les follow actions d'Ableton) : tap sur le nom d'une séquence → <b>▶ Lancer</b> la joue en boucle (comme un switch du footswitch) ; <b>Enchaînement…</b> règle ce qu'elle fait ensuite : <b>en boucle sans fin</b>, ou <b>jouée N fois puis</b> une autre séquence (ou Stop). Le nom affiche « ×4 → 3 » ; pendant la lecture, le compteur « ▶ 2/4 ». S'il n'y a pas d'arrangement, <span class="k">▶</span> lance la séquence 1 et les enchaînements font le reste. Un switch du footswitch reste prioritaire. Dans l'arrangement, les blocs se jouent comme dessinés (les enchaînements sont ignorés).</li>
 <li>Pendant l'édition d'une séquence, le bouton <span class="k">◀ Retour au Song</span> (ou la touche retour du téléphone) ramène à la liste des séquences.</li>
 <li><b>Niveaux = table de mixage</b> : glisse de gauche à droite sur le nom d'un instrument dans la grille. Un seul réglage pour tout — patterns, morceaux, setlist — modifiable pendant la lecture. Il n'est pas enregistré dans les morceaux.</li>
@@ -74,7 +76,7 @@
 <li><b>Séquence</b> : en mode Song, <b>+ Nouvelle séquence</b> → contenu de départ <b>Importer un fichier MIDI</b>.</li>
 <li><b>Morceau entier</b> : en mode Song, <span class="k">Load</span> → <b>Importer des fichiers MIDI</b> : sélectionne plusieurs fichiers, chacun devient une séquence ajoutée à l'arrangement (16 max).</li>
 <li>Choisis ensuite <b>d'où vient le fichier</b> : la table de conversion traduit ses notes vers les 18 instruments. Pour Ableton (Drum Rack) choisis <b>Ableton Drum Rack</b>. Le choix est mémorisé.</li>
-<li>Les notes sont calées sur la double-croche ; vélocité ≥ 115 → <b>accent</b>. Longueur = longueur du clip (64 pas max). Le tempo du fichier est repris.</li>
+<li>Les notes sont calées sur la double-croche, avec leur <b>vélocité</b>. Longueur = longueur du clip (64 pas max). Le tempo du fichier est repris.</li>
 <li>Les notes sans instrument sont listées à la fin : essaie une autre table, ou règle tes notes dans Config et choisis <b>Notes du kit actuel</b>.</li>
 <li><b>Ma table perso</b> : si ton Drum Rack ne suit pas le standard (ex. hi-hats inversés), touche <b>Modifier ma table…</b> dans la liste des tables et indique, pour chaque instrument, la note utilisée dans ton fichier. Elle est enregistrée et proposée en tête de liste.</li>
 </ul>
@@ -89,7 +91,7 @@
 <li><b>Morceau complet — par parties</b> : l'arrangement est découpé aux débuts / fins de clips ; chaque partie est ramenée à sa boucle (16, 32, 48 ou 64 pas) et le morceau enchaîne ces séquences comme dans Ableton, silences compris. Les parties prennent le nom des clips.</li>
 <li><b>Morceau complet, optimisé</b> (proposé par défaut) : JossLink cherche le découpage qui demande le moins de séquences différentes pour rejouer exactement le morceau (blocs de 64 pas max, qui peuvent chevaucher deux clips). Moins de séquences, des blocs plus longs.</li>
 <li><b>Morceau complet, simplifié</b> : idem, mais les passages d'au moins 2 mesures qui ne diffèrent que d'un ou deux coups (variantes d'un même break…) deviennent une seule séquence, la plus fréquente. Le rapport d'import indique combien de coups ont été changés.</li>
-<li>Le tempo du projet est repris, vélocité ≥ 115 → accent. 32 séquences au maximum. Le morceau importé n'est pas enregistré : <span class="k">Save</span> pour le garder.</li>
+<li>Le tempo du projet est repris, ainsi que la vélocité de chaque note. 32 séquences au maximum. Le morceau importé n'est pas enregistré : <span class="k">Save</span> pour le garder.</li>
 </ul>
 
 <h2 id="config">Config</h2>
@@ -102,7 +104,7 @@
 <li><b>Instruments</b> : nom de chacun, et sa note MIDI choisie dans un menu (G#-1 à G3 + notes connues de la machine), avec entre parenthèses le nom du son chez le fabricant. ▶ pour tester. Sans boîte à rythme (sons internes), chaque instrument joue le son de sa note : choisis par ex. « Cowbell » ou « Hi Agogo » et c'est ce son que tu entends. Tous les sons de la TR-626 sont imités (synthèse).</li>
 <li><b>♪ Sample</b> (bouton au bout de chaque instrument) : remplace le son d'un instrument par un fichier audio à toi (WAV, MP3…), joué par le téléphone. Au choix : <b>toujours joué par le téléphone</b> (même quand la boîte à rythme est branchée : elle joue les autres instruments, le téléphone joue les samples), ou <b>boîte à rythme MIDI si une sortie MIDI est branchée, sinon le sample</b>. ▶ fait écouter le sample. Les samples sont enregistrés avec le kit ; les fichiers sont copiés dans le dossier « Sons ». Le niveau de la table de mixage s'applique aussi aux samples.</li>
 <li><b>Récupérer les samples d'un kit…</b> : copie les samples d'un kit enregistré (et leur choix MIDI / téléphone) dans le kit actuel, sans toucher aux noms ni aux notes. Les instruments sans sample dans ce kit gardent le leur. Pratique pour réutiliser un jeu de samples d'un autre projet. Astuce : un instrument samplé réglé sur « boîte à rythme MIDI si branchée » mais sans note MIDI (« — ») joue toujours son sample.</li>
-<li><b>Vélocités</b> : normale et accent.</li>
+<li><b>Vélocité</b> des notes ajoutées dans la grille (chaque note garde ensuite la sienne).</li>
 <li><b>Kits</b> : enregistre / recharge tes affectations (appui long sur un kit pour le supprimer).</li>
 <li><b>Noms des notes</b> : Roland (36 = C2, 60 = C4) ou Ableton (36 = C1, 60 = C3). Ne change que l'affichage : les numéros de note restent les mêmes.</li>
 </ul>
@@ -127,6 +129,7 @@
 <li><span class="k">New</span> : repartir de zéro — nouveau morceau vide ou nouveau pattern vide (confirmation si le travail en cours n'est pas enregistré).</li>
 <li><span class="k">Save</span> : enregistre le pattern ou le morceau sous un nom, dans le <b>dossier</b> (set) de ton choix — « + Nouveau dossier… » pour en créer un. Le point ● devant le nom = modifications non enregistrées.</li>
 <li><span class="k">Load</span> : parcours tes dossiers (📁, « ◀ .. » pour remonter) et ouvre un pattern ou un morceau, importe un fichier MIDI, ou gère tes setlists. Appui long sur un nom pour le supprimer (un dossier seulement s'il est vide).</li>
+<li><span class="k">Load</span> → <b>Gérer les fichiers (supprimer…)</b> : pour faire le ménage. <b>Setlists</b> : supprimer la setlist seule, ou la setlist avec ses morceaux et leurs sons (les morceaux d'une autre setlist et les sons encore utilisés ailleurs sont gardés). <b>Morceaux</b> / <b>Patterns</b> : supprimer un fichier ou un dossier entier (un morceau supprimé est aussi retiré des setlists). <b>Sons</b> : les sons que plus rien n'utilise sont marqués « inutilisé » et peuvent être supprimés d'un coup. Chaque suppression est confirmée et définitive.</li>
 <li><b>Où sont les fichiers ?</b> Config → <b>Dossier d'enregistrement</b> → « Choisir un dossier sur le téléphone… » (crée par ex. <i>Documents/JossLink</i>). Tout y est rangé dans Morceaux/, Patterns/, Kits/ et Setlists/, visible et copiable depuis un ordinateur. Tes fichiers existants y sont copiés. Sans ce choix, ils restent dans la mémoire interne de l'appli (invisible, effacée si tu désinstalles).</li>
 <li>Le travail en cours est sauvegardé automatiquement (il est retrouvé au prochain lancement).</li>
 </ul>

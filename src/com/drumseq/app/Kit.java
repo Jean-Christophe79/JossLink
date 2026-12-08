@@ -14,8 +14,8 @@ public class Kit {
     public String name = "Roland TR-626";
     /** Canal MIDI 1..16 (les boîtes à rythme sont en général sur le canal 10). */
     public int channel = 10;
+    /** Vélocité des notes ajoutées dans la grille (1 à 127). */
     public int velocity = 100;
-    public int accentVelocity = 127;
     public String[] names = {"Kick", "Snare", "HH Open", "HH Closed", "Clap", "Crash",
             "Low Tom", "Mid Tom", "High Tom", "Hi Timbale", "Lo Timbale", "Ride",
             "Rim Shot", "Cowbell", "Tambourine", "Shaker", "Claves", "Conga"};
@@ -39,7 +39,6 @@ public class Kit {
         k.name = name;
         k.channel = channel;
         k.velocity = velocity;
-        k.accentVelocity = accentVelocity;
         k.names = names.clone();
         k.notes = notes.clone();
         k.samples = samples.clone();
@@ -52,7 +51,6 @@ public class Kit {
         o.put("name", name);
         o.put("channel", channel);
         o.put("velocity", velocity);
-        o.put("accentVelocity", accentVelocity);
         JSONArray arr = new JSONArray();
         for (int i = 0; i < SIZE; i++) {
             JSONObject ins = new JSONObject();
@@ -73,7 +71,6 @@ public class Kit {
         k.name = o.optString("name", k.name);
         k.channel = clamp(o.optInt("channel", k.channel), 1, 16);
         k.velocity = clamp(o.optInt("velocity", k.velocity), 1, 127);
-        k.accentVelocity = clamp(o.optInt("accentVelocity", k.accentVelocity), 1, 127);
         JSONArray arr = o.optJSONArray("instruments");
         if (arr != null) {
             for (int i = 0; i < SIZE && i < arr.length(); i++) {
