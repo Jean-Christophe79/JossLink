@@ -8,7 +8,7 @@
 
 ## Fonctions
 
-- **Grille de 18 instruments** sur 3 pages, jusqu'à 64 pas, accents (appui long), niveau par instrument.
+- **Grille de 32 instruments** sur 4 pages de 8, jusqu'à 64 pas, accents (appui long), niveau par instrument.
 - **Mode Song** : jusqu'à 32 séquences (intro, couplet, refrain…) enchaînées en blocs sur une ligne de temps, zoom à deux doigts, annulation, point de départ choisi sur la règle (calé sur la mesure).
 - **Mode session et enchaînements** (comme les follow actions d'Ableton) : une séquence tourne en boucle, ou est jouée N fois puis enchaîne sur une autre (ou s'arrête).
 - **Instruments par projet** : noms, notes et samples enregistrés avec chaque pattern / morceau ; « New » repart des instruments d'origine.
@@ -63,6 +63,6 @@ Les textes de l'interface sont écrits en français dans le code (`L.t("…")`) 
 
 **MIDI drum machine sequencer for Android.** Program beats on your phone or tablet and drive a real drum machine over a USB-MIDI interface. With no drum machine connected, the app plays the sounds itself.
 
-Features: 18-instrument step grid, song mode with arrangement timeline (up to 32 sequences, start point snapped to the bar), session mode with follow actions, per-project instruments, audio track (WAV/MP3), per-instrument samples, drum machine presets, MIDI and Ableton Live (.als) import, live setlists, file manager, MIDI footswitch, 7 languages. Companion Mac app [AblejossLink](https://github.com/Jean-Christophe79/AblejossLink) converts Ableton Live setlists into JossLink songs.
+Features: 32-instrument step grid, song mode with arrangement timeline (up to 32 sequences, start point snapped to the bar), session mode with follow actions, per-project instruments, audio track (WAV/MP3), per-instrument samples, drum machine presets, MIDI and Ableton Live (.als) import, live setlists, file manager, MIDI footswitch, 7 languages. Companion Mac app [AblejossLink](https://github.com/Jean-Christophe79/AblejossLink) converts Ableton Live setlists into JossLink songs.
 
 Install the APK from the [Releases](../../releases) page, or build it with `./build.sh` (Android SDK + JDK only, no Gradle, no dependencies). Licensed under [MIT](LICENSE).

@@ -1134,14 +1134,8 @@ formato de audio no compatible
 fichier trop long pour la mémoire du téléphone
 archivo demasiado largo para la memoria del teléfono
 
-▼ Instr. 7–12
-▼ Instr. 7–12
-
-▼ Instr. 13–18
-▼ Instr. 13–18
-
-▲ Instr. 1–6
-▲ Instr. 1–6
+Instr. %d–%d
+Instr. %d–%d
 
  · canal %d
  · canal %d

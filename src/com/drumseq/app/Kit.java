@@ -9,7 +9,7 @@ import org.json.JSONObject;
  * Un "kit" peut être enregistré / rappelé pour changer de boîte à rythme.
  */
 public class Kit {
-    public static final int SIZE = 18;
+    public static final int SIZE = 32;
 
     public String name = "Roland TR-626";
     /** Canal MIDI 1..16 (les boîtes à rythme sont en général sur le canal 10). */
@@ -18,11 +18,14 @@ public class Kit {
     public int velocity = 100;
     public String[] names = {"Kick", "Snare", "HH Open", "HH Closed", "Clap", "Crash",
             "Low Tom", "Mid Tom", "High Tom", "Hi Timbale", "Lo Timbale", "Ride",
-            "Rim Shot", "Cowbell", "Tambourine", "Shaker", "Claves", "Conga"};
+            "Rim Shot", "Cowbell", "Tambourine", "Shaker", "Claves", "Conga",
+            "Kick 2", "Snare 2", "Snare 3", "Low Tom 2", "Mid Tom 2", "High Tom 2", "Crash 2", "China",
+            "Ride Bell", "Pedal HH", "Low Conga", "Agogo", "Bongo", "Wood Block"};
     /** Notes MIDI (-1 = pas de note). Préréglages par machine : voir DrumMaps. */
     public int[] notes = {36, 38, 46, 42, 39, 49,
             45, 47, 50, 65, 66, 51,
-            37, 56, 54, 69, 75, 63};
+            37, 56, 54, 69, 75, 63,
+            35, 40, 58, 41, 45, 48, -1, 52, 53, -1, 64, 67, -1, -1};
     /** Sample de l'utilisateur (nom dans « Sons »), null = boîte à rythme / son interne. */
     public String[] samples = new String[SIZE];
     /** Instrument samplé : true = joué par la boîte à rythme (MIDI) si une sortie MIDI est branchée. */
@@ -83,7 +86,7 @@ public class Kit {
                 k.sampleMidi[i] = ins.optBoolean("sampleMidi", false);
             }
             if (arr.length() < SIZE) {
-                // kit d'une version à 12 instruments : les suivants viennent du préréglage de la machine
+                // kit d'une version à 12 ou 18 instruments : les suivants viennent du préréglage de la machine
                 Kit m = DrumMaps.machine(k.name).toKit();
                 for (int i = arr.length(); i < SIZE; i++) {
                     k.names[i] = m.names[i];

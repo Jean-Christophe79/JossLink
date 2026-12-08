@@ -15,11 +15,14 @@ final class SampleBank {
     /** Même ordre que Kit : Kick, Snare, HH Open, HH Closed, Clap, Crash. */
     static final String[] FILES = {"kick", "snare", "hh_open", "hh_closed", "clap", "crash",
             "low_tom", "mid_tom", "high_tom", "hi_timbale", "lo_timbale", "ride",
-            "rim", "cowbell", "tambourine", "shaker", "claves", "conga"}; // 6 derniers : synthétisés
+            "rim", "cowbell", "tambourine", "shaker", "claves", "conga",
+            "kick2", "snare2", "snare3", "low_tom2", "mid_tom2", "high_tom2", "crash2", "china",
+            "ride_bell", "pedal_hh", "low_conga", "agogo", "bongo", "wood_block"}; // à partir de « rim » : synthétisés
     /** Gain appliqué après normalisation, en dB (Snare +3, HH -9, Clap -12, Crash -15). */
     static final float[] GAIN_DB = {0, 3, -9, -9, -12, -15,
             -3, -3, -3, -6, -6, -12,
-            0, 0, 0, 0, 0, 0}; // 6 derniers : niveau déjà réglé par DrumSynth.byName
+            0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; // à partir de « rim » : niveau déjà réglé par DrumSynth.byName
 
     private SampleBank() { }
 

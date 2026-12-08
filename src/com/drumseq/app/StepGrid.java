@@ -43,10 +43,12 @@ public class StepGrid extends View {
     static final int[] ROW_COLORS = {
             0xFFD9772E, 0xFFC9A24A, 0xFFC7B98A, 0xFF9AA36B, 0xFF86A7B5, 0xFF9C8AA8,
             0xFFB5644E, 0xFFC08350, 0xFFB89A62, 0xFF6F9A8C, 0xFF6C86A3, 0xFF9A9AA8,
-            0xFFB0607E, 0xFFC9864A, 0xFFA8A050, 0xFF7FA36A, 0xFF5E9AA6, 0xFF8C7FBF
+            0xFFB0607E, 0xFFC9864A, 0xFFA8A050, 0xFF7FA36A, 0xFF5E9AA6, 0xFF8C7FBF,
+            0xFFC2694A, 0xFFB8904A, 0xFFA88A6A, 0xFF9E6A58, 0xFFB07A55, 0xFFA59060, 0xFF8E8AA0,
+            0xFF7F9A9A, 0xFFA0A0B0, 0xFF8FA0A8, 0xFF6F9078, 0xFFB89558, 0xFF8FA568, 0xFF9A8060
     };
-    /** Lignes visibles à la fois : 3 pages d'instruments (1–6, 7–12, 13–18). */
-    static final int VIS = 6;
+    /** Lignes visibles à la fois : 4 pages d'instruments (1–8, 9–16, 17–24, 25–32). */
+    static final int VIS = 8;
     private int rowBase;
     /** Ordre d'affichage : ligne affichée n° d → instrument order[d] (les instruments qui jouent d'abord). */
     private int[] order = identity();
@@ -383,8 +385,9 @@ public class StepGrid extends View {
         rect.set(0, top, labelW - gap, bottom);
         fill.setColor(0xFF4A5868);
         c.drawRoundRect(rect, radius, radius, fill);
-        String bank = rowBase == 0 ? L.t("▼ Instr. 7–12")
-                : rowBase == VIS ? L.t("▼ Instr. 13–18") : L.t("▲ Instr. 1–6");
+        int next = rowBase + VIS >= Pattern.ROWS ? 0 : rowBase + VIS;
+        String bank = (next == 0 ? "▲ " : "▼ ")
+                + L.f("Instr. %d–%d", next + 1, Math.min(next + VIS, Pattern.ROWS));
         small.setColor(Color.WHITE);
         c.drawText(bank, rect.centerX() - small.measureText(bank) / 2, ty, small);
         if (otherBankHasNotes()) {
@@ -425,7 +428,7 @@ public class StepGrid extends View {
         return false;
     }
 
-    /** Page d'instruments suivante : 1–6 → 7–12 → 13–18 → 1–6. */
+    /** Page d'instruments suivante : 1–8 → 9–16 → 17–24 → 25–32 → 1–8. */
     public void toggleBank() {
         rowBase = rowBase + VIS >= Pattern.ROWS ? 0 : rowBase + VIS;
         invalidate();

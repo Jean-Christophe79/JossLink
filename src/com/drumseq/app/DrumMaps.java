@@ -5,10 +5,12 @@ import java.util.Map;
 
 /**
  * Tables de notes MIDI des boîtes à rythme courantes, rangées dans l'ordre des
- * 18 instruments de l'appli :
+ * 32 instruments de l'appli :
  * Kick, Snare, HH Open, HH Closed, Clap, Crash, Low Tom, Mid Tom, High Tom,
- * Hi Timbale, Lo Timbale, Ride, Rim Shot, Cowbell, Tambourine, Shaker, Claves, Conga.
- * Les tables ci-dessous donnent les 12 premiers ; les 6 derniers sont cherchés dans
+ * Hi Timbale, Lo Timbale, Ride, Rim Shot, Cowbell, Tambourine, Shaker, Claves, Conga,
+ * Kick 2, Snare 2, Snare 3, Low Tom 2, Mid Tom 2, High Tom 2, Crash 2, China, Ride Bell,
+ * Pedal HH, Low Conga, Agogo, Bongo, Wood Block.
+ * Les tables ci-dessous donnent les 12 premiers ; les suivants sont cherchés dans
  * le tableau des sons de la machine (voir EXTRAS).
  *
  * -1 = la machine n'a pas ce son (rien n'est envoyé en MIDI).
@@ -220,7 +222,7 @@ public final class DrumMaps {
         return m;
     }
 
-    /** Instruments 13 à 18 : nom standard, puis mots cherchés (par ordre de préférence) dans les sons de la machine. */
+    /** Instruments 13 à 32 : nom standard, puis mots cherchés (par ordre de préférence) dans les sons de la machine. */
     private static final String[][] EXTRAS = {
             {"Rim Shot", "rim", "side stick"},
             {"Cowbell", "cowbell"},
@@ -228,6 +230,20 @@ public final class DrumMaps {
             {"Shaker", "shaker", "maraca", "cabasa"},
             {"Claves", "clave"},
             {"Conga", "hi conga open", "open hi conga", "hi conga", "conga"},
+            {"Kick 2", "bass drum", "kick"},
+            {"Snare 2", "electric snare", "snare"},
+            {"Snare 3", "snare"},
+            {"Low Tom 2", "low floor tom", "low tom"},
+            {"Mid Tom 2", "low-mid tom", "mid tom"},
+            {"High Tom 2", "hi-mid tom", "high floor tom", "hi tom", "high tom"},
+            {"Crash 2", "crash cymbal 2", "splash", "crash"},
+            {"China", "china", "chinese"},
+            {"Ride Bell", "ride bell", "cup", "ride"},
+            {"Pedal HH", "pedal", "closed hi-hat"},
+            {"Low Conga", "low conga"},
+            {"Agogo", "agogo"},
+            {"Bongo", "hi bongo", "high bongo", "bongo"},
+            {"Wood Block", "wood block", "triangle", "guiro", "whistle"},
     };
 
     static {

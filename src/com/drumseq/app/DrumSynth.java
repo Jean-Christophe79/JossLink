@@ -26,9 +26,13 @@ final class DrumSynth {
         float[][] base = {d.kick(), d.snare(), d.openHat(), d.closedHat(), d.clap(), d.crash(),
                 d.tom(95, 0.22), d.tom(140, 0.18), d.tom(200, 0.15),
                 d.timbale(430), d.timbale(310), d.ride()};
-        // instruments 13–18 (Rim Shot, Cowbell, Tambourine, Shaker, Claves, Conga) : sons General MIDI
-        String[] extra = {"Rim Shot", "Cowbell", "Tambourine", "Maracas", "Claves", "Open Hi Conga"};
-        int[] notes = {37, 56, 54, 70, 75, 63};
+        // instruments 13–32 (Rim Shot, Cowbell… Wood Block) : sons General MIDI
+        String[] extra = {"Rim Shot", "Cowbell", "Tambourine", "Maracas", "Claves", "Open Hi Conga",
+                "Bass Drum 1", "Electric Snare", "Snare 3", "Low Floor Tom", "Low-Mid Tom", "Hi-Mid Tom",
+                "Crash Cymbal 2", "Chinese Cymbal", "Ride Bell", "Pedal Hi-Hat", "Low Conga", "High Agogo",
+                "Hi Bongo", "Hi Wood Block"};
+        int[] notes = {37, 56, 54, 70, 75, 63,
+                35, 40, 58, 41, 45, 48, 57, 52, 53, 44, 64, 67, 60, 76};
         float[][] out = java.util.Arrays.copyOf(base, base.length + extra.length);
         for (int i = 0; i < extra.length; i++) {
             float[] g = {0};

@@ -79,20 +79,27 @@ public class Pattern {
         JSONArray lv = new JSONArray();
         for (int l : levels) lv.put(l);
         o.put("levelsDb", lv);
+        // lignes écrites : jusqu'à la dernière utilisée (au moins 18, comme avant) — fichiers plus légers
+        int used = Math.min(ROWS, 18);
+        for (int r = ROWS - 1; r >= used; r--) {
+            boolean any = false;
+            for (int s = 0; s < MAX_STEPS && !any; s++) any = cells[r][s] > 0;
+            if (any) { used = r + 1; break; }
+        }
         JSONArray rows = new JSONArray();
-        for (int r = 0; r < ROWS; r++) {
+        for (int r = 0; r < used; r++) {
             StringBuilder sb = new StringBuilder(MAX_STEPS);
             for (int s = 0; s < MAX_STEPS; s++) sb.append(cells[r][s] > 0 ? 'x' : '.');
             rows.put(sb.toString());
         }
         o.put("steps", rows);
         boolean custom = false;
-        for (int r = 0; r < ROWS && !custom; r++) for (int s = 0; s < MAX_STEPS; s++) {
+        for (int r = 0; r < used && !custom; r++) for (int s = 0; s < MAX_STEPS; s++) {
             if (cells[r][s] > 0 && cells[r][s] != DEFAULT_VEL) { custom = true; break; }
         }
         if (custom) {
             JSONArray vel = new JSONArray();
-            for (int r = 0; r < ROWS; r++) {
+            for (int r = 0; r < used; r++) {
                 JSONArray vr = new JSONArray();
                 for (int s = 0; s < MAX_STEPS; s++) if (cells[r][s] > 0) vr.put(cells[r][s]);
                 vel.put(vr);
