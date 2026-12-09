@@ -843,6 +843,27 @@ MIDI import
 Dernier message reçu : 
 Last message received: 
 
+Footswitch réglé : enregistre le morceau (Save) pour le garder
+Footswitch set: save the song (Save) to keep it
+
+Footswitch enregistré dans le morceau
+Footswitch saved in the song
+
+Toute la setlist ?
+Whole setlist?
+
+Utiliser ces switchs Start / Stop pour les %d morceaux de la setlist « %s » ?
+Use these Start / Stop switches for the %d songs of the setlist “%s”?
+
+Toute la setlist
+Whole setlist
+
+Start / Stop enregistrés dans %d autre(s) morceau(x)
+Start / Stop saved in %d other song(s)
+
+Ce morceau seulement
+This song only
+
 Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
 Tap “Learn”, then press the switch. Start plays the song (without an arrangement: sequence 1, in session mode); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
 
@@ -1053,26 +1074,17 @@ Choose a sample…
 Sample de « %s »
 Sample for “%s”
 
-Toute la setlist ?
-Whole setlist?
-
 Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
 Apply these instrument settings to the %d songs of the setlist “%s”?
 
 Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
 Only the settings you just changed are copied (notes, names, sounds, channel…): the rest of each song stays the same.
 
-Toute la setlist
-Whole setlist
-
 Réglages appliqués à %d morceau(x) de la setlist
 Settings applied to %d song(s) of the setlist
 
 %d introuvable(s)
 %d not found
-
-Ce morceau seulement
-This song only
 
 Son « %s » illisible : %s
 Sound “%s” unreadable: %s

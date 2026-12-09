@@ -843,6 +843,27 @@ Importar MIDI
 Dernier message reçu : 
 Última mensagem recebida: 
 
+Footswitch réglé : enregistre le morceau (Save) pour le garder
+Footswitch ajustado: salve a música (Save) para guardá-lo
+
+Footswitch enregistré dans le morceau
+Footswitch salvo na música
+
+Toute la setlist ?
+Toda a setlist?
+
+Utiliser ces switchs Start / Stop pour les %d morceaux de la setlist « %s » ?
+Usar estes switches Start / Stop para as %d músicas da setlist «%s»?
+
+Toute la setlist
+Toda a setlist
+
+Start / Stop enregistrés dans %d autre(s) morceau(x)
+Start / Stop salvos em mais %d música(s)
+
+Ce morceau seulement
+Só esta música
+
 Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
 Toque em “Aprender” e pise no pedal. Start inicia a música (sem arranjo: a sequência 1, no modo sessão); Stop para tudo (música, sequência ou padrão) e volta ao início. Um pedal de sequência toca-a em loop; se algo já estiver tocando, ela assume no fim do compasso (sincro), no fim da sequência atual, ou na hora em legato (continua na mesma posição, módulo o seu comprimento), conforme o ajuste abaixo.
 
@@ -1053,26 +1074,17 @@ Escolher um sample…
 Sample de « %s »
 Sample de “%s”
 
-Toute la setlist ?
-Toda a setlist?
-
 Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
 Aplicar estas configurações de instrumentos às %d músicas da setlist «%s»?
 
 Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
 Só as configurações que você acabou de mudar são copiadas (notas, nomes, sons, canal…): o resto de cada música não muda.
 
-Toute la setlist
-Toda a setlist
-
 Réglages appliqués à %d morceau(x) de la setlist
 Configurações aplicadas a %d música(s) da setlist
 
 %d introuvable(s)
 %d não encontrada(s)
-
-Ce morceau seulement
-Só esta música
 
 Son « %s » illisible : %s
 Som “%s” ilegível: %s

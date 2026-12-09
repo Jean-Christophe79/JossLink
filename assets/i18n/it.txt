@@ -843,6 +843,27 @@ Import MIDI
 Dernier message reçu : 
 Ultimo messaggio ricevuto: 
 
+Footswitch réglé : enregistre le morceau (Save) pour le garder
+Footswitch impostato: salva il brano (Save) per conservarlo
+
+Footswitch enregistré dans le morceau
+Footswitch salvato nel brano
+
+Toute la setlist ?
+Tutta la setlist?
+
+Utiliser ces switchs Start / Stop pour les %d morceaux de la setlist « %s » ?
+Usare questi switch Start / Stop per i %d brani della setlist «%s»?
+
+Toute la setlist
+Tutta la setlist
+
+Start / Stop enregistrés dans %d autre(s) morceau(x)
+Start / Stop salvati in altri %d brano/i
+
+Ce morceau seulement
+Solo questo brano
+
 Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
 Tocca «Impara» poi premi il pedale. Start avvia la canzone (senza arrangiamento: la sequenza 1, in modalità session); Stop ferma tutto (canzone, sequenza o pattern) e torna all'inizio. Un pedale di sequenza la suona in loop; se sta già suonando qualcosa, subentra a fine battuta (sincro), alla fine della sequenza in corso, o subito in legato (riprende dalla stessa posizione, modulo la sua lunghezza), secondo l'impostazione qui sotto.
 
@@ -1053,26 +1074,17 @@ Scegli un campione…
 Sample de « %s »
 Campione di «%s»
 
-Toute la setlist ?
-Tutta la setlist?
-
 Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
 Applicare queste impostazioni degli strumenti ai %d brani della setlist «%s»?
 
 Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
 Vengono copiate solo le impostazioni appena modificate (note, nomi, suoni, canale…): il resto di ogni brano non cambia.
 
-Toute la setlist
-Tutta la setlist
-
 Réglages appliqués à %d morceau(x) de la setlist
 Impostazioni applicate a %d brano/i della setlist
 
 %d introuvable(s)
 %d non trovato/i
-
-Ce morceau seulement
-Solo questo brano
 
 Son « %s » illisible : %s
 Suono «%s» illeggibile: %s

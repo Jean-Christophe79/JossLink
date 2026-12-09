@@ -279,6 +279,13 @@ A nota %s (%d) não tem instrumento próprio: tocada em “%s” (%d vezes).
 Se não for o som certo, escolha “Minha tabela pessoal” e atribua esta nota a um instrumento.
 Importar MIDI
 Última mensagem recebida: 
+Footswitch ajustado: salve a música (Save) para guardá-lo
+Footswitch salvo na música
+Toda a setlist?
+Usar estes switches Start / Stop para as %d músicas da setlist «%s»?
+Toda a setlist
+Start / Stop salvos em mais %d música(s)
+Só esta música
 Toque em “Aprender” e pise no pedal. Start inicia a música (sem arranjo: a sequência 1, no modo sessão); Stop para tudo (música, sequência ou padrão) e volta ao início. Um pedal de sequência toca-a em loop; se algo já estiver tocando, ela assume no fim do compasso (sincro), no fim da sequência atual, ou na hora em legato (continua na mesma posição, módulo o seu comprimento), conforme o ajuste abaixo.
 Entradas MIDI escutadas: 
 nenhuma (ligue a pedaleira / a interface)
@@ -349,13 +356,10 @@ Bateria eletrônica MIDI se houver uma saída MIDI ligada, senão o sample
 Remover o sample (volta à bateria eletrônica / som interno)
 Escolher um sample…
 Sample de “%s”
-Toda a setlist?
 Aplicar estas configurações de instrumentos às %d músicas da setlist «%s»?
 Só as configurações que você acabou de mudar são copiadas (notas, nomes, sons, canal…): o resto de cada música não muda.
-Toda a setlist
 Configurações aplicadas a %d música(s) da setlist
 %d não encontrada(s)
-Só esta música
 Som “%s” ilegível: %s
 Auto (MIDI se conectado, senão sons internos)
 Só MIDI

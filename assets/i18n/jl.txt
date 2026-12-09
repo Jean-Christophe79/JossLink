@@ -843,6 +843,27 @@ MIDI-importa
 Dernier message reçu : 
 Último messagio recibido: 
 
+Footswitch réglé : enregistre le morceau (Save) pour le garder
+Footswitch reglado: guarda el morcello (Save) por conservare, da!
+
+Footswitch enregistré dans le morceau
+Footswitch guardado en el morcello
+
+Toute la setlist ?
+Todo el setlisto, da?
+
+Utiliser ces switchs Start / Stop pour les %d morceaux de la setlist « %s » ?
+Usare estos switchos Start / Stop por los %d morcellos del setlisto « %s », da?
+
+Toute la setlist
+Todo el setlisto
+
+Start / Stop enregistrés dans %d autre(s) morceau(x)
+Start / Stop guardados en %d otro(s) morcello(s)
+
+Ce morceau seulement
+Solo esto morcello
+
 Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
 Tappa « Lernu » y stampa el switch con el pie-ashi. Start lanza el songu (si nada arrangemento: la sekuencia 1, en modo sessionu); Stop stoppu todo (songu, sekuencia o patterno) y retour al komienzo. Un switch de sekuencia la joua en loopu; si algo joua ya, ella prend el relevo al final de la mesura (synchro), al final de la sekuencia en kurso, o sofort en legato (misma posición, modulo su longitudo), según el réglage abajo-shita.
 
@@ -1053,26 +1074,17 @@ Choisu un samplu…
 Sample de « %s »
 Samplu de « %s »
 
-Toute la setlist ?
-Todo el setlisto, da?
-
 Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
 Applicare questi reglagos d'instru-desu a los %d morcellos del setlisto « %s », da?
 
 Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
 Solo los reglagos changiati sono copiados (notas, nomi, sonos, canale…): el resto de cada morcello nyet bouge.
 
-Toute la setlist
-Todo el setlisto
-
 Réglages appliqués à %d morceau(x) de la setlist
 Reglagos applicados a %d morcello(s) del setlisto
 
 %d introuvable(s)
 %d nyet trovado(s)
-
-Ce morceau seulement
-Solo esto morcello
 
 Son « %s » illisible : %s
 Sono « %s » illisiblu: %s

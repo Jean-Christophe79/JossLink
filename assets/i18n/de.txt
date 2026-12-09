@@ -843,6 +843,27 @@ MIDI-Import
 Dernier message reçu : 
 Zuletzt empfangen: 
 
+Footswitch réglé : enregistre le morceau (Save) pour le garder
+Footswitch eingestellt: Song speichern (Save), um es zu behalten
+
+Footswitch enregistré dans le morceau
+Footswitch im Song gespeichert
+
+Toute la setlist ?
+Ganze Setlist?
+
+Utiliser ces switchs Start / Stop pour les %d morceaux de la setlist « %s » ?
+Diese Start-/Stop-Schalter für die %d Songs der Setlist „%s“ verwenden?
+
+Toute la setlist
+Ganze Setlist
+
+Start / Stop enregistrés dans %d autre(s) morceau(x)
+Start / Stop in %d weiteren Song(s) gespeichert
+
+Ce morceau seulement
+Nur dieser Song
+
 Touche « Apprendre » puis appuie sur le switch. Start lance le morceau (sans arrangement : la séquence 1, en mode session) ; Stop arrête tout (morceau, séquence ou pattern) et revient au début. Un switch de séquence la lance en boucle ; si ça joue déjà, elle prend le relais à la fin de la mesure (synchro), à la fin de la séquence en cours, ou tout de suite en legato (elle reprend à la même position, modulo sa longueur), selon le réglage ci-dessous.
 Tippe auf „Lernen“ und tritt dann den Schalter. Start startet den Song (ohne Arrangement: Sequenz 1, im Session-Modus); Stop stoppt alles (Song, Sequenz oder Pattern) und geht zum Anfang. Ein Sequenz-Schalter spielt sie in Schleife; läuft schon etwas, übernimmt sie am Taktende (Sync), am Ende der laufenden Sequenz oder sofort im Legato (an derselben Position, modulo ihrer Länge), je nach Einstellung unten.
 
@@ -1053,26 +1074,17 @@ Sample wählen…
 Sample de « %s »
 Sample für „%s“
 
-Toute la setlist ?
-Ganze Setlist?
-
 Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
 Diese Instrument-Einstellungen auf die %d Songs der Setlist „%s“ anwenden?
 
 Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
 Nur die gerade geänderten Einstellungen werden kopiert (Noten, Namen, Sounds, Kanal…): der Rest jedes Songs bleibt gleich.
 
-Toute la setlist
-Ganze Setlist
-
 Réglages appliqués à %d morceau(x) de la setlist
 Einstellungen auf %d Song(s) der Setlist angewendet
 
 %d introuvable(s)
 %d nicht gefunden
-
-Ce morceau seulement
-Nur dieser Song
 
 Son « %s » illisible : %s
 Sound „%s“ nicht lesbar: %s

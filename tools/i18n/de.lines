@@ -279,6 +279,13 @@ Die Note %s (%d) hat kein eigenes Instrument: gespielt auf „%s“ (%d-mal).
 Falls das nicht der richtige Sound ist, wähle „Meine eigene Tabelle“ und ordne diese Note einem Instrument zu.
 MIDI-Import
 Zuletzt empfangen: 
+Footswitch eingestellt: Song speichern (Save), um es zu behalten
+Footswitch im Song gespeichert
+Ganze Setlist?
+Diese Start-/Stop-Schalter für die %d Songs der Setlist „%s“ verwenden?
+Ganze Setlist
+Start / Stop in %d weiteren Song(s) gespeichert
+Nur dieser Song
 Tippe auf „Lernen“ und tritt dann den Schalter. Start startet den Song (ohne Arrangement: Sequenz 1, im Session-Modus); Stop stoppt alles (Song, Sequenz oder Pattern) und geht zum Anfang. Ein Sequenz-Schalter spielt sie in Schleife; läuft schon etwas, übernimmt sie am Taktende (Sync), am Ende der laufenden Sequenz oder sofort im Legato (an derselben Position, modulo ihrer Länge), je nach Einstellung unten.
 Abgehörte MIDI-Eingänge: 
 keine (Fußschalter / Interface anschließen)
@@ -349,13 +356,10 @@ MIDI-Drumcomputer, wenn ein MIDI-Ausgang angeschlossen ist, sonst das Sample
 Sample entfernen (zurück zum Drumcomputer / internen Sound)
 Sample wählen…
 Sample für „%s“
-Ganze Setlist?
 Diese Instrument-Einstellungen auf die %d Songs der Setlist „%s“ anwenden?
 Nur die gerade geänderten Einstellungen werden kopiert (Noten, Namen, Sounds, Kanal…): der Rest jedes Songs bleibt gleich.
-Ganze Setlist
 Einstellungen auf %d Song(s) der Setlist angewendet
 %d nicht gefunden
-Nur dieser Song
 Sound „%s“ nicht lesbar: %s
 Auto (MIDI wenn angeschlossen, sonst interne Sounds)
 Nur MIDI

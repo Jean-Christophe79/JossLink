@@ -279,6 +279,13 @@ Note %s (%d) has no dedicated instrument: played on “%s” (%d times).
 If that's not the right sound, choose “My custom table” and assign this note to an instrument.
 MIDI import
 Last message received: 
+Footswitch set: save the song (Save) to keep it
+Footswitch saved in the song
+Whole setlist?
+Use these Start / Stop switches for the %d songs of the setlist “%s”?
+Whole setlist
+Start / Stop saved in %d other song(s)
+This song only
 Tap “Learn”, then press the switch. Start plays the song (without an arrangement: sequence 1, in session mode); Stop stops everything (song, sequence or pattern) and goes back to the start. A sequence switch loops that sequence; if something is already playing, it takes over at the end of the bar (sync), at the end of the current sequence, or immediately in legato (it continues from the same position, modulo its length), depending on the setting below.
 MIDI inputs listened to: 
 none (plug in the footswitch / interface)
@@ -349,13 +356,10 @@ MIDI drum machine if a MIDI output is connected, otherwise the sample
 Remove the sample (back to the drum machine / internal sound)
 Choose a sample…
 Sample for “%s”
-Whole setlist?
 Apply these instrument settings to the %d songs of the setlist “%s”?
 Only the settings you just changed are copied (notes, names, sounds, channel…): the rest of each song stays the same.
-Whole setlist
 Settings applied to %d song(s) of the setlist
 %d not found
-This song only
 Sound “%s” unreadable: %s
 Auto (MIDI if plugged in, otherwise internal sounds)
 MIDI only

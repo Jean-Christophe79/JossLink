@@ -279,6 +279,13 @@ La nota %s (%d) non ha uno strumento dedicato: suonata su «%s» (%d volte).
 Se non è il suono giusto, scegli «La mia tabella» e assegna questa nota a uno strumento.
 Import MIDI
 Ultimo messaggio ricevuto: 
+Footswitch impostato: salva il brano (Save) per conservarlo
+Footswitch salvato nel brano
+Tutta la setlist?
+Usare questi switch Start / Stop per i %d brani della setlist «%s»?
+Tutta la setlist
+Start / Stop salvati in altri %d brano/i
+Solo questo brano
 Tocca «Impara» poi premi il pedale. Start avvia la canzone (senza arrangiamento: la sequenza 1, in modalità session); Stop ferma tutto (canzone, sequenza o pattern) e torna all'inizio. Un pedale di sequenza la suona in loop; se sta già suonando qualcosa, subentra a fine battuta (sincro), alla fine della sequenza in corso, o subito in legato (riprende dalla stessa posizione, modulo la sua lunghezza), secondo l'impostazione qui sotto.
 Ingressi MIDI ascoltati: 
 nessuno (collega la pedaliera / l'interfaccia)
@@ -349,13 +356,10 @@ Drum machine MIDI se c'è un'uscita MIDI collegata, altrimenti il campione
 Rimuovi il campione (torna alla drum machine / suono interno)
 Scegli un campione…
 Campione di «%s»
-Tutta la setlist?
 Applicare queste impostazioni degli strumenti ai %d brani della setlist «%s»?
 Vengono copiate solo le impostazioni appena modificate (note, nomi, suoni, canale…): il resto di ogni brano non cambia.
-Tutta la setlist
 Impostazioni applicate a %d brano/i della setlist
 %d non trovato/i
-Solo questo brano
 Suono «%s» illeggibile: %s
 Auto (MIDI se collegato, altrimenti suoni interni)
 Solo MIDI

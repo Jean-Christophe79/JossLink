@@ -3007,7 +3007,95 @@ public class MainActivity extends Activity
         refreshAll();
     }
 
+    /** Empreinte des réglages du footswitch du morceau (pour savoir s'ils ont changé). */
+    private static String footSig(Song s) {
+        StringBuilder b = new StringBuilder();
+        b.append(tSig(s.start)).append('|').append(tSig(s.stop)).append('|').append(s.launchMode);
+        for (Pattern p : s.sequences) b.append('|').append(tSig(p.trigger));
+        return b.toString();
+    }
+
+    private static String tSig(Trigger t) {
+        return t == null ? "-" : t.type + ":" + t.channel + ":" + t.number;
+    }
+
+    /** Recopie les réglages du footswitch de « src » dans « dst » (séquences par position, sinon par nom). */
+    private static void copyFoot(Song src, Song dst) {
+        dst.start = src.start;
+        dst.stop = src.stop;
+        dst.launchMode = src.launchMode;
+        boolean byIndex = src.sequences.size() == dst.sequences.size();
+        for (int i = 0; i < dst.sequences.size(); i++) {
+            Pattern d = dst.sequences.get(i);
+            if (byIndex) {
+                d.trigger = src.sequences.get(i).trigger;
+                continue;
+            }
+            for (Pattern q : src.sequences) if (q.name.equals(d.name)) { d.trigger = q.trigger; break; }
+        }
+    }
+
+    /**
+     * Footswitch réglé : il est écrit tout de suite dans le fichier du morceau (seuls ces réglages : le reste
+     * du travail en cours n'est pas enregistré), et Start / Stop peuvent valoir pour toute la setlist.
+     */
+    private void saveFootswitch(boolean wasDirty, Trigger oldStart, Trigger oldStop) {
+        final String rel = Storage.rel(songFolder, song.name);
+        if (!storage.songExists(rel)) {
+            toast(t("Footswitch réglé : enregistre le morceau (Save) pour le garder"));
+            return;
+        }
+        try {
+            Song f = storage.loadSong(rel);
+            copyFoot(song, f);
+            storage.saveSong(f, Storage.folderOf(rel));
+            if (!wasDirty) {
+                songDirty = false;
+                refreshName();
+            }
+            toast(t("Footswitch enregistré dans le morceau"));
+        } catch (Exception e) {
+            toast(t("Erreur : ") + e.getMessage());
+            return;
+        }
+        boolean startStop = !tSig(oldStart).equals(tSig(song.start)) || !tSig(oldStop).equals(tSig(song.stop));
+        if (!startStop || setlist == null || setlist.songs.size() < 2 || !setlist.songs.contains(rel)) return;
+        final Trigger st = song.start, sp = song.stop;
+        new AlertDialog.Builder(this)
+                .setTitle(t("Toute la setlist ?"))
+                .setMessage(f("Utiliser ces switchs Start / Stop pour les %d morceaux de la setlist « %s » ?",
+                        setlist.songs.size(), setlist.name))
+                .setPositiveButton(t("Toute la setlist"), (d, w) -> {
+                    int n = 0;
+                    for (String r : setlist.songs) {
+                        if (r.equals(rel)) continue;
+                        try {
+                            Song s = storage.loadSong(r);
+                            s.clearTrigger(st);
+                            s.clearTrigger(sp);
+                            s.start = st;
+                            s.stop = sp;
+                            storage.saveSong(s, Storage.folderOf(r));
+                            n++;
+                        } catch (Exception ignored) {
+                        }
+                    }
+                    if (armedSong != null) {
+                        armedSong.clearTrigger(st);
+                        armedSong.clearTrigger(sp);
+                        armedSong.start = st;
+                        armedSong.stop = sp;
+                    }
+                    toast(f("Start / Stop enregistrés dans %d autre(s) morceau(x)", n));
+                })
+                .setNegativeButton(t("Ce morceau seulement"), null)
+                .show();
+    }
+
     private void showFootswitch() {
+        final boolean wasDirty = songDirty;
+        final String sig0 = footSig(song);
+        final Trigger start0 = song.start, stop0 = song.stop;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(20), dp(8), dp(20), dp(8));
@@ -3094,6 +3182,7 @@ public class MainActivity extends Activity
                     learnTarget = LEARN_NONE;
                     footLast = null;
                     footRefresh = null;
+                    if (!footSig(song).equals(sig0)) saveFootswitch(wasDirty, start0, stop0);
                 })
                 .show();
     }
