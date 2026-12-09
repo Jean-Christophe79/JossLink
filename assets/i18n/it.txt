@@ -1053,6 +1053,27 @@ Scegli un campione…
 Sample de « %s »
 Campione di «%s»
 
+Toute la setlist ?
+Tutta la setlist?
+
+Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
+Applicare queste impostazioni degli strumenti ai %d brani della setlist «%s»?
+
+Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
+Vengono copiate solo le impostazioni appena modificate (note, nomi, suoni, canale…): il resto di ogni brano non cambia.
+
+Toute la setlist
+Tutta la setlist
+
+Réglages appliqués à %d morceau(x) de la setlist
+Impostazioni applicate a %d brano/i della setlist
+
+%d introuvable(s)
+%d non trovato/i
+
+Ce morceau seulement
+Solo questo brano
+
 Son « %s » illisible : %s
 Suono «%s» illeggibile: %s
 

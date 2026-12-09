@@ -1053,6 +1053,27 @@ Escolher um sample…
 Sample de « %s »
 Sample de “%s”
 
+Toute la setlist ?
+Toda a setlist?
+
+Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
+Aplicar estas configurações de instrumentos às %d músicas da setlist «%s»?
+
+Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
+Só as configurações que você acabou de mudar são copiadas (notas, nomes, sons, canal…): o resto de cada música não muda.
+
+Toute la setlist
+Toda a setlist
+
+Réglages appliqués à %d morceau(x) de la setlist
+Configurações aplicadas a %d música(s) da setlist
+
+%d introuvable(s)
+%d não encontrada(s)
+
+Ce morceau seulement
+Só esta música
+
 Son « %s » illisible : %s
 Som “%s” ilegível: %s
 

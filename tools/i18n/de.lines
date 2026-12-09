@@ -349,6 +349,13 @@ MIDI-Drumcomputer, wenn ein MIDI-Ausgang angeschlossen ist, sonst das Sample
 Sample entfernen (zurück zum Drumcomputer / internen Sound)
 Sample wählen…
 Sample für „%s“
+Ganze Setlist?
+Diese Instrument-Einstellungen auf die %d Songs der Setlist „%s“ anwenden?
+Nur die gerade geänderten Einstellungen werden kopiert (Noten, Namen, Sounds, Kanal…): der Rest jedes Songs bleibt gleich.
+Ganze Setlist
+Einstellungen auf %d Song(s) der Setlist angewendet
+%d nicht gefunden
+Nur dieser Song
 Sound „%s“ nicht lesbar: %s
 Auto (MIDI wenn angeschlossen, sonst interne Sounds)
 Nur MIDI

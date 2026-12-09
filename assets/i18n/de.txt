@@ -1053,6 +1053,27 @@ Sample wählen…
 Sample de « %s »
 Sample für „%s“
 
+Toute la setlist ?
+Ganze Setlist?
+
+Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?
+Diese Instrument-Einstellungen auf die %d Songs der Setlist „%s“ anwenden?
+
+Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : le reste de chaque morceau ne change pas.
+Nur die gerade geänderten Einstellungen werden kopiert (Noten, Namen, Sounds, Kanal…): der Rest jedes Songs bleibt gleich.
+
+Toute la setlist
+Ganze Setlist
+
+Réglages appliqués à %d morceau(x) de la setlist
+Einstellungen auf %d Song(s) der Setlist angewendet
+
+%d introuvable(s)
+%d nicht gefunden
+
+Ce morceau seulement
+Nur dieser Song
+
 Son « %s » illisible : %s
 Sound „%s“ nicht lesbar: %s
 

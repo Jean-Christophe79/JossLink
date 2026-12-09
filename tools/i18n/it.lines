@@ -349,6 +349,13 @@ Drum machine MIDI se c'è un'uscita MIDI collegata, altrimenti il campione
 Rimuovi il campione (torna alla drum machine / suono interno)
 Scegli un campione…
 Campione di «%s»
+Tutta la setlist?
+Applicare queste impostazioni degli strumenti ai %d brani della setlist «%s»?
+Vengono copiate solo le impostazioni appena modificate (note, nomi, suoni, canale…): il resto di ogni brano non cambia.
+Tutta la setlist
+Impostazioni applicate a %d brano/i della setlist
+%d non trovato/i
+Solo questo brano
 Suono «%s» illeggibile: %s
 Auto (MIDI se collegato, altrimenti suoni interni)
 Solo MIDI

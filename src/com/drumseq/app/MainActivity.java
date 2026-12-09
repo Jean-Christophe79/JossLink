@@ -3611,7 +3611,10 @@ public class MainActivity extends Activity
                 .setView(sv)
                 .setPositiveButton("OK", (d, w) -> {
                     collect.run();
+                    final Kit before = kit;
+                    final boolean songKit = !(mode == MODE_PATTERN && !songBehind());
                     applyKit(k);
+                    if (songKit) offerSetlistKit(before, k);
                     outputMode = outSp.getSelectedItemPosition();
                     storage.setOutputMode(outputMode);
                     int p = portSp.getSelectedItemPosition();
@@ -3743,6 +3746,44 @@ public class MainActivity extends Activity
         grid.setLabels(k.names);
         applySamples();
         refreshMidi();
+    }
+
+    /**
+     * Réglages d'instruments changés sur un morceau de la setlist active : proposés pour toute la setlist
+     * (seuls les réglages changés sont recopiés, chaque morceau garde le reste).
+     */
+    private void offerSetlistKit(final Kit before, final Kit after) {
+        if (setlist == null || setlist.songs.size() < 2) return;
+        final String cur = Storage.rel(songFolder, song.name);
+        if (!setlist.songs.contains(cur)) return;
+        if (Kit.carry(before, after, before.copy()) == 0) return;
+        final Kit a = before.copy(), b = after.copy();
+        new AlertDialog.Builder(this)
+                .setTitle(t("Toute la setlist ?"))
+                .setMessage(f("Appliquer ces réglages d'instruments aux %d morceaux de la setlist « %s » ?",
+                        setlist.songs.size(), setlist.name) + "\n\n"
+                        + t("Seuls les réglages que tu viens de changer sont recopiés (notes, noms, sons, canal…) : "
+                        + "le reste de chaque morceau ne change pas."))
+                .setPositiveButton(t("Toute la setlist"), (d, w) -> {
+                    int n = 0, err = 0;
+                    for (String rel : setlist.songs) {
+                        try {
+                            Song s = storage.loadSong(rel);
+                            if (s.kit == null) s.kit = legacyKit.copy();
+                            Kit.carry(a, b, s.kit);
+                            for (Pattern p : s.sequences) if (p.kit != null) Kit.carry(a, b, p.kit);
+                            storage.saveSong(s, Storage.folderOf(rel));
+                            n++;
+                        } catch (Exception e) {
+                            err++;
+                        }
+                    }
+                    if (armedSong != null && armedSong.kit != null) Kit.carry(a, b, armedSong.kit);
+                    toast(f("Réglages appliqués à %d morceau(x) de la setlist", n)
+                            + (err > 0 ? " · " + f("%d introuvable(s)", err) : ""));
+                })
+                .setNegativeButton(t("Ce morceau seulement"), null)
+                .show();
     }
 
     // ------------------------------------------------------------------ sons de l'utilisateur

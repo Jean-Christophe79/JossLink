@@ -349,6 +349,13 @@ MIDI drum machine if a MIDI output is connected, otherwise the sample
 Remove the sample (back to the drum machine / internal sound)
 Choose a sample…
 Sample for “%s”
+Whole setlist?
+Apply these instrument settings to the %d songs of the setlist “%s”?
+Only the settings you just changed are copied (notes, names, sounds, channel…): the rest of each song stays the same.
+Whole setlist
+Settings applied to %d song(s) of the setlist
+%d not found
+This song only
 Sound “%s” unreadable: %s
 Auto (MIDI if plugged in, otherwise internal sounds)
 MIDI only

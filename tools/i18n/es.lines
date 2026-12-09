@@ -349,6 +349,13 @@ Caja de ritmos MIDI si hay una salida MIDI conectada, si no el sample
 Quitar el sample (vuelta a la caja de ritmos / sonido interno)
 Elegir un sample…
 Sample de «%s»
+¿Todo el setlist?
+¿Aplicar estos ajustes de instrumentos a las %d canciones del setlist «%s»?
+Solo se copian los ajustes que acabas de cambiar (notas, nombres, sonidos, canal…): el resto de cada canción no cambia.
+Todo el setlist
+Ajustes aplicados a %d canción(es) del setlist
+%d no encontrada(s)
+Solo esta canción
 Sonido «%s» ilegible: %s
 Auto (MIDI si está conectado, si no sonidos internos)
 Solo MIDI

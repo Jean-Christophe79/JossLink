@@ -349,6 +349,13 @@ Boxu MIDI si MIDI branchu, sino el samplu
 Kaputto el samplu (boxu / sono interno)
 Choisu un samplu…
 Samplu de « %s »
+Todo el setlisto, da?
+Applicare questi reglagos d'instru-desu a los %d morcellos del setlisto « %s », da?
+Solo los reglagos changiati sono copiados (notas, nomi, sonos, canale…): el resto de cada morcello nyet bouge.
+Todo el setlisto
+Reglagos applicados a %d morcello(s) del setlisto
+%d nyet trovado(s)
+Solo esto morcello
 Sono « %s » illisiblu: %s
 Auto (MIDI si plugga, sino sonidos interno-chan)
 Solo MIDI

@@ -16,7 +16,7 @@
 - **Samples par instrument** : remplace un son par un fichier à toi, joué par le téléphone, ou par la boîte à rythme si elle est branchée.
 - **Préréglages de machines** (notes MIDI de nombreuses boîtes à rythme) et kits enregistrables.
 - **Import** de fichiers MIDI et de projets **Ableton Live (.als)**, avec optimisation du nombre de séquences.
-- **Setlists** pour le live, enchaînement des morceaux sans blanc.
+- **Setlists** pour le live, enchaînement des morceaux sans blanc. Un réglage d'instrument (note, nom, sample, canal…) peut s'appliquer d'un coup à **toute la setlist**.
 - **Gestionnaire de fichiers** (Load → Gérer les fichiers…) : supprimer setlists, morceaux et sons sans risque (ce qui sert encore est signalé).
 - **[AblejossLink](https://github.com/Jean-Christophe79/AblejossLink)** (Mac) : convertit une setlist de projets Ableton Live en morceaux JossLink, piste audio et follow actions comprises, sans copier les projets sur le téléphone.
 - **Footswitch MIDI** (MIDI learn) pour lancer / arrêter / changer de séquence.
@@ -63,6 +63,6 @@ Les textes de l'interface sont écrits en français dans le code (`L.t("…")`) 
 
 **MIDI drum machine sequencer for Android.** Program beats on your phone or tablet and drive a real drum machine over a USB-MIDI interface. With no drum machine connected, the app plays the sounds itself.
 
-Features: 32-instrument step grid, song mode with arrangement timeline (up to 32 sequences, start point snapped to the bar), session mode with follow actions, per-project instruments, audio track (WAV/MP3), per-instrument samples, drum machine presets, MIDI and Ableton Live (.als) import, live setlists, file manager, MIDI footswitch, 7 languages. Companion Mac app [AblejossLink](https://github.com/Jean-Christophe79/AblejossLink) converts Ableton Live setlists into JossLink songs.
+Features: 32-instrument step grid, song mode with arrangement timeline (up to 32 sequences, start point snapped to the bar), session mode with follow actions, per-project instruments, audio track (WAV/MP3), per-instrument samples, drum machine presets, MIDI and Ableton Live (.als) import, live setlists (instrument settings applied to the whole setlist in one go), file manager, MIDI footswitch, 7 languages. Companion Mac app [AblejossLink](https://github.com/Jean-Christophe79/AblejossLink) converts Ableton Live setlists into JossLink songs.
 
 Install the APK from the [Releases](../../releases) page, or build it with `./build.sh` (Android SDK + JDK only, no Gradle, no dependencies). Licensed under [MIT](LICENSE).

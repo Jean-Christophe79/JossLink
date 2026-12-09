@@ -349,6 +349,13 @@ Bateria eletrônica MIDI se houver uma saída MIDI ligada, senão o sample
 Remover o sample (volta à bateria eletrônica / som interno)
 Escolher um sample…
 Sample de “%s”
+Toda a setlist?
+Aplicar estas configurações de instrumentos às %d músicas da setlist «%s»?
+Só as configurações que você acabou de mudar são copiadas (notas, nomes, sons, canal…): o resto de cada música não muda.
+Toda a setlist
+Configurações aplicadas a %d música(s) da setlist
+%d não encontrada(s)
+Só esta música
 Som “%s” ilegível: %s
 Auto (MIDI se conectado, senão sons internos)
 Só MIDI

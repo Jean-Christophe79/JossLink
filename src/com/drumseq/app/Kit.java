@@ -97,6 +97,27 @@ public class Kit {
         return k;
     }
 
+    /**
+     * Recopie dans « t » ce qui a changé entre « a » (avant) et « b » (après) : canal, vélocité, machine,
+     * et pour chaque ligne le nom, la note, le son et son routage. Le reste de « t » ne bouge pas.
+     * Renvoie le nombre de réglages changés.
+     */
+    public static int carry(Kit a, Kit b, Kit t) {
+        int n = 0;
+        if (a.channel != b.channel) { t.channel = b.channel; n++; }
+        if (a.velocity != b.velocity) { t.velocity = b.velocity; n++; }
+        if (!a.name.equals(b.name)) { t.name = b.name; n++; }
+        for (int i = 0; i < SIZE; i++) {
+            if (!a.names[i].equals(b.names[i])) { t.names[i] = b.names[i]; n++; }
+            if (a.notes[i] != b.notes[i]) { t.notes[i] = b.notes[i]; n++; }
+            if (a.hasSample(i) != b.hasSample(i) || (a.hasSample(i) && !a.samples[i].equals(b.samples[i]))) {
+                t.samples[i] = b.samples[i]; n++;
+            }
+            if (a.sampleMidi[i] != b.sampleMidi[i]) { t.sampleMidi[i] = b.sampleMidi[i]; n++; }
+        }
+        return n;
+    }
+
     static int clamp(int v, int lo, int hi) {
         return v < lo ? lo : (v > hi ? hi : v);
     }
